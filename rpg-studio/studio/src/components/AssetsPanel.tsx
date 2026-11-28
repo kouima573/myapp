@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import AssetPackSection from "./AssetPackSection";
 import { AlertTriangle, ClipboardCopy, ExternalLink, Music2, Play, Square, Upload, Volume2 } from "lucide-react";
 import {
-  artPrompt, ArtRequestBundleSchema, isSourceEnabled, SFX_CUES, SOURCE_CATALOG_NOTE, sourcesFor,
+  artPrompt, ArtRequestBundleSchema, assetRights, isSourceEnabled, SFX_CUES, SOURCE_CATALOG_NOTE, sourcesFor,
   type ArtRequest, type AssetEntry, type GameContent, type GameMap, type ProjectManifest,
 } from "@rpg/schema";
 import { AudioManager } from "../../../packages/runtime/src/audio";
@@ -173,6 +173,24 @@ export default function AssetsPanel({ store, content, images }: Props) {
     URL.revokeObjectURL(url);
   };
 
+  // 売ってよいか（販売前チェックと同じ判定）。「要確認」の素材は、規約を読んだ人がここで記録できる。
+  const rights = useMemo(() => new Map(assetRights(project, content.assets.assets).map(r => [r.id, r])), [project, content.assets.assets]);
+  const recordCommercial = (a: AssetEntry, value: boolean | undefined) => {
+    const where = a.source || (a.sourceId ? sources.find(s => s.id === a.sourceId)?.name : "") || "出どころ";
+    if (value !== undefined && !window.confirm(value
+      ? `「${a.id}」の出どころ（${where}）の利用規約を読み、この素材を使ったゲームを売ってよいと確かめましたか？\n（無料プランでは商用不可、クレジット表記が必要、などの条件がないかも確かめてください）`
+      : `「${a.id}」は売るゲームには使えない、と記録しますか？（販売前チェックで「できない」と出ます）`)) return;
+    const today = new Date().toISOString().slice(0, 10);
+    store.updateJson<{ assets: Array<Record<string, unknown>> }>(project.assetsPath, data => {
+      const e = data.assets.find(x => x.id === a.id);
+      if (!e) return;
+      if (value === undefined) { delete e.commercial; return; }
+      e.commercial = value;
+      e.termsCheckedAt = today;
+    });
+    store.log("ok", value === undefined ? `${a.id} の記録を取り消しました` : `${a.id} を「${value ? "売るゲームに使える" : "売るゲームには使えない"}」と記録しました（規約確認 ${today}）`);
+  };
+
   const warnings = (a: AssetEntry): string[] => {
     const out: string[] = [];
     const external = a.origin === "site" || a.origin === "purchased" || a.origin === "commission";
@@ -271,7 +289,14 @@ export default function AssetsPanel({ store, content, images }: Props) {
               <div className="muted small">{src?.name ?? a.source}・{a.license}{a.author ? `・作者 ${a.author}` : ""}{a.termsCheckedAt ? `・規約確認 ${a.termsCheckedAt}` : ""}{a.credit ? `・表記「${a.credit}」` : ""}</div>
               {a.notes && <div className="muted small">注: {a.notes}</div>}
             </div>
-            <div className="asset-flags">{warn.map(w => <span key={w} className="badge error"><AlertTriangle size={11} /> {w}</span>)}{!a.redistributable && <span className="badge warn">再配布不可</span>}</div>
+            <div className="asset-flags">{warn.map(w => <span key={w} className="badge error"><AlertTriangle size={11} /> {w}</span>)}{!a.redistributable && <span className="badge warn">再配布不可</span>}
+              {rights.get(a.id)?.sell === "check" && <span className="asset-rights" title={rights.get(a.id)?.sellReason}>
+                <span className="badge warn">売る前に要確認</span>
+                <button className="button tiny" onClick={() => recordCommercial(a, true)}>規約を読んだ: 売ってよい</button>
+                <button className="button tiny" onClick={() => recordCommercial(a, false)}>売れない</button>
+              </span>}
+              {a.commercial !== undefined && <span className="asset-rights"><span className={a.commercial ? "badge ok" : "badge error"}>{a.commercial ? "商用可と記録" : "商用不可と記録"}</span><button className="button tiny" onClick={() => recordCommercial(a, undefined)}>取り消す</button></span>}
+            </div>
           </div>;
         })}
       </div>

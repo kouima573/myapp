@@ -182,3 +182,43 @@ export async function cmdArtBackground(root: string, flags: Flags): Promise<numb
   if (code === 0) console.log(`OK art background: ${assetId}（${name}）を登録しました。戦闘の背景に "${assetId}" を指定して使えます`);
   return code;
 }
+
+/**
+ * `rpg art tidy --file <AIで作った画像> --kind walk|attack|portrait [--out 整えた.png] [--project <dir> --id <素材ID> [--tool "ChatGPT（画像生成）"]]`
+ * ChatGPT などで作った大きなシートを工房の形（64×64 の4×4、96×96 の5×1）に整える。--id を付けるとプロジェクトに登録する（ai-image）。
+ */
+export async function cmdArtTidy(root: string, flags: Flags): Promise<number> {
+  const { tidySheet, TIDY_LAYOUT } = await import("./artgen/tidy");
+  const { decodePng } = await import("./artgen/png");
+  const { Img } = await import("./artgen/core");
+  const file = str(flags, "file"), kind = str(flags, "kind") as keyof typeof TIDY_LAYOUT | undefined;
+  if (!file || !kind || !(kind in TIDY_LAYOUT)) { console.log(`ERROR --file <画像.png> と --kind ${Object.keys(TIDY_LAYOUT).join("|")} が必要です`); return 2; }
+  const id = str(flags, "id"), out = str(flags, "out");
+  if (!id && !out) { console.log("ERROR --out <整えた.png>（ファイルに書き出す）か --id <素材ID>（プロジェクトに登録）のどちらかを付けてください"); return 2; }
+  if (id && !/^[a-z0-9][a-z0-9-]*$/.test(id)) { console.log("ERROR --id は英小文字・数字・ハイフンで"); return 2; }
+  let result;
+  try {
+    const decoded = decodePng(await fs.readFile(path.resolve(file)));
+    result = tidySheet({ width: decoded.w, height: decoded.h, data: decoded.data }, kind);
+  } catch (error) { console.log(`ERROR 整えられません: ${error instanceof Error ? error.message : String(error)}（PNG だけ読めます）`); return 1; }
+  const img = new Img(result.image.width, result.image.height);
+  img.data.set(result.image.data);
+  const png = encodePng(img);
+  for (const note of result.notes) console.log(`  ${note}`);
+  if (out) { await fs.writeFile(path.resolve(out), png); console.log(`OK art tidy: ${out}（${TIDY_LAYOUT[kind].label}）`); }
+  if (!id) return 0;
+  const tool = str(flags, "tool") ?? "AI画像生成";
+  const tmp = path.join(root, ".rpg-studio", `${id}.png`);
+  await fs.mkdir(path.dirname(tmp), { recursive: true });
+  await fs.writeFile(tmp, png);
+  const L = TIDY_LAYOUT[kind];
+  const code = await addAsset(root, {
+    file: tmp, id, kind: kind === "walk" ? "character" : kind === "attack" ? "animation" : "portrait", tile: `${L.frameW}x${L.frameH}`, columns: String(L.cols), rows: String(L.rows),
+    ...(kind === "walk" ? { "frame-ms": "160" } : kind === "attack" ? { "frame-ms": "90" } : {}),
+    origin: "generated", source: "ai-image", license: `${tool} の利用規約に従う`, generator: tool, "no-redistribute": true,
+    notes: `AIで作った絵を rpg art tidy で整えて取り込み（元: ${path.basename(file)}）。${result.notes.join("。")}`, ...(flags.replace ? { replace: true } : {}),
+  }, kind === "walk" ? { frameOrder: [0, 1, 2, 3], loop: true } : kind === "attack" ? { loop: false } : {});
+  await fs.rm(tmp, { force: true });
+  if (code === 0) console.log(`OK art tidy: ${id} を登録しました。売るゲームに使う前に、${tool} の規約を読んで assets.json に "commercial": true を記録してください`);
+  return code;
+}

@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "title": "画風の見本（主人公）",
+  "note": "同じオリジナルの主人公（剣士）を画風ごとに描いた見本。ChatGPT（画像生成）で作り、rpg art tidy で工房の形（歩く絵・攻撃 64×64 の4×4、顔 96×96 の5×1）に整えた。売るゲームに使う前に、生成サービス（OpenAI）の規約を読んで commercial を記録すること。",
+  "provenance": {
+    "origin": "generated",
+    "sourceId": "ai-image",
+    "source": "ChatGPT（画像生成）",
+    "license": "生成サービス（OpenAI）の利用規約に従う",
+    "tool": "ChatGPT（画像生成）＋ rpg art tidy"
+  },
+  "sets": [
+    {
+      "id": "classic",
+      "label": "王道（16ビット風）",
+      "feature": "ほどよい陰影と色数",
+      "mood": "王道・冒険譚",
+      "suits": "シナリオ重視のRPG・長編",
+      "walk": "classic-walk.png",
+      "face": "classic-face.png",
+      "attack": "classic-attack.png"
+    },
+    {
+      "id": "retro",
+      "label": "レトロ（8ビット風）",
+      "feature": "色数が少なくシンプル・太い黒ぶち",
+      "mood": "レトロ・懐かしい",
+      "suits": "レトロRPG・短編・実験的な作品",
+      "walk": "retro-walk.png",
+      "face": "retro-face.png",
+      "attack": "retro-attack.png"
+    },
+    {
+      "id": "chibi",
+      "label": "ちびキャラ（かわいい）",
+      "feature": "2頭身くらいで親しみやすい・大きな目",
+      "mood": "明るい・ポップ",
+      "suits": "会話の多い作品・日常系・ライトなRPG",
+      "walk": "chibi-walk.png",
+      "face": "chibi-face.png",
+      "attack": "chibi-attack.png"
+    },
+    {
+      "id": "chibi2",
+      "label": "ちびキャラ（別案）",
+      "feature": "頭の大きいずんぐり体型・茶色の目",
+      "mood": "明るい・素朴",
+      "suits": "ライトなRPG・短編",
+      "walk": "chibi2-walk.png",
+      "face": "chibi2-face.png",
+      "attack": "chibi2-attack.png"
+    },
+    {
+      "id": "real",
+      "label": "リアル寄り（高精細）",
+      "feature": "頭身が高く描き込みが細かい",
+      "mood": "重厚・ドラマチック",
+      "suits": "本格RPG・世界観を見せたい作品",
+      "walk": "real-walk.png",
+      "face": "real-face.png",
+      "attack": "real-attack.png"
+    },
+    {
+      "id": "dark",
+      "label": "ダーク（渋め・重厚）",
+      "feature": "暗めの配色と重い質感",
+      "mood": "陰鬱・シリアス",
+      "suits": "ダークファンタジー・ミステリー・人間ドラマ",
+      "walk": "dark-walk.png",
+      "face": "dark-face.png",
+      "attack": "dark-attack.png"
+    },
+    {
+      "id": "action",
+      "label": "アクション（動き重視）",
+      "feature": "大きくなびくマント・鮮やかな色・強い斬撃",
+      "mood": "爽快・アクション重視",
+      "suits": "アクションRPG・戦闘が中心の作品",
+      "walk": "action-walk.png",
+      "face": "action-face.png",
+      "attack": "action-attack.png"
+    }
+  ]
+}

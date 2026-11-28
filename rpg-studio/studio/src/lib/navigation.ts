@@ -24,7 +24,7 @@ export const SECTION_WORDS: Record<string, string[]> = {
   rules: ["ルール", "特性", "条件", "フラグ", "変数", "種族"],
   skills: ["スキル", "成長", "パネル", "レベル"],
   scripts: ["コード", "TypeScript", "プログラム", "スクリプト", "独自"],
-  character: ["キャラ", "キャラクター", "顔", "顔グラ", "立ち絵", "敵の絵", "モンスターの絵", "タイル作り", "背景", "戦闘背景", "素材作り"],
+  character: ["キャラ", "キャラクター", "顔", "顔グラ", "立ち絵", "敵の絵", "モンスターの絵", "タイル作り", "背景", "戦闘背景", "素材作り", "画風", "主人公", "ChatGPT", "AIの絵", "画像生成"],
   pixel: ["絵", "ドット", "ドット絵", "お絵かき", "描く", "画像", "色替え", "アニメ"],
   song: ["音楽", "BGM", "曲", "効果音", "作曲", "おまかせ作曲", "音楽AI", "Suno", "SOUNDRAW", "WAV", "楽譜", "サウンド"],
   library: ["ライブラリ", "内蔵素材", "共有素材"],
@@ -41,6 +41,7 @@ export const SECTION_WORDS: Record<string, string[]> = {
 /** Features inside screens (so "体験版" finds the screen it lives in). */
 export const FEATURES: Array<{ label: string; section: string; words: string[] }> = [
   { label: "販売前チェック", section: "checks", words: ["販売", "売る", "公開前", "権利"] },
+  { label: "素材の「売ってよい」を記録する（規約を読んだ）", section: "assets", words: ["商用", "商用可", "規約", "要確認", "売ってよい"] },
   { label: "体験版を作る", section: "checks", words: ["体験版", "デモ", "無料版"] },
   { label: "作品ページの材料（カバー画像・スクリーンショット・紹介文）", section: "checks", words: ["作品ページ", "カバー", "スクショ", "スクリーンショット", "紹介文", "itch", "BOOTH"] },
   { label: "素材パックとして書き出す（素材だけを配る・売る）", section: "assets", words: ["素材パック", "素材だけ", "配布", "販売"] },
@@ -48,6 +49,8 @@ export const FEATURES: Array<{ label: string; section: string; words: string[] }
   { label: "おまかせ作曲（場面を選ぶだけ）", section: "song", words: ["作曲", "BGM", "曲", "おまかせ"] },
   { label: "音楽AIで作る（リンクと注文文）", section: "song", words: ["音楽AI", "AI作曲", "Suno", "SOUNDRAW", "AIVA"] },
   { label: "曲をWAVで書き出す", section: "song", words: ["WAV", "書き出し", "音声ファイル"] },
+  { label: "画風の見本（主人公）を入れる", section: "character", words: ["画風", "見本", "主人公", "16ビット", "8ビット", "ちびキャラ", "ダーク"] },
+  { label: "AI（ChatGPTなど）で作った絵を整えて取り込む", section: "character", words: ["AI", "ChatGPT", "画像生成", "プロンプト", "スプライトシート", "取り込む", "整える"] },
   { label: "キャラクター・顔グラフィックを作る", section: "character", words: ["キャラ", "顔", "立ち絵", "主人公"] },
   { label: "敵・モンスターを作る", section: "character", words: ["敵", "モンスター"] },
   { label: "タイル集を作る", section: "character", words: ["タイル", "床", "壁", "地面"] },

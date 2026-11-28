@@ -239,7 +239,9 @@ textarea { resize: vertical; }
 .asset-thumb img { max-width: 40px; max-height: 40px; image-rendering: pixelated; }
 .asset-main { min-width: 0; }
 .asset-main .small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.asset-flags { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.asset-flags { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+.asset-rights { display: inline-flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.button.tiny { padding: 1px 7px; font-size: 11px; min-height: 0; }
 .tag { font-size: 10px; padding: 1px 6px; border-radius: 4px; background: var(--surface-3); color: var(--muted); }
 .cue-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
 .card h4.sub { margin: 6px 0 0; font-size: 11px; color: var(--amber); }
@@ -709,3 +711,19 @@ textarea.board { font: 13px/1.25 ui-monospace, monospace; letter-spacing: .15em;
 .screen-guide-more ul { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 3px; line-height: 1.55; }
 .screen-guide-other { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .start-card a.button { color: inherit; text-decoration: none; display: inline-flex; align-items: center; }
+
+/* 画風の見本・AIの絵の取り込み */
+.hero-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.hero-card { border: 1px solid var(--line); border-radius: 8px; background: var(--well); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.hero-card ul { margin: 0; padding-left: 1.1em; line-height: 1.55; }
+.hero-previews { display: flex; gap: 8px; }
+.hero-preview { image-rendering: pixelated; background: repeating-conic-gradient(#2a2f2a 0 25%, #222622 0 50%) 0 0 / 16px 16px; border-radius: 4px; }
+.hero-faces { width: 100%; image-rendering: pixelated; background: #222622; border-radius: 4px; }
+.ai-tidy-preview { image-rendering: pixelated; max-width: 100%; background: repeating-conic-gradient(#2a2f2a 0 25%, #222622 0 50%) 0 0 / 16px 16px; border-radius: 4px; }
+
+.ai-prompts { margin: 6px 0 10px; }
+.ai-prompts > summary { cursor: pointer; font-weight: 600; }
+.ai-prompt { margin: 6px 0; }
+.ai-prompt pre { white-space: pre-wrap; background: var(--panel-2, rgba(0,0,0,.18)); padding: 6px 8px; border-radius: 6px; margin: 4px 0 0; max-height: 14em; overflow: auto; }
+.ai-prompts .grow { flex: 1; min-width: 14em; display: flex; gap: 6px; align-items: center; }
+.hero-samples .row label, .ai-tidy .row > label { white-space: nowrap; }

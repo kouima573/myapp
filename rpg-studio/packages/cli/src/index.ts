@@ -56,6 +56,7 @@ const USAGE = `RPG Studio CLI
   rpg release snapshot --project <dir> [--version 1.0.0]                        公開する版のセーブ見本を releases/<版>/saves/ に残す（更新したとき古いセーブで動くか確かめるため）
   rpg chat     <cards|card|plan|pack|apply> --project <dir>                        チャットのAI（ChatGPTなど）と作る: 作業カード・依頼文・返事の取り込み
   rpg asset    catalog <check|verify> --project <dir>                              取得元カタログの見直し（サイトには接続しない・確認日は人が読んだときだけ）
+  rpg art      tidy --file <AIの画像.png> --kind walk|attack|portrait [--out 整えた.png] [--project <dir> --id <素材ID>]   ChatGPT などで作った絵を工房の形に整える
   rpg art      portrait --project <dir> --id <id> [--character chr-xxx | --from <見本ID>]   顔グラフィック（表情5つ）を作る
   rpg art      background --project <dir> --id <id> --name <名前> [--preset meadow] [--spec '<JSON>']   戦闘背景を作る
   rpg art      monster --project <dir> --id <id> --name <名前> [--from <見本ID> | --family slime | --random <シード>] [--body #色 --extra big] [--look legacy]   敵を作る
@@ -486,6 +487,7 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
     case "asset": if (parsed.sub === "catalog") { const { cmdSourceCatalog } = await import("./sourceCatalog"); return cmdSourceCatalog(parsed.args[0], parsed.args.slice(1), parsed.flags, projectDir(parsed.flags)); }
       return cmdAsset(parsed.sub, projectDir(parsed.flags), parsed.flags);
     case "art": {
+      if (parsed.sub === "tidy") { const { cmdArtTidy } = await import("./characterCmd"); return cmdArtTidy(projectDir(parsed.flags), parsed.flags); }
       if (parsed.sub === "portrait") { const { cmdArtPortrait } = await import("./characterCmd"); return cmdArtPortrait(projectDir(parsed.flags), parsed.flags); }
       if (parsed.sub === "background") { const { cmdArtBackground } = await import("./characterCmd"); return cmdArtBackground(projectDir(parsed.flags), parsed.flags); }
       if (parsed.sub === "monster") { const { cmdArtMonster } = await import("./characterCmd"); return cmdArtMonster(projectDir(parsed.flags), parsed.flags); }

@@ -394,3 +394,16 @@ v2.5 の作業コピーは、6.23（2回目）の修正より前の版を元に�
 - `ARTGEN_VERSION` 2。`rpg art generate --only characters,monsters` で library/ を作り直し、genre-gallery のライブラリ由来のキャラ・敵（21点）を差し替え
 - 工房の「素材作り」のキャラクター・敵に「画風」の選択。CLI `rpg art character|monster --look legacy`
 - TinyMusic: 公式サイト・規約を確認できず、紹介サイトの情報も食い違う（料金表では商用利用は含まれない、FAQ では有料プランは商用可）。取得元カタログに `tinymusic`（commercial: unknown、url なし、紹介ページへのリンク）。音楽画面では「公式サイトを確認できていません」と表示
+
+## 24. AIで作った主人公の絵（画風の見本・整える処理・商用可の記録）（2026-11-28）
+
+ユーザーの方針: 内蔵ジェネレーターで画風を作り分ける試み（retro/chibi/tall/dark/action）は「ダメですね」。絵は ChatGPT に任せるので、そのプロンプトを。ユーザーが ChatGPT で作った23枚（設定画1枚＋画風ごとの歩く絵・顔・攻撃）を送ってきた。
+
+- 試作の画風（`packages/cli/src/artgen/looks.ts` の retro/chibi/tall/dark/action）はコードに残すが、工房の選択肢から外した（キャラクター作りの「画風」は「すっきり（標準）」と「旧スタイル」だけ）。classic の出力は変えていない
+- 整える処理 `packages/cli/src/artgen/tidy.ts`（純粋関数、CLI と工房の両方で使う）: 背景消し（四すみの色と同じで、ふちから続く部分）→ 半透明を二値化 → マスに切り分け、シート全体で同じ倍率（攻撃は1・4コマ目の大きさが基準）→ 歩く絵・攻撃は行ごとに足元と左右をそろえる（顔は1つずつ）→ 各ドットは元の色の中央値 → 色数128以内（メディアンカット `reducePalette`）。テスト `packages/cli/src/tidy.test.ts`
+- CLI `rpg art tidy --file --kind walk|attack|portrait [--out] [--project --id --tool --replace]`（`characterCmd.ts` の `cmdArtTidy`。登録は source ai-image・再配布不可）
+- 工房: 「素材作り」の先頭タブ「画風の見本（主人公）」（`HeroSamplesSection.tsx`）と最後のタブ「AIで作った絵を取り込む」（`AiTidySection.tsx`。ChatGPTに頼む文のコピー `studio/src/lib/aiArtPrompts.ts`、整えた結果の確認、登録）。登録は `registerGenerated.ts` の `registerAiPicture`（歩く絵＝character 160ms、攻撃＝animation 90ms くり返さない、顔＝portrait 96×96 の5つ）。取り込み前に `prepareForAiPictures`（共有用ひな形なら設定を外すか確認、ai-image を有効に）
+- 見本 `studio/public/samples/heroes/`（約480KB、`heroes.json` に出どころ ai-image）。アップロード画像との対応（会話の中の番号）: 王道 02・03・04、レトロ 05・06・08、ちびキャラ 12・13・14、ちびキャラ（別案）09・10・11、リアル寄り 15・16・17、ダーク 18・19・20、アクション 21・22・23。01（設定画）と 07（レトロの攻撃の別案）は使っていない。元画像（約40MB）はコミットしていない。どれをどの画風にするかは推測なので、ユーザーの指示で入れ替えてよい
+- 商用可の記録: 工房に画面がなく「assets.json に手で書く」案内だった。素材画面の素材一覧で、販売前チェックが「要確認」の素材に「規約を読んだ: 売ってよい／売れない」（`commercial` と `termsCheckedAt`）、記録済みなら「取り消す」。AIの絵の取り込み2か所にも「規約を読み、売るゲームに使えると確かめた」
+- 文書: `docs/ai-art-prompts.md`（頼む文・画風・うまくいかないとき・整える処理・権利）、asset-guide §5・selling・README に一行ずつ
+- 権利: ChatGPT で作った見本も ai-image（OpenAI の規約しだい、verifiedAt は付けない）。素材パック・共有用ひな形には入らない

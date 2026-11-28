@@ -26,7 +26,7 @@ export function assetRights(project: Pick<ProjectManifest, "assetPolicy">, asset
     else if (!source) { sell = "check"; sellReason = asset.origin === "generated" ? "生成に使ったツール・サービスの規約で商用可か確認してください" : "取得元が記録されていません"; }
     else if (source.commercial === "allowed") { sell = asset.termsCheckedAt ? "ok" : "check"; sellReason = asset.termsCheckedAt ? `「${source.name}」は商用可（規約確認 ${asset.termsCheckedAt}）` : `「${source.name}」は商用可とされますが、規約を読んだ日（termsCheckedAt）がありません`; }
     else if (source.commercial === "prohibited") { sell = "block"; sellReason = `「${source.name}」の素材はこの使い方では商用不可とされています`; }
-    else { sell = "check"; sellReason = `「${source.name}」は素材ごとに条件が違います。規約を読んで assets.json の commercial に true / false を記録してください`; }
+    else { sell = "check"; sellReason = `「${source.name}」は素材ごとに条件が違います。規約を読んで記録してください（工房の「素材」画面の「規約を読んだ: 売ってよい／売れない」、または assets.json の commercial に true / false）`; }
 
     // Giving away / selling the raw file as part of an asset pack.
     let pack: RightsStatus = "block", packReason = "他の人の素材は、素材のまま配ったり売ったりできないのが普通です";
