@@ -6,6 +6,7 @@
  */
 import { Img, Mask, outline, parseHex, shade as shadeRaw, shift, type Color } from "./core";
 import { mask, P, R } from "./paint";
+import { downsample2, gradeDark, quantize, upsample2, vivid, type Look } from "./looks";
 
 export type Facing = "down" | "left" | "right" | "up";
 export const FACINGS: Facing[] = ["down", "left", "right", "up"]; // row order used by packages/runtime/src/render.ts
@@ -50,6 +51,27 @@ const GEO_CLASSIC: Record<BodyType, Geo> = {
   child: { hx: 16, hy: 12.5, hrx: 7.2, hry: 6.6, ty: 18.5, th: 5.5, tw: 9, ly: 24 },
   stout: { hx: 16, hy: 11, hrx: 7.6, hry: 6.8, ty: 17.5, th: 7, tw: 12, ly: 24.5 },
 };
+/** Chibi look: about 2 heads tall, big round head. */
+const GEO_CHIBI: Record<BodyType, Geo> = {
+  adult: { hx: 16, hy: 11.5, hrx: 8.5, hry: 8.2, ty: 19, th: 5.5, tw: 10, ly: 24.5 },
+  slim: { hx: 16, hy: 11.5, hrx: 8.2, hry: 8, ty: 19, th: 5.5, tw: 9, ly: 24.5 },
+  child: { hx: 16, hy: 12.5, hrx: 8.6, hry: 8, ty: 20, th: 4.5, tw: 9, ly: 25 },
+  stout: { hx: 16, hy: 12, hrx: 8.6, hry: 8, ty: 19.5, th: 5.5, tw: 12, ly: 25 },
+};
+/** Tall (realistic) and dark looks: smaller head, longer body and legs (about 3.3 heads). */
+const GEO_TALL: Record<BodyType, Geo> = {
+  adult: { hx: 16, hy: 7.5, hrx: 5.8, hry: 5.5, ty: 12.5, th: 9, tw: 9, ly: 21 },
+  slim: { hx: 16, hy: 7.5, hrx: 5.5, hry: 5.4, ty: 12.5, th: 9, tw: 8, ly: 21 },
+  child: { hx: 16, hy: 11, hrx: 6, hry: 5.6, ty: 16, th: 6.5, tw: 8, ly: 22.5 },
+  stout: { hx: 16, hy: 8.5, hrx: 6, hry: 5.6, ty: 13.5, th: 9, tw: 12, ly: 22.5 },
+};
+/** Body geometry for a spec's look (used by the attack sheet to find the hands). */
+export function bodyGeo(spec: CharacterSpec): Geo {
+  const look = spec.look ?? "classic";
+  const set = look === "legacy" ? GEO : look === "chibi" ? GEO_CHIBI : look === "tall" || look === "dark" ? GEO_TALL : GEO_CLASSIC;
+  return { ...set[spec.body ?? "adult"] };
+}
+export type { Geo };
 const FEET = 29; // shoes occupy rows 29..30
 
 const OUTLINE = parseHex("#231b26");
@@ -57,16 +79,18 @@ const EYE = parseHex("#2a2034");
 
 type Layer = { m: Mask; colors: Color[]; opts?: Parameters<typeof shadeRaw>[3] };
 
-/**
- * 画風（look）: "classic"（標準。すっきりした2頭身強・ベタ塗りの陰影・色つきのふち・前髪・下寄りの目）と
- * "legacy"（旧スタイル。ディザの陰影・黒いふち）。ジャンルで広く共通する描き方の約束ごとに合わせたもので、
- * 特定の作品のキャラクターをまねたものではない。
- */
-export type Look = "classic" | "legacy";
-export const LOOK_LABELS: Record<Look, string> = { classic: "すっきり（標準）", legacy: "旧スタイル（ざらっとした陰影）" };
+/** 画風（look）の一覧と説明は looks.ts。ここでは頭身・陰影・顔・歩幅・後処理を画風ごとに切り替える。 */
+export { LOOKS, LOOK_INFO, LOOK_LABELS, type Look } from "./looks";
+let LOOK: Look = "classic";
 let CLASSIC = true;
+/** Walk stride in pixels (the action look takes bigger steps). */
+let STRIDE = 2;
 /** shade() with the current look: no dithering in the classic look (clean colour steps). */
-const shade = (img: Img, m: Mask, colors: Color[], opts: Parameters<typeof shadeRaw>[3] = {}) => shadeRaw(img, m, colors, CLASSIC ? { ...opts, dither: false } : opts);
+const shade = (img: Img, m: Mask, colors: Color[], opts: Parameters<typeof shadeRaw>[3] = {}) => {
+  // Retro: only two flat tones per part (shadow and base), so parts keep their own colours when the picture is shrunk.
+  if (LOOK === "retro" && colors.length > 2) { const n = colors.length; colors = [colors[Math.floor(n * 0.3)]!, colors[Math.floor(n * 0.7)]!]; }
+  shadeRaw(img, m, colors, CLASSIC ? { ...opts, dither: false, gloss: LOOK === "retro" ? false : opts.gloss } : opts);
+};
 
 /** Draws one frame (32×32) of a character. */
 export function drawCharacterFrame(spec: CharacterSpec, facing: Facing, frame: number): Img {
@@ -74,8 +98,10 @@ export function drawCharacterFrame(spec: CharacterSpec, facing: Facing, frame: n
   const dir: "down" | "side" | "up" = facing === "down" ? "down" : facing === "up" ? "up" : "side";
   const img = new Img(32, 32);
   const body = spec.body ?? "adult";
-  CLASSIC = (spec.look ?? "classic") === "classic";
-  const g = { ...(CLASSIC ? GEO_CLASSIC : GEO)[body] };
+  LOOK = spec.look ?? "classic";
+  CLASSIC = LOOK !== "legacy";
+  STRIDE = LOOK === "action" ? 3 : 2;
+  const g = bodyGeo(spec);
   const step = frame === 1 ? 1 : frame === 3 ? -1 : 0;
   const ghost = spec.special === "ghost";
   const float = ghost ? [0, -1, -1, 0][frame]! : 0;
@@ -101,15 +127,17 @@ export function drawCharacterFrame(spec: CharacterSpec, facing: Facing, frame: n
   }
   if (spec.cape && dir !== "up") {
     const m = mask();
-    if (dir === "down") m.poly([[cx - g.tw / 2 - 1, ty + 1], [cx + g.tw / 2 + 1, ty + 1], [cx + g.tw / 2 + 3, 28], [cx - g.tw / 2 - 3, 28]]);
-    else m.poly([[cx + 1, ty], [cx + 4, ty + 1], [cx + 7 + (step ? 1 : 0), 28], [cx, 28]]);
+    // The action look lets the cape fly out more (and flutter with the steps).
+    const fly = LOOK === "action" ? 2 + (frame % 2) : 0;
+    if (dir === "down") m.poly([[cx - g.tw / 2 - 1, ty + 1], [cx + g.tw / 2 + 1, ty + 1], [cx + g.tw / 2 + 3 + fly, 28], [cx - g.tw / 2 - 3 - fly, 28]]);
+    else m.poly([[cx + 1, ty], [cx + 4, ty + 1], [cx + 7 + (step ? 1 : 0) + fly * 2, 28 - fly], [cx, 28]]);
     add(m, R(darkenHex(spec.cape)));
   }
   if (hair && dir === "down" && (spec.hair!.style === "long")) add(mask().rect(cx - g.hrx, hy - 1, g.hrx * 2, g.hry + 6), R(darkenHex(spec.hair!.color)));
   if (spec.item && dir === "up") drawItem(spec.item, add, cx, ty, dir, step, true);
   if (dir === "side") {
     // far arm (behind the body)
-    const ax = cx + 1 - step * 2;
+    const ax = cx + 1 - step * STRIDE;
     add(mask().stroke(cx + 1, ty + 2, ax, ty + g.th - 2, 1.3), shiftRamp(spec.outfit.type === "armor" ? R(P.iron) : main, -0.2));
   }
 
@@ -118,11 +146,11 @@ export function drawCharacterFrame(spec: CharacterSpec, facing: Facing, frame: n
     const legTop = g.ly + lift;
     if (dir === "side") {
       const front = mask(), back = mask();
-      front.rect(cx - 2 - step * 2, legTop, 3, FEET - legTop);
-      back.rect(cx + step * 2 - 1, legTop, 3, FEET - legTop);
+      front.rect(cx - 2 - step * STRIDE, legTop, 3, FEET - legTop);
+      back.rect(cx + step * STRIDE - 1, legTop, 3, FEET - legTop);
       if (!long || true) { add(back, shiftRamp(pants, -0.15), { round: 0.3 }); add(front, pants, { round: 0.3 }); }
-      add(mask().rect(cx + step * 2 - 2, FEET, 4, 2), shoes);
-      add(mask().rect(cx - 3 - step * 2, FEET, 4, 2), shoes);
+      add(mask().rect(cx + step * STRIDE - 2, FEET, 4, 2), shoes);
+      add(mask().rect(cx - 3 - step * STRIDE, FEET, 4, 2), shoes);
     } else {
       const lUp = step === 1 ? 1 : 0, rUp = step === -1 ? 1 : 0;
       const legW = body === "stout" ? 4 : 3;
@@ -179,7 +207,7 @@ export function drawCharacterFrame(spec: CharacterSpec, facing: Facing, frame: n
   const arms: Array<{ m: Mask; hand: Mask }> = [];
   if (!ghost) {
     if (dir === "side") {
-      const ax = cx - 1 + step * 2;
+      const ax = cx - 1 + step * STRIDE;
       const m = mask().stroke(cx - 1, ty + 2, ax, ty + g.th - 2, 1.3);
       arms.push({ m, hand: mask().ellipse(ax, ty + g.th - 1, 1.5, 1.5) });
     } else {
@@ -209,23 +237,34 @@ export function drawCharacterFrame(spec: CharacterSpec, facing: Facing, frame: n
   for (const e of ears) shade(img, e, skin, { bevel: 1 });
   shade(img, head, skin, { bevel: 4, round: 0.35, dither: false });
 
-  // face
-  if (dir !== "up" && spec.special !== "robot") {
-    const ey = Math.round(hy + (CLASSIC ? 2 : 1));
+  // face (the retro look draws its face after shrinking the picture)
+  const sharp = LOOK === "tall" || LOOK === "dark";
+  if (dir !== "up" && spec.special !== "robot" && LOOK !== "retro") {
+    const ey = Math.round(hy + (sharp ? 1 : CLASSIC ? 2 : 1));
+    const dxE = Math.round(g.hrx * 0.4); // eyes at cx - dxE and cx + dxE - 1 (symmetric around the head centre)
     const eyeColor = spec.special === "skeleton" ? parseHex("#1a1418") : ghost ? parseHex("#3a3050") : EYE;
+    const blush = !ghost && spec.special !== "skeleton" && !sharp;
     if (dir === "down") {
-      for (const ex of [cx - 3, cx + 2]) { img.set(ex, ey, eyeColor); img.set(ex, ey - 1, eyeColor); if (spec.special === "skeleton") img.set(ex + (ex < cx ? -1 : 1), ey, eyeColor); }
-      if (!ghost && spec.special !== "skeleton") {
-        const cheek = CLASSIC ? ey + 1 : ey + 2;
-        img.set(cx - 4, cheek, mixC(skin[2]!, 0xe07070, CLASSIC ? 0.45 : 0.35)); img.set(cx + 3, cheek, mixC(skin[2]!, 0xe07070, CLASSIC ? 0.45 : 0.35));
-        // A small mouth keeps the face from looking blank.
-        if (CLASSIC && !spec.beard) img.set(cx - 1, ey + 2, mixC(skin[1]!, 0xa04040, 0.35));
+      for (const ex of [cx - dxE, cx + dxE - 1]) {
+        img.set(ex, ey, eyeColor); img.set(ex, ey - 1, eyeColor);
+        if (spec.special === "skeleton") img.set(ex + (ex < cx ? -1 : 1), ey, eyeColor);
+        // chibi: wider eyes with a shine
+        else if (LOOK === "chibi" && !ghost) { const ox = ex < cx ? ex - 1 : ex + 1; img.set(ox, ey, eyeColor); img.set(ox, ey - 1, eyeColor); img.set(ex < cx ? ex : ex, ey - 1, 0xffffff); }
       }
+      if (blush) {
+        const cheek = CLASSIC ? ey + 1 : ey + 2;
+        const cl = cx - dxE - (LOOK === "chibi" ? 2 : 1), cr = cx + dxE + (LOOK === "chibi" ? 1 : 0);
+        img.set(cl, cheek, mixC(skin[2]!, 0xe07070, CLASSIC ? 0.45 : 0.35)); img.set(cr, cheek, mixC(skin[2]!, 0xe07070, CLASSIC ? 0.45 : 0.35));
+        // A small mouth keeps the face from looking blank.
+        if (CLASSIC && !spec.beard) img.set(cx - 1, ey + 2, mixC(skin[1]!, 0xa04040, LOOK === "chibi" ? 0.55 : 0.35));
+      }
+      if (sharp && !ghost && spec.special !== "skeleton") img.set(cx - 1, ey - 2, mixC(skin[1]!, 0x402020, 0.25)); // a hint of brow shadow
       if (spec.special === "skeleton") { img.set(cx - 1, ey + 3, eyeColor); img.set(cx + 1, ey + 3, eyeColor); img.set(cx, ey + 2, eyeColor); }
     } else {
-      const ex = cx - 4;
+      const ex = cx - dxE - 1;
       img.set(ex, ey, eyeColor); img.set(ex, ey - 1, eyeColor);
-      if (CLASSIC && !ghost && spec.special !== "skeleton") img.set(ex + 1, ey + 1, mixC(skin[2]!, 0xe07070, 0.45));
+      if (LOOK === "chibi" && !ghost && spec.special !== "skeleton") { img.set(ex - 1, ey, eyeColor); img.set(ex, ey - 1, 0xffffff); img.set(ex - 1, ey - 1, eyeColor); }
+      if (blush) img.set(ex + 1, ey + 1, mixC(skin[2]!, 0xe07070, 0.45));
       if (spec.special === "skeleton") img.set(ex + 1, ey, eyeColor);
     }
   }
@@ -281,7 +320,24 @@ export function drawCharacterFrame(spec: CharacterSpec, facing: Facing, frame: n
   if (spec.item && spec.item !== "shield" && dir !== "up") drawItem(spec.item, (m, c, o) => shade(img, m, c, o), cx, ty, dir, step, false);
 
   if (ghost) for (let i = 3; i < img.data.length; i += 4) if (img.data[i]! > 0) img.data[i] = 215;
-  outline(img, ghost ? { fixed: parseHex("#3a3a5a") } : CLASSIC ? { amount: 0.45 } : { fixed: OUTLINE });
+  if (LOOK === "retro") {
+    // Retro: half resolution, few colours, a near-black outline, then the face on the coarse grid.
+    const small = quantize(downsample2(img), 12);
+    if (dir !== "up" && spec.special !== "robot") {
+      const ey = Math.round((hy + 1.5) / 2);
+      for (const x of dir === "down" ? [6, 9] : [6]) small.set(x, ey, EYE);
+    }
+    outline(small, { fixed: parseHex("#120e18") });
+    const out = upsample2(small);
+    return flip ? mirror(out) : out;
+  }
+  if (LOOK === "dark") gradeDark(img);
+  if (LOOK === "action") {
+    vivid(img, 0.18);
+    // lean forward when walking sideways (the upper body moves one pixel towards the front)
+    if (dir === "side") for (let y = 0; y < Math.round(ty) + 2; y++) for (let x = 0; x < 31; x++) { const i = (y * 32 + x) * 4, j = i + 4; for (let k = 0; k < 4; k++) img.data[i + k] = img.data[j + k]!; if (x === 30) for (let k = 0; k < 4; k++) img.data[j + k] = 0; }
+  }
+  outline(img, ghost ? { fixed: parseHex("#3a3a5a") } : LOOK === "dark" ? { amount: 0.7 } : CLASSIC ? { amount: LOOK === "tall" ? 0.55 : 0.45 } : { fixed: OUTLINE });
   return flip ? mirror(img) : img;
 }
 
@@ -391,7 +447,7 @@ function paintHeadgear(img: Img, type: Headgear, c: Color[], acc: Color[], dir: 
 }
 
 function drawItem(item: Item, paint: (m: Mask, c: Color[], o?: Layer["opts"]) => void, cx: number, ty: number, dir: "down" | "side" | "up", step: number, behind: boolean) {
-  const hx = dir === "down" ? cx + 7 : dir === "side" ? cx - 3 + step * 2 : cx - 7;
+  const hx = dir === "down" ? cx + 7 : dir === "side" ? cx - 3 + step * STRIDE : cx - 7;
   const hy = ty + 7;
   const wood = R(P.woodDark), metal = R("#c8ccd4");
   switch (item) {
