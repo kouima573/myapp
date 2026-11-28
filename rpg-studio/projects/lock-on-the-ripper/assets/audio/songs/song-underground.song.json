@@ -1,0 +1,29 @@
+{
+  "formatVersion": 1,
+  "title": "ダンジョンのテーマ 5",
+  "tempo": 95,
+  "loop": true,
+  "tracks": [
+    {
+      "name": "メロディ",
+      "wave": "triangle",
+      "volume": 0.2,
+      "notes": "C5/2. G#4/4 | F5/2. C#5/4 | D#5/2. F5/4 | C5/1 | C5/2. G#4/4 | F5/4 F5/4 D#5/2 | D#5/4 F5/4 D#5/2 | F5/4. D#5/8 F5/2",
+      "transpose": 0
+    },
+    {
+      "name": "ベース",
+      "wave": "triangle",
+      "volume": 0.24,
+      "notes": "A#1/2 F2/2 | D#2/2 A#2/2 | F2/2 C3/2 | A#1/2 F2/2 | A#1/2 F2/2 | F#2/2 C#3/2 | F2/2 C3/2 | A#1/2 F2/2",
+      "transpose": 0
+    },
+    {
+      "name": "伴奏",
+      "wave": "sine",
+      "volume": 0.06,
+      "notes": "C#4/1 | F#4/1 | G#4/1 | C#4/1 | C#4/1 | A#4/1 | G#4/1 | C#4/1",
+      "transpose": 0
+    }
+  ]
+}

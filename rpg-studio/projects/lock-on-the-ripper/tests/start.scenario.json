@@ -1,0 +1,19 @@
+{
+  "name": "始められる",
+  "seed": 1,
+  "steps": [
+    {
+      "advance": "all"
+    },
+    {
+      "expect": {
+        "scene": "field",
+        "mapId": "start",
+        "at": {
+          "x": 7,
+          "y": 6
+        }
+      }
+    }
+  ]
+}

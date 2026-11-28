@@ -1,0 +1,52 @@
+{
+  "formatVersion": 2,
+  "id": "lock-on-the-ripper",
+  "title": "lock-on the ripper",
+  "engineCompatibility": {
+    "min": "0.7.0"
+  },
+  "start": {
+    "mapId": "start",
+    "x": 7,
+    "y": 6,
+    "facing": "down"
+  },
+  "player": {
+    "name": "主人公",
+    "sprite": "adventurer",
+    "stats": {
+      "maxHp": 20,
+      "attack": 5,
+      "defense": 1
+    },
+    "abilities": [],
+    "items": {},
+    "traits": []
+  },
+  "flags": {},
+  "variables": {},
+  "sets": {},
+  "endings": {},
+  "verbs": {},
+  "signals": {},
+  "intro": [],
+  "maps": [
+    {
+      "id": "start",
+      "path": "maps/start.json",
+      "title": "空の舞台"
+    }
+  ],
+  "tilesetPath": "tiles.json",
+  "dialoguesPath": "dialogues/dialogues.json",
+  "eventsPath": "events/events.json",
+  "databasePath": "database.json",
+  "rulesPath": "rules.json",
+  "assetsPath": "assets.json",
+  "systems": [],
+  "modules": {},
+  "credits": [
+    "企画: lock-on the ripper の作者",
+    "タイル・主人公・効果音: RPGシステム工房 サンプル素材（MIT）"
+  ]
+}

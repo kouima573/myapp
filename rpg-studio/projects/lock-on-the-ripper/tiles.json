@@ -1,0 +1,1619 @@
+{
+  "formatVersion": 2,
+  "atlas": "village-tiles",
+  "tiles": [
+    {
+      "code": ".",
+      "name": "草地",
+      "index": 0,
+      "passable": true,
+      "color": "#627a4c"
+    },
+    {
+      "code": ":",
+      "name": "土の道",
+      "index": 1,
+      "passable": true,
+      "color": "#9b8054"
+    },
+    {
+      "code": "s",
+      "name": "石畳",
+      "index": 2,
+      "passable": true,
+      "color": "#8f927f"
+    },
+    {
+      "code": "~",
+      "name": "水辺",
+      "index": 3,
+      "passable": false,
+      "color": "#4d7f91"
+    },
+    {
+      "code": "T",
+      "name": "樹木",
+      "index": 4,
+      "passable": false,
+      "color": "#294538"
+    },
+    {
+      "code": "*",
+      "name": "草花",
+      "index": 5,
+      "passable": true,
+      "color": "#718557"
+    },
+    {
+      "code": "h",
+      "name": "漆喰壁",
+      "index": 6,
+      "passable": false,
+      "color": "#c9b994"
+    },
+    {
+      "code": "r",
+      "name": "屋根",
+      "index": 7,
+      "passable": false,
+      "color": "#934f3f"
+    },
+    {
+      "code": "d",
+      "name": "木戸",
+      "index": 8,
+      "passable": true,
+      "color": "#d3a15f"
+    },
+    {
+      "code": "f",
+      "name": "柵",
+      "index": 9,
+      "passable": false,
+      "color": "#876a44"
+    },
+    {
+      "code": "b",
+      "name": "橋",
+      "index": 10,
+      "passable": true,
+      "color": "#ad8756"
+    },
+    {
+      "code": "w",
+      "name": "遺跡の石壁",
+      "index": 11,
+      "passable": false,
+      "color": "#555e5b"
+    },
+    {
+      "code": "c",
+      "name": "板張りの床",
+      "index": 12,
+      "passable": true,
+      "color": "#8a5a36"
+    },
+    {
+      "code": "o",
+      "name": "太陽の石板",
+      "index": 13,
+      "passable": true,
+      "color": "#c8a050"
+    },
+    {
+      "code": "R",
+      "name": "大岩",
+      "index": 14,
+      "passable": false,
+      "color": "#6f7468"
+    },
+    {
+      "code": "i",
+      "name": "落ち葉の床",
+      "index": 15,
+      "passable": true,
+      "color": "#8b5a2b"
+    },
+    {
+      "code": "g",
+      "name": "岩の隙間（獣道）",
+      "index": 14,
+      "passable": false,
+      "color": "#83785d"
+    },
+    {
+      "code": "A",
+      "name": "ひび割れた石の床",
+      "index": 16,
+      "passable": true,
+      "color": "#77766b"
+    },
+    {
+      "code": "B",
+      "name": "苔むした石の床",
+      "index": 17,
+      "passable": true,
+      "color": "#66745c"
+    },
+    {
+      "code": "C",
+      "name": "石の床の継ぎ目",
+      "index": 18,
+      "passable": true,
+      "color": "#858276"
+    },
+    {
+      "code": "D",
+      "name": "遺跡の壁（上端）",
+      "index": 19,
+      "passable": false,
+      "color": "#67665b"
+    },
+    {
+      "code": "E",
+      "name": "遺跡の壁（正面）",
+      "index": 20,
+      "passable": false,
+      "color": "#57584e"
+    },
+    {
+      "code": "F",
+      "name": "崩れた柱",
+      "index": 21,
+      "passable": false,
+      "color": "#6f7068"
+    },
+    {
+      "code": "G",
+      "name": "岩の隙間（閉）",
+      "index": 22,
+      "passable": false,
+      "color": "#655f55"
+    },
+    {
+      "code": "H",
+      "name": "岩の隙間（開・獣道）",
+      "index": 23,
+      "passable": true,
+      "color": "#725d45"
+    },
+    {
+      "code": "I",
+      "name": "木の床",
+      "index": 24,
+      "passable": true,
+      "color": "#8b5635"
+    },
+    {
+      "code": "J",
+      "name": "木の壁（腰板と漆喰）",
+      "index": 25,
+      "passable": false,
+      "color": "#a39173"
+    },
+    {
+      "code": "K",
+      "name": "本棚",
+      "index": 26,
+      "passable": false,
+      "color": "#65462f"
+    },
+    {
+      "code": "L",
+      "name": "かまど",
+      "index": 27,
+      "passable": false,
+      "color": "#665d52"
+    },
+    {
+      "code": "M",
+      "name": "ベッド",
+      "index": 28,
+      "passable": false,
+      "color": "#a18b74"
+    },
+    {
+      "code": "N",
+      "name": "テーブル",
+      "index": 29,
+      "passable": false,
+      "color": "#805536"
+    },
+    {
+      "code": "O",
+      "name": "樽",
+      "index": 30,
+      "passable": false,
+      "color": "#795437"
+    },
+    {
+      "code": "P",
+      "name": "宝箱（閉）",
+      "index": 31,
+      "passable": false,
+      "color": "#97643e"
+    },
+    {
+      "code": "Q",
+      "name": "石垣",
+      "index": 32,
+      "passable": false,
+      "color": "#6e6f64"
+    },
+    {
+      "code": "S",
+      "name": "井戸",
+      "index": 33,
+      "passable": false,
+      "color": "#7a7568"
+    },
+    {
+      "code": "U",
+      "name": "畑",
+      "index": 34,
+      "passable": true,
+      "color": "#73563b"
+    },
+    {
+      "code": "V",
+      "name": "麦畑",
+      "index": 35,
+      "passable": true,
+      "color": "#b18835"
+    },
+    {
+      "code": "W",
+      "name": "花壇",
+      "index": 36,
+      "passable": false,
+      "color": "#617a43"
+    },
+    {
+      "code": "X",
+      "name": "石の階段",
+      "index": 37,
+      "passable": true,
+      "color": "#8a8677"
+    },
+    {
+      "code": "Y",
+      "name": "木の柵（縦）",
+      "index": 38,
+      "passable": false,
+      "color": "#88613e"
+    },
+    {
+      "code": "Z",
+      "name": "立て看板",
+      "index": 39,
+      "passable": false,
+      "color": "#8d603c"
+    },
+    {
+      "code": "a",
+      "name": "街灯",
+      "index": 40,
+      "passable": false,
+      "color": "#55564b"
+    },
+    {
+      "code": "e",
+      "name": "岩場",
+      "index": 41,
+      "passable": false,
+      "color": "#79624b"
+    },
+    {
+      "code": "j",
+      "name": "砂地",
+      "index": 42,
+      "passable": true,
+      "color": "#c5a06a"
+    },
+    {
+      "code": "k",
+      "name": "浅瀬",
+      "index": 43,
+      "passable": true,
+      "color": "#4d8790"
+    },
+    {
+      "code": "l",
+      "name": "深い水",
+      "index": 44,
+      "passable": false,
+      "color": "#285766"
+    },
+    {
+      "code": "m",
+      "name": "橋（縦）",
+      "index": 45,
+      "passable": true,
+      "color": "#9b7248"
+    },
+    {
+      "code": "n",
+      "name": "洞窟の入口",
+      "index": 46,
+      "passable": true,
+      "color": "#42382e"
+    },
+    {
+      "code": "p",
+      "name": "きのこ",
+      "index": 47,
+      "passable": true,
+      "color": "#9b684b"
+    },
+    {
+      "code": "0",
+      "name": "石畳",
+      "atlas": "lib-tiles-town",
+      "index": 0,
+      "key": "cobble",
+      "passable": true,
+      "color": "#8c887f"
+    },
+    {
+      "code": "1",
+      "name": "石畳（暖色）",
+      "atlas": "lib-tiles-town",
+      "index": 1,
+      "key": "cobble-warm",
+      "passable": true,
+      "color": "#9f876f"
+    },
+    {
+      "code": "2",
+      "name": "レンガ道",
+      "atlas": "lib-tiles-town",
+      "index": 2,
+      "key": "brick-road",
+      "passable": true,
+      "color": "#996658"
+    },
+    {
+      "code": "3",
+      "name": "広場の敷石",
+      "atlas": "lib-tiles-town",
+      "index": 3,
+      "key": "plaza",
+      "passable": true,
+      "color": "#a79f8f"
+    },
+    {
+      "code": "4",
+      "name": "レンガ壁",
+      "atlas": "lib-tiles-town",
+      "index": 4,
+      "key": "brick-wall",
+      "passable": false,
+      "color": "#955848"
+    },
+    {
+      "code": "5",
+      "name": "石壁",
+      "atlas": "lib-tiles-town",
+      "index": 5,
+      "key": "stone-wall",
+      "passable": false,
+      "color": "#8c8b87"
+    },
+    {
+      "code": "6",
+      "name": "砂岩の壁",
+      "atlas": "lib-tiles-town",
+      "index": 6,
+      "key": "sandstone-wall",
+      "passable": false,
+      "color": "#bb9463"
+    },
+    {
+      "code": "7",
+      "name": "板壁",
+      "atlas": "lib-tiles-town",
+      "index": 7,
+      "key": "plank-wall",
+      "passable": false,
+      "color": "#9d643a"
+    },
+    {
+      "code": "8",
+      "name": "漆喰と木組みの壁",
+      "atlas": "lib-tiles-town",
+      "index": 8,
+      "key": "plaster-wall",
+      "passable": false,
+      "color": "#c1a982"
+    },
+    {
+      "code": "9",
+      "name": "屋根（赤）",
+      "atlas": "lib-tiles-town",
+      "index": 9,
+      "key": "roof-red",
+      "passable": false,
+      "color": "#98453f"
+    },
+    {
+      "code": "q",
+      "name": "屋根（青）",
+      "atlas": "lib-tiles-town",
+      "index": 10,
+      "key": "roof-blue",
+      "passable": false,
+      "color": "#3c5291"
+    },
+    {
+      "code": "t",
+      "name": "屋根（緑）",
+      "atlas": "lib-tiles-town",
+      "index": 11,
+      "key": "roof-green",
+      "passable": false,
+      "color": "#487b4b"
+    },
+    {
+      "code": "u",
+      "name": "屋根（茶）",
+      "atlas": "lib-tiles-town",
+      "index": 12,
+      "key": "roof-brown",
+      "passable": false,
+      "color": "#7d4f36"
+    },
+    {
+      "code": "v",
+      "name": "屋根（灰）",
+      "atlas": "lib-tiles-town",
+      "index": 13,
+      "key": "roof-slate",
+      "passable": false,
+      "color": "#565c6c"
+    },
+    {
+      "code": "x",
+      "name": "屋根（紫）",
+      "atlas": "lib-tiles-town",
+      "index": 14,
+      "key": "roof-purple",
+      "passable": false,
+      "color": "#654a7e"
+    },
+    {
+      "code": "y",
+      "name": "わら屋根",
+      "atlas": "lib-tiles-town",
+      "index": 15,
+      "key": "roof-thatch",
+      "passable": false,
+      "color": "#caa556"
+    },
+    {
+      "code": "z",
+      "name": "木の扉",
+      "atlas": "lib-tiles-town",
+      "index": 16,
+      "key": "door-wood",
+      "passable": true,
+      "color": "#8c6749"
+    },
+    {
+      "code": "!",
+      "name": "レンガ壁の扉",
+      "atlas": "lib-tiles-town",
+      "index": 17,
+      "key": "door-brick",
+      "passable": true,
+      "color": "#8c6048"
+    },
+    {
+      "code": "#",
+      "name": "アーチの扉",
+      "atlas": "lib-tiles-town",
+      "index": 18,
+      "key": "door-arch",
+      "passable": true,
+      "color": "#816f60"
+    },
+    {
+      "code": "$",
+      "name": "窓",
+      "atlas": "lib-tiles-town",
+      "index": 19,
+      "key": "window",
+      "passable": false,
+      "color": "#938069"
+    },
+    {
+      "code": "%",
+      "name": "明かりの窓",
+      "atlas": "lib-tiles-town",
+      "index": 20,
+      "key": "window-lit",
+      "passable": false,
+      "color": "#a48458"
+    },
+    {
+      "code": "&",
+      "name": "レンガ壁の窓",
+      "atlas": "lib-tiles-town",
+      "index": 21,
+      "key": "window-brick",
+      "passable": false,
+      "color": "#835e56"
+    },
+    {
+      "code": "'",
+      "name": "上り階段",
+      "atlas": "lib-tiles-town",
+      "index": 22,
+      "key": "stairs-up",
+      "passable": true,
+      "color": "#878681"
+    },
+    {
+      "code": "(",
+      "name": "下り階段",
+      "atlas": "lib-tiles-town",
+      "index": 23,
+      "key": "stairs-down",
+      "passable": true,
+      "color": "#676463"
+    },
+    {
+      "code": ")",
+      "name": "橋（横）",
+      "atlas": "lib-tiles-town",
+      "index": 24,
+      "key": "bridge-h",
+      "passable": true,
+      "color": "#806151"
+    },
+    {
+      "code": "+",
+      "name": "橋（縦）",
+      "atlas": "lib-tiles-town",
+      "index": 25,
+      "key": "bridge-v",
+      "passable": true,
+      "color": "#826352"
+    },
+    {
+      "code": ",",
+      "name": "木の柵",
+      "atlas": "lib-tiles-town",
+      "index": 26,
+      "key": "fence",
+      "passable": false,
+      "color": "#727d41"
+    },
+    {
+      "code": "-",
+      "name": "鉄柵",
+      "atlas": "lib-tiles-town",
+      "index": 27,
+      "key": "fence-iron",
+      "passable": false,
+      "color": "#656468"
+    },
+    {
+      "code": "/",
+      "name": "井戸",
+      "atlas": "lib-tiles-town",
+      "index": 28,
+      "key": "well",
+      "passable": false,
+      "color": "#596a42"
+    },
+    {
+      "code": ";",
+      "name": "立て札",
+      "atlas": "lib-tiles-town",
+      "index": 29,
+      "key": "signpost",
+      "passable": false,
+      "color": "#6d8742"
+    },
+    {
+      "code": "<",
+      "name": "街灯",
+      "atlas": "lib-tiles-town",
+      "index": 30,
+      "key": "lamp",
+      "passable": false,
+      "color": "#79756d"
+    },
+    {
+      "code": "=",
+      "name": "噴水",
+      "atlas": "lib-tiles-town",
+      "index": 31,
+      "key": "fountain",
+      "passable": false,
+      "color": "#777c82"
+    },
+    {
+      "code": ">",
+      "name": "ベンチ",
+      "atlas": "lib-tiles-town",
+      "index": 32,
+      "key": "bench",
+      "passable": false,
+      "color": "#83705f"
+    },
+    {
+      "code": "?",
+      "name": "花壇",
+      "atlas": "lib-tiles-town",
+      "index": 33,
+      "key": "planter",
+      "passable": false,
+      "color": "#807461"
+    },
+    {
+      "code": "@",
+      "name": "露店",
+      "atlas": "lib-tiles-town",
+      "index": 34,
+      "key": "market-stall",
+      "passable": false,
+      "color": "#8f7161"
+    },
+    {
+      "code": "[",
+      "name": "干し草",
+      "atlas": "lib-tiles-town",
+      "index": 35,
+      "key": "hay",
+      "passable": false,
+      "color": "#839547"
+    },
+    {
+      "code": "]",
+      "name": "墓石",
+      "atlas": "lib-tiles-town",
+      "index": 36,
+      "key": "gravestone",
+      "passable": false,
+      "color": "#5e8153"
+    },
+    {
+      "code": "^",
+      "name": "石像",
+      "atlas": "lib-tiles-town",
+      "index": 37,
+      "key": "statue",
+      "passable": false,
+      "color": "#85837c"
+    },
+    {
+      "code": "_",
+      "name": "旗のかかった壁",
+      "atlas": "lib-tiles-town",
+      "index": 38,
+      "key": "banner-wall",
+      "passable": false,
+      "color": "#747886"
+    },
+    {
+      "code": "`",
+      "name": "樽（屋外）",
+      "atlas": "lib-tiles-town",
+      "index": 39,
+      "key": "barrel-out",
+      "passable": false,
+      "color": "#88786c"
+    },
+    {
+      "code": "{",
+      "name": "木箱（屋外）",
+      "atlas": "lib-tiles-town",
+      "index": 40,
+      "key": "crate-out",
+      "passable": false,
+      "color": "#98836e"
+    },
+    {
+      "code": "|",
+      "name": "金床",
+      "atlas": "lib-tiles-town",
+      "index": 41,
+      "key": "anvil",
+      "passable": false,
+      "color": "#7c7a77"
+    },
+    {
+      "code": "}",
+      "name": "板張りの床",
+      "atlas": "lib-tiles-interior",
+      "index": 0,
+      "key": "floor-wood",
+      "passable": true,
+      "color": "#9b6138"
+    },
+    {
+      "code": "α",
+      "name": "濃い板張りの床",
+      "atlas": "lib-tiles-interior",
+      "index": 1,
+      "key": "floor-wood-dark",
+      "passable": true,
+      "color": "#75462a"
+    },
+    {
+      "code": "β",
+      "name": "白木の床",
+      "atlas": "lib-tiles-interior",
+      "index": 2,
+      "key": "floor-wood-light",
+      "passable": true,
+      "color": "#bd8c61"
+    },
+    {
+      "code": "γ",
+      "name": "赤い絨毯（模様・敷き詰め用）",
+      "atlas": "lib-tiles-interior",
+      "index": 3,
+      "key": "carpet-red",
+      "passable": true,
+      "color": "#c44e3d"
+    },
+    {
+      "code": "δ",
+      "name": "青い絨毯（模様・敷き詰め用）",
+      "atlas": "lib-tiles-interior",
+      "index": 4,
+      "key": "carpet-blue",
+      "passable": true,
+      "color": "#506dad"
+    },
+    {
+      "code": "ε",
+      "name": "緑の絨毯（模様・敷き詰め用）",
+      "atlas": "lib-tiles-interior",
+      "index": 5,
+      "key": "carpet-green",
+      "passable": true,
+      "color": "#4e9149"
+    },
+    {
+      "code": "ζ",
+      "name": "市松模様の床",
+      "atlas": "lib-tiles-interior",
+      "index": 6,
+      "key": "floor-checker",
+      "passable": true,
+      "color": "#9a9695"
+    },
+    {
+      "code": "η",
+      "name": "タイルの床",
+      "atlas": "lib-tiles-interior",
+      "index": 7,
+      "key": "floor-tile",
+      "passable": true,
+      "color": "#c6c2b5"
+    },
+    {
+      "code": "θ",
+      "name": "畳",
+      "atlas": "lib-tiles-interior",
+      "index": 8,
+      "key": "tatami",
+      "passable": true,
+      "color": "#aaa76a"
+    },
+    {
+      "code": "ι",
+      "name": "壁紙の壁",
+      "atlas": "lib-tiles-interior",
+      "index": 9,
+      "key": "wall-wallpaper",
+      "passable": false,
+      "color": "#b39873"
+    },
+    {
+      "code": "κ",
+      "name": "石造りの内壁",
+      "atlas": "lib-tiles-interior",
+      "index": 10,
+      "key": "wall-stone-in",
+      "passable": false,
+      "color": "#8e867c"
+    },
+    {
+      "code": "λ",
+      "name": "テーブル",
+      "atlas": "lib-tiles-interior",
+      "index": 11,
+      "key": "table",
+      "passable": false,
+      "color": "#976540"
+    },
+    {
+      "code": "μ",
+      "name": "クロスのテーブル",
+      "atlas": "lib-tiles-interior",
+      "index": 12,
+      "key": "table-cloth",
+      "passable": false,
+      "color": "#b08c74"
+    },
+    {
+      "code": "ν",
+      "name": "椅子",
+      "atlas": "lib-tiles-interior",
+      "index": 13,
+      "key": "chair",
+      "passable": false,
+      "color": "#925d38"
+    },
+    {
+      "code": "ξ",
+      "name": "丸椅子",
+      "atlas": "lib-tiles-interior",
+      "index": 14,
+      "key": "stool",
+      "passable": false,
+      "color": "#945d38"
+    },
+    {
+      "code": "ο",
+      "name": "ベッド",
+      "atlas": "lib-tiles-interior",
+      "index": 15,
+      "key": "bed",
+      "passable": false,
+      "color": "#816c6d"
+    },
+    {
+      "code": "π",
+      "name": "ベッド（赤）",
+      "atlas": "lib-tiles-interior",
+      "index": 16,
+      "key": "bed-red",
+      "passable": false,
+      "color": "#9a5b45"
+    },
+    {
+      "code": "ρ",
+      "name": "本棚",
+      "atlas": "lib-tiles-interior",
+      "index": 17,
+      "key": "bookshelf",
+      "passable": false,
+      "color": "#7d644f"
+    },
+    {
+      "code": "σ",
+      "name": "カウンター",
+      "atlas": "lib-tiles-interior",
+      "index": 18,
+      "key": "counter",
+      "passable": false,
+      "color": "#9d663e"
+    },
+    {
+      "code": "τ",
+      "name": "食器棚",
+      "atlas": "lib-tiles-interior",
+      "index": 19,
+      "key": "cupboard",
+      "passable": false,
+      "color": "#8a6a55"
+    },
+    {
+      "code": "υ",
+      "name": "衣装箪笥",
+      "atlas": "lib-tiles-interior",
+      "index": 20,
+      "key": "wardrobe",
+      "passable": false,
+      "color": "#875532"
+    },
+    {
+      "code": "φ",
+      "name": "暖炉",
+      "atlas": "lib-tiles-interior",
+      "index": 21,
+      "key": "fireplace",
+      "passable": false,
+      "color": "#6f5f57"
+    },
+    {
+      "code": "χ",
+      "name": "かまど",
+      "atlas": "lib-tiles-interior",
+      "index": 22,
+      "key": "stove",
+      "passable": false,
+      "color": "#6d5143"
+    },
+    {
+      "code": "ψ",
+      "name": "壺",
+      "atlas": "lib-tiles-interior",
+      "index": 23,
+      "key": "pot",
+      "passable": false,
+      "color": "#945937"
+    },
+    {
+      "code": "ω",
+      "name": "樽",
+      "atlas": "lib-tiles-interior",
+      "index": 24,
+      "key": "barrel",
+      "passable": false,
+      "color": "#905c3b"
+    },
+    {
+      "code": "ぁ",
+      "name": "木箱",
+      "atlas": "lib-tiles-interior",
+      "index": 25,
+      "key": "crate",
+      "passable": false,
+      "color": "#9d663f"
+    },
+    {
+      "code": "あ",
+      "name": "宝箱",
+      "atlas": "lib-tiles-interior",
+      "index": 26,
+      "key": "chest",
+      "passable": false,
+      "color": "#9b5b35"
+    },
+    {
+      "code": "ぃ",
+      "name": "開いた宝箱",
+      "atlas": "lib-tiles-interior",
+      "index": 27,
+      "key": "chest-open",
+      "passable": false,
+      "color": "#965534"
+    },
+    {
+      "code": "い",
+      "name": "敷物",
+      "atlas": "lib-tiles-interior",
+      "index": 28,
+      "key": "rug",
+      "passable": true,
+      "color": "#a36347"
+    },
+    {
+      "code": "ぅ",
+      "name": "鉢植え",
+      "atlas": "lib-tiles-interior",
+      "index": 29,
+      "key": "plant",
+      "passable": false,
+      "color": "#836439"
+    },
+    {
+      "code": "う",
+      "name": "燭台の小卓",
+      "atlas": "lib-tiles-interior",
+      "index": 30,
+      "key": "candle-table",
+      "passable": false,
+      "color": "#95603c"
+    },
+    {
+      "code": "ぇ",
+      "name": "柱時計",
+      "atlas": "lib-tiles-interior",
+      "index": 31,
+      "key": "clock",
+      "passable": false,
+      "color": "#855a3c"
+    },
+    {
+      "code": "え",
+      "name": "書き物机",
+      "atlas": "lib-tiles-interior",
+      "index": 32,
+      "key": "desk",
+      "passable": false,
+      "color": "#8b5b3c"
+    },
+    {
+      "code": "ぉ",
+      "name": "上り階段（屋内）",
+      "atlas": "lib-tiles-interior",
+      "index": 33,
+      "key": "stairs-up-in",
+      "passable": true,
+      "color": "#9d6e48"
+    },
+    {
+      "code": "お",
+      "name": "下り階段（屋内）",
+      "atlas": "lib-tiles-interior",
+      "index": 34,
+      "key": "stairs-down-in",
+      "passable": true,
+      "color": "#75533a"
+    },
+    {
+      "code": "か",
+      "name": "部屋の扉",
+      "atlas": "lib-tiles-interior",
+      "index": 35,
+      "key": "door-in",
+      "passable": true,
+      "color": "#9e7e60"
+    },
+    {
+      "code": "が",
+      "name": "屋内の窓",
+      "atlas": "lib-tiles-interior",
+      "index": 36,
+      "key": "window-in",
+      "passable": false,
+      "color": "#a69880"
+    },
+    {
+      "code": "き",
+      "name": "赤の絨毯（左上）",
+      "atlas": "lib-tiles-interior",
+      "index": 37,
+      "key": "rug-red-tl",
+      "passable": true,
+      "color": "#bd5c3f"
+    },
+    {
+      "code": "ぎ",
+      "name": "赤の絨毯（上）",
+      "atlas": "lib-tiles-interior",
+      "index": 38,
+      "key": "rug-red-t",
+      "passable": true,
+      "color": "#c2573e"
+    },
+    {
+      "code": "く",
+      "name": "赤の絨毯（右上）",
+      "atlas": "lib-tiles-interior",
+      "index": 39,
+      "key": "rug-red-tr",
+      "passable": true,
+      "color": "#bd5c3e"
+    },
+    {
+      "code": "ぐ",
+      "name": "赤の絨毯（左）",
+      "atlas": "lib-tiles-interior",
+      "index": 40,
+      "key": "rug-red-l",
+      "passable": true,
+      "color": "#bf553e"
+    },
+    {
+      "code": "け",
+      "name": "赤の絨毯（中央）",
+      "atlas": "lib-tiles-interior",
+      "index": 41,
+      "key": "rug-red-c",
+      "passable": true,
+      "color": "#c44e3d"
+    },
+    {
+      "code": "げ",
+      "name": "赤の絨毯（右）",
+      "atlas": "lib-tiles-interior",
+      "index": 42,
+      "key": "rug-red-r",
+      "passable": true,
+      "color": "#bf553e"
+    },
+    {
+      "code": "こ",
+      "name": "赤の絨毯（左下）",
+      "atlas": "lib-tiles-interior",
+      "index": 43,
+      "key": "rug-red-bl",
+      "passable": true,
+      "color": "#ba593d"
+    },
+    {
+      "code": "ご",
+      "name": "赤の絨毯（下）",
+      "atlas": "lib-tiles-interior",
+      "index": 44,
+      "key": "rug-red-b",
+      "passable": true,
+      "color": "#bf543c"
+    },
+    {
+      "code": "さ",
+      "name": "赤の絨毯（右下）",
+      "atlas": "lib-tiles-interior",
+      "index": 45,
+      "key": "rug-red-br",
+      "passable": true,
+      "color": "#ba593d"
+    },
+    {
+      "code": "ざ",
+      "name": "青の絨毯（左上）",
+      "atlas": "lib-tiles-interior",
+      "index": 46,
+      "key": "rug-blue-tl",
+      "passable": true,
+      "color": "#6b708c"
+    },
+    {
+      "code": "し",
+      "name": "青の絨毯（上）",
+      "atlas": "lib-tiles-interior",
+      "index": 47,
+      "key": "rug-blue-t",
+      "passable": true,
+      "color": "#60709c"
+    },
+    {
+      "code": "じ",
+      "name": "青の絨毯（右上）",
+      "atlas": "lib-tiles-interior",
+      "index": 48,
+      "key": "rug-blue-tr",
+      "passable": true,
+      "color": "#6b708c"
+    },
+    {
+      "code": "す",
+      "name": "青の絨毯（左）",
+      "atlas": "lib-tiles-interior",
+      "index": 49,
+      "key": "rug-blue-l",
+      "passable": true,
+      "color": "#5e6e9b"
+    },
+    {
+      "code": "ず",
+      "name": "青の絨毯（中央）",
+      "atlas": "lib-tiles-interior",
+      "index": 50,
+      "key": "rug-blue-c",
+      "passable": true,
+      "color": "#506dad"
+    },
+    {
+      "code": "せ",
+      "name": "青の絨毯（右）",
+      "atlas": "lib-tiles-interior",
+      "index": 51,
+      "key": "rug-blue-r",
+      "passable": true,
+      "color": "#5e6d9a"
+    },
+    {
+      "code": "ぜ",
+      "name": "青の絨毯（左下）",
+      "atlas": "lib-tiles-interior",
+      "index": 52,
+      "key": "rug-blue-bl",
+      "passable": true,
+      "color": "#696d8a"
+    },
+    {
+      "code": "そ",
+      "name": "青の絨毯（下）",
+      "atlas": "lib-tiles-interior",
+      "index": 53,
+      "key": "rug-blue-b",
+      "passable": true,
+      "color": "#5e6d99"
+    },
+    {
+      "code": "ぞ",
+      "name": "青の絨毯（右下）",
+      "atlas": "lib-tiles-interior",
+      "index": 54,
+      "key": "rug-blue-br",
+      "passable": true,
+      "color": "#696d8a"
+    },
+    {
+      "code": "た",
+      "name": "赤の絨毯（自動でつながる）",
+      "atlas": "lib-tiles-interior",
+      "index": 55,
+      "key": "rug-red-auto",
+      "passable": true,
+      "color": "#c44e3d",
+      "autotile": {
+        "group": "rug-red",
+        "pieces": {
+          "tl": 37,
+          "t": 38,
+          "tr": 39,
+          "l": 40,
+          "c": 41,
+          "r": 42,
+          "bl": 43,
+          "b": 44,
+          "br": 45
+        }
+      }
+    },
+    {
+      "code": "だ",
+      "name": "青の絨毯（自動でつながる）",
+      "atlas": "lib-tiles-interior",
+      "index": 56,
+      "key": "rug-blue-auto",
+      "passable": true,
+      "color": "#506dad",
+      "autotile": {
+        "group": "rug-blue",
+        "pieces": {
+          "tl": 46,
+          "t": 47,
+          "tr": 48,
+          "l": 49,
+          "c": 50,
+          "r": 51,
+          "bl": 52,
+          "b": 53,
+          "br": 54
+        }
+      }
+    },
+    {
+      "code": "ち",
+      "name": "ダンジョンの床",
+      "atlas": "lib-tiles-dungeon",
+      "index": 0,
+      "key": "dungeon-floor",
+      "passable": true,
+      "color": "#63646a"
+    },
+    {
+      "code": "ぢ",
+      "name": "ひび割れた床",
+      "atlas": "lib-tiles-dungeon",
+      "index": 1,
+      "key": "dungeon-floor-cracked",
+      "passable": true,
+      "color": "#56575d"
+    },
+    {
+      "code": "っ",
+      "name": "苔むした床",
+      "atlas": "lib-tiles-dungeon",
+      "index": 2,
+      "key": "moss-floor",
+      "passable": true,
+      "color": "#70825b"
+    },
+    {
+      "code": "つ",
+      "name": "洞窟の床",
+      "atlas": "lib-tiles-dungeon",
+      "index": 3,
+      "key": "cave-floor",
+      "passable": true,
+      "color": "#6d6059"
+    },
+    {
+      "code": "づ",
+      "name": "洞窟の床2",
+      "atlas": "lib-tiles-dungeon",
+      "index": 4,
+      "key": "cave-floor-2",
+      "passable": true,
+      "color": "#746961"
+    },
+    {
+      "code": "て",
+      "name": "城の床",
+      "atlas": "lib-tiles-dungeon",
+      "index": 5,
+      "key": "castle-floor",
+      "passable": true,
+      "color": "#9f9990"
+    },
+    {
+      "code": "で",
+      "name": "洞窟の壁",
+      "atlas": "lib-tiles-dungeon",
+      "index": 6,
+      "key": "cave-wall",
+      "passable": false,
+      "color": "#62544e"
+    },
+    {
+      "code": "と",
+      "name": "ダンジョンの壁",
+      "atlas": "lib-tiles-dungeon",
+      "index": 7,
+      "key": "dungeon-wall",
+      "passable": false,
+      "color": "#4f4f57"
+    },
+    {
+      "code": "ど",
+      "name": "氷の壁",
+      "atlas": "lib-tiles-dungeon",
+      "index": 8,
+      "key": "ice-wall",
+      "passable": false,
+      "color": "#7ab3db"
+    },
+    {
+      "code": "な",
+      "name": "松明の壁",
+      "atlas": "lib-tiles-dungeon",
+      "index": 9,
+      "key": "wall-torch",
+      "passable": false,
+      "color": "#504d51"
+    },
+    {
+      "code": "に",
+      "name": "石柱",
+      "atlas": "lib-tiles-dungeon",
+      "index": 10,
+      "key": "pillar",
+      "passable": false,
+      "color": "#978f86"
+    },
+    {
+      "code": "ぬ",
+      "name": "崩れた石柱",
+      "atlas": "lib-tiles-dungeon",
+      "index": 11,
+      "key": "pillar-broken",
+      "passable": false,
+      "color": "#788263"
+    },
+    {
+      "code": "ね",
+      "name": "祭壇",
+      "atlas": "lib-tiles-dungeon",
+      "index": 12,
+      "key": "altar",
+      "passable": false,
+      "color": "#8d7e81"
+    },
+    {
+      "code": "の",
+      "name": "守護像",
+      "atlas": "lib-tiles-dungeon",
+      "index": 13,
+      "key": "statue-dungeon",
+      "passable": false,
+      "color": "#5f5f67"
+    },
+    {
+      "code": "は",
+      "name": "青い結晶",
+      "atlas": "lib-tiles-dungeon",
+      "index": 14,
+      "key": "crystal-blue",
+      "passable": false,
+      "color": "#6e7d81"
+    },
+    {
+      "code": "ば",
+      "name": "紫の結晶",
+      "atlas": "lib-tiles-dungeon",
+      "index": 15,
+      "key": "crystal-purple",
+      "passable": false,
+      "color": "#7b657e"
+    },
+    {
+      "code": "ぱ",
+      "name": "赤い結晶",
+      "atlas": "lib-tiles-dungeon",
+      "index": 16,
+      "key": "crystal-red",
+      "passable": false,
+      "color": "#8b6665"
+    },
+    {
+      "code": "ひ",
+      "name": "宝箱（ダンジョン）",
+      "atlas": "lib-tiles-dungeon",
+      "index": 17,
+      "key": "chest-dungeon",
+      "passable": false,
+      "color": "#68544e"
+    },
+    {
+      "code": "び",
+      "name": "開いた宝箱（ダンジョン）",
+      "atlas": "lib-tiles-dungeon",
+      "index": 18,
+      "key": "chest-dungeon-open",
+      "passable": false,
+      "color": "#705b59"
+    },
+    {
+      "code": "ぴ",
+      "name": "鉄の宝箱",
+      "atlas": "lib-tiles-dungeon",
+      "index": 19,
+      "key": "chest-iron",
+      "passable": false,
+      "color": "#6b6966"
+    },
+    {
+      "code": "ふ",
+      "name": "下り階段（石）",
+      "atlas": "lib-tiles-dungeon",
+      "index": 20,
+      "key": "stairs-down-stone",
+      "passable": true,
+      "color": "#4b4b51"
+    },
+    {
+      "code": "ぶ",
+      "name": "上り階段（石）",
+      "atlas": "lib-tiles-dungeon",
+      "index": 21,
+      "key": "stairs-up-stone",
+      "passable": true,
+      "color": "#626368"
+    },
+    {
+      "code": "ぷ",
+      "name": "鉄の扉",
+      "atlas": "lib-tiles-dungeon",
+      "index": 22,
+      "key": "door-iron",
+      "passable": true,
+      "color": "#5d5f68"
+    },
+    {
+      "code": "へ",
+      "name": "鉄格子",
+      "atlas": "lib-tiles-dungeon",
+      "index": 23,
+      "key": "gate",
+      "passable": false,
+      "color": "#575b67"
+    },
+    {
+      "code": "べ",
+      "name": "開いた鉄格子",
+      "atlas": "lib-tiles-dungeon",
+      "index": 24,
+      "key": "gate-open",
+      "passable": true,
+      "color": "#575960"
+    },
+    {
+      "code": "ぺ",
+      "name": "穴",
+      "atlas": "lib-tiles-dungeon",
+      "index": 25,
+      "key": "pit",
+      "passable": false,
+      "color": "#2c2b31"
+    },
+    {
+      "code": "ほ",
+      "name": "奈落",
+      "atlas": "lib-tiles-dungeon",
+      "index": 26,
+      "key": "chasm",
+      "passable": false,
+      "color": "#0b0a11"
+    },
+    {
+      "code": "ぼ",
+      "name": "とげの罠",
+      "atlas": "lib-tiles-dungeon",
+      "index": 27,
+      "key": "spikes",
+      "passable": true,
+      "color": "#5a5b63"
+    },
+    {
+      "code": "ぽ",
+      "name": "感圧板",
+      "atlas": "lib-tiles-dungeon",
+      "index": 28,
+      "key": "pressure-plate",
+      "passable": true,
+      "color": "#656363"
+    },
+    {
+      "code": "ま",
+      "name": "レバー",
+      "atlas": "lib-tiles-dungeon",
+      "index": 29,
+      "key": "lever",
+      "passable": false,
+      "color": "#4d4c52"
+    },
+    {
+      "code": "み",
+      "name": "骨の散らばる床",
+      "atlas": "lib-tiles-dungeon",
+      "index": 30,
+      "key": "bones",
+      "passable": true,
+      "color": "#72635a"
+    },
+    {
+      "code": "む",
+      "name": "クモの巣",
+      "atlas": "lib-tiles-dungeon",
+      "index": 31,
+      "key": "cobweb",
+      "passable": true,
+      "color": "#68696e"
+    },
+    {
+      "code": "め",
+      "name": "瓦礫",
+      "atlas": "lib-tiles-dungeon",
+      "index": 32,
+      "key": "rubble",
+      "passable": false,
+      "color": "#676465"
+    },
+    {
+      "code": "も",
+      "name": "魔法陣",
+      "atlas": "lib-tiles-dungeon",
+      "index": 33,
+      "key": "magic-circle",
+      "passable": true,
+      "color": "#65767d"
+    },
+    {
+      "code": "ゃ",
+      "name": "封印の扉",
+      "atlas": "lib-tiles-dungeon",
+      "index": 34,
+      "key": "sealed-door",
+      "passable": false,
+      "color": "#605f6c"
+    },
+    {
+      "code": "や",
+      "name": "地底の泉",
+      "atlas": "lib-tiles-dungeon",
+      "index": 35,
+      "key": "water-pool",
+      "passable": false,
+      "color": "#3f5c7a"
+    },
+    {
+      "code": "ゅ",
+      "name": "溶岩の裂け目",
+      "atlas": "lib-tiles-dungeon",
+      "index": 36,
+      "key": "lava-crack",
+      "passable": false,
+      "color": "#7b6a5d"
+    },
+    {
+      "code": "ゆ",
+      "name": "石棺",
+      "atlas": "lib-tiles-dungeon",
+      "index": 37,
+      "key": "sarcophagus",
+      "passable": false,
+      "color": "#716d6a"
+    },
+    {
+      "code": "ょ",
+      "name": "かがり火",
+      "atlas": "lib-tiles-dungeon",
+      "index": 38,
+      "key": "brazier",
+      "passable": false,
+      "color": "#615c5e"
+    }
+  ]
+}
