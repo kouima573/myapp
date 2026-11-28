@@ -727,3 +727,27 @@ textarea.board { font: 13px/1.25 ui-monospace, monospace; letter-spacing: .15em;
 .ai-prompt pre { white-space: pre-wrap; background: var(--panel-2, rgba(0,0,0,.18)); padding: 6px 8px; border-radius: 6px; margin: 4px 0 0; max-height: 14em; overflow: auto; }
 .ai-prompts .grow { flex: 1; min-width: 14em; display: flex; gap: 6px; align-items: center; }
 .hero-samples .row label, .ai-tidy .row > label { white-space: nowrap; }
+.gimmick-pick span { max-width: 34em; line-height: 1.35; }
+/* 発想ノート */
+.idea-panel { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+.idea-note .idea-fields { display: flex; flex-direction: column; gap: 10px; }
+.idea-field { display: flex; flex-direction: column; gap: 4px; }
+.idea-field textarea { width: 100%; resize: vertical; line-height: 1.55; }
+.idea-field.is-main textarea { font-size: 14px; border-color: var(--amber); }
+.idea-others ul { margin: 4px 0 0; padding-left: 18px; }
+.idea-part-list, .idea-genres { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.idea-part, .idea-genres > li { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; background: var(--surface-2); }
+.idea-part .row { flex-wrap: wrap; gap: 6px; }
+.idea-advanced { grid-column: 1 / -1; }
+.idea-advanced > summary { cursor: pointer; }
+.mono-ish { font-family: var(--mono, ui-monospace, monospace); font-size: 11px; }
+@media (max-width: 600px) { .idea-panel { grid-template-columns: minmax(0, 1fr); } }
+.start-idea-text { width: 100%; font-size: 15px; line-height: 1.6; padding: 10px 12px; border-radius: 8px; resize: vertical; }
+.start-examples { align-items: center; }
+.start-examples .chip { cursor: pointer; }
+.start-idea-actions { flex-wrap: wrap; gap: 8px; }
+.button.start-go { font-size: 14px; padding: 8px 16px; }
+.tint-row { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; display: flex; flex-direction: column; gap: 4px; margin-bottom: 6px; }
+.tint-row .form-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tint-row input[type="color"] { width: 44px; height: 28px; padding: 0; }
+.tint-row .link-button { white-space: nowrap; }

@@ -2,46 +2,42 @@ import { useEffect, useState } from "react";
 import { CheckCircle2, Circle, GraduationCap, RotateCcw } from "lucide-react";
 import type { GameContent } from "@rpg/schema";
 import type { ProjectStore } from "../lib/useProject";
+import { ideaIsEmpty, parseIdea } from "../../../packages/cli/src/ideaNote";
 
 /**
- * はじめての5分 (roadmap 004): a short guided quest through the studio. Each step checks the project itself
- * (compared with how it was when the tutorial started), so it ticks off by doing — no quiz, no extra files.
+ * はじめての5分 (roadmap 004): a short guided quest through the studio, starting from the idea. Each step checks the
+ * project itself (compared with how it was when the tutorial started), so it ticks off by doing — no quiz, no extra files.
  */
-interface Baseline { at: number; npcs: number; dialogues: number; dialogueIds: string[]; things: number; tests: number }
+interface Baseline { at: number; placed: number; sprite: string; music: number }
 
-const count = (content: GameContent, texts: Record<string, string>): Omit<Baseline, "at"> => {
-  const npcs = Object.values(content.maps).flatMap(m => m.npcs);
-  return {
-    npcs: npcs.length,
-    dialogues: Object.keys(content.dialogues).length,
-    dialogueIds: Object.keys(content.dialogues),
-    things: content.database.enemies.length + content.database.items.length,
-    tests: Object.keys(texts).filter(f => f.startsWith("tests/") && f.endsWith(".json")).length,
-  };
-};
+const count = (content: GameContent): Omit<Baseline, "at"> => ({
+  placed: Object.values(content.maps).reduce((n, m) => n + m.npcs.length + m.interactables.length + m.entities.length + m.portals.length, 0),
+  sprite: content.project.player.sprite ?? "",
+  music: Object.values(content.maps).filter(m => m.bgm).length + content.assets.assets.filter(a => a.kind === "song" || a.kind === "bgm").length,
+});
+const stamp = (key: string) => { try { return Number(localStorage.getItem(key) ?? 0); } catch { return 0; } };
 
 export default function TutorialPanel({ store, content, onGo }: { store: ProjectStore; content: GameContent; onGo: (section: string) => void }) {
-  const key = `rpg-studio:tutorial:${content.project.id}`;
+  const key = `rpg-studio:tutorial2:${content.project.id}`;
   const [base, setBase] = useState<Baseline | null>(() => { try { return JSON.parse(localStorage.getItem(key) ?? "null"); } catch { return null; } });
-  const start = () => { const b = { at: Date.now(), ...count(content, store.texts) }; setBase(b); try { localStorage.setItem(key, JSON.stringify(b)); } catch { /* optional */ } };
+  const start = () => { const b = { at: Date.now(), ...count(content) }; setBase(b); try { localStorage.setItem(key, JSON.stringify(b)); } catch { /* optional */ } };
   useEffect(() => { if (!base) start(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  const now = count(content, store.texts);
-  const played = (() => { try { return Number(localStorage.getItem(`rpg-studio:played:${content.project.id}`) ?? 0); } catch { return 0; } })();
+  const now = count(content);
   const b = base ?? { at: Date.now(), ...now };
   const steps: Array<{ title: string; how: string; done: boolean; go: string; label: string }> = [
-    { title: "人を置く", how: "「マップ」で人のアイコン（N）を選び、地図をクリック。", done: now.npcs > b.npcs, go: "map", label: "マップへ" },
-    { title: "会話を書く", how: "「会話・イベント」の「＋会話」で台詞を2行ほど書く。", done: now.dialogues > b.dialogues, go: "story", label: "会話・イベントへ" },
-    { title: "人に会話を付ける", how: "「マップ」で置いた人をクリックし、右の詳細で、書いた会話を選ぶ。", done: Object.values(content.maps).some(m => m.npcs.some(n => n.dialogues.some(d => !(b.dialogueIds ?? []).includes(d.dialogue)))), go: "map", label: "マップへ" },
-    { title: "試遊で話しかける", how: "「試遊」で人の前まで歩き、Enter（決定）で話しかける。", done: played > b.at, go: "play", label: "試遊へ" },
-    { title: "敵かアイテムを足す", how: "「敵・アイテム・仲間」で＋を押して名前と強さを決める。", done: now.things > b.things, go: "database", label: "敵・アイテムへ" },
-    { title: "遊んだ操作をテストにする", how: "「試遊」の「録画してテストを作る」→ 少し遊んで「止めて保存」。", done: now.tests > b.tests, go: "play", label: "試遊へ" },
+    { title: "発想をひとこと書く", how: "「発想」の「ひとことで言うと」に、作りたいゲームを1行。書いた言葉に合う部品が出てきます。", done: !ideaIsEmpty(parseIdea(store.texts["IDEA.md"] ?? "")), go: "idea", label: "発想へ" },
+    { title: "しかけ箱で何か置く", how: "「マップ」の上の道具でプレゼントの形（しかけ箱・J）を選び、置きたい物（話す人・宝箱・鍵の扉・お店…）を選んで地図をクリック。", done: now.placed > b.placed, go: "map", label: "マップへ" },
+    { title: "セリフを自分の言葉にする", how: "「マップ」で置いた人をクリックし、右側の「セリフ」を書き換える。", done: stamp(`rpg-studio:lines-edited:${content.project.id}`) > b.at, go: "map", label: "マップへ" },
+    { title: "主人公の見た目を選ぶ", how: "「素材作り」で画風の見本を入れるか、部品を選んでキャラクターを作る（「主人公の見た目にする」）。", done: now.sprite !== b.sprite, go: "character", label: "素材作りへ" },
+    { title: "音楽を付ける", how: "「音楽」の「おまかせ作曲」で場面を選んで曲を作り、このマップで流す。", done: now.music > b.music, go: "song", label: "音楽へ" },
+    { title: "試遊で遊んでみる", how: "「試遊」で歩いて、置いた人に Enter（決定）で話しかける。", done: stamp(`rpg-studio:played:${content.project.id}`) > b.at, go: "play", label: "試遊へ" },
   ];
   const done = steps.filter(s => s.done).length;
   return <div className="panel-page tutorial-panel">
     <h2><GraduationCap size={18} /> はじめての5分</h2>
-    <p className="muted">工房の基本を6つの手順で。やると自動でチェックが付きます（このプロジェクトの、始めたときからの変化で判定）。AIに任せたいときは「発想」画面の依頼文から。</p>
+    <p className="muted">発想から、遊べる1場面までを6つの手順で。やると自動でチェックが付きます。順番どおりでなくても、飛ばしても大丈夫です。</p>
     <div className="tutorial-progress"><div style={{ width: `${(done / steps.length) * 100}%` }} /></div>
-    <p>{done === steps.length ? "🎉 全部できました！ もう自分でゲームを作れます。" : `${done} / ${steps.length}`}</p>
+    <p>{done === steps.length ? "🎉 全部できました！ あとは発想のままに、部品を足していきましょう。" : `${done} / ${steps.length}`}</p>
     <ol className="tutorial-steps">
       {steps.map((s, i) => <li key={i} className={s.done ? "is-done" : ""}>
         {s.done ? <CheckCircle2 size={16} /> : <Circle size={16} />}

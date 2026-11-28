@@ -13,6 +13,7 @@ type Flags = Record<string, string | boolean>;
 export async function cmdMap(sub: string | undefined, args: string[], flags: Flags, root: string): Promise<number> {
   const id = args[0];
   if (sub === "export") { const { cmdMapExport } = await import("./mapExport"); return cmdMapExport(id, flags, root); }
+  if (sub === "gimmick") return cmdMapGimmick(id, flags, root);
   if (sub !== "generate" || !id || !/^[a-z0-9][a-z0-9-]*$/.test(id)) { console.log("ERROR rpg map generate <マップID> --project <dir> [--width 30 --height 22 --seed 1 --rooms 6 --floor . --wall # --title 名前 --enemies a,b --back map:x:y]"); return 2; }
   const project = JSON.parse(await fs.readFile(path.join(root, "project.json"), "utf8"));
   if (project.maps.some((m: { id: string }) => m.id === id)) { console.log(`ERROR マップ '${id}' はもうあります`); return 1; }
@@ -45,4 +46,26 @@ export async function cmdMap(sub: string | undefined, args: string[], flags: Fla
   console.log(`OK map generate: ${file}（${width}×${height}・部屋${d.rooms.length}・シード${seed}・床'${floor}' 壁'${wall}'）`);
   console.log(`   入口 (${d.start.x}, ${d.start.y})・いちばん奥 (${d.goal.x}, ${d.goal.y})。ほかのマップから出入口（portals）でつないでください。同じシードなら同じ形になります`);
   return 0;
+}
+
+/** rpg map gimmick <マップID> --kind locked-door --x 10 --y 3: しかけ箱（工房のマップ画面と同じ）。 */
+async function cmdMapGimmick(mapId: string | undefined, flags: Flags, root: string): Promise<number> {
+  const { GIMMICKS, GIMMICK_IDS, placeGimmick } = await import("../../schema/src/gimmicks");
+  const { readProjectTexts, resolveInside } = await import("./load");
+  const kind = flags.kind;
+  if (!mapId || typeof kind !== "string" || !(GIMMICK_IDS as readonly string[]).includes(kind) || typeof flags.x !== "string" || typeof flags.y !== "string") {
+    console.log(`ERROR rpg map gimmick <マップID> --project <dir> --kind <種類> --x <列> --y <行>\n種類:\n${GIMMICKS.map(g => `  ${g.id.padEnd(12)} ${g.label} — ${g.what}`).join("\n")}`);
+    return 2;
+  }
+  const { texts } = await readProjectTexts(root);
+  try {
+    const result = placeGimmick(texts as Record<string, string>, mapId, kind as (typeof GIMMICK_IDS)[number], Number(flags.x), Number(flags.y));
+    for (const [rel, text] of Object.entries(result.files)) {
+      const file = resolveInside(root, rel);
+      await fs.mkdir(path.dirname(file), { recursive: true });
+      await fs.writeFile(file, text);
+    }
+    console.log(`OK map gimmick: ${result.message}（変更: ${Object.keys(result.files).join(", ")}）`);
+    return 0;
+  } catch (error) { console.log(`ERROR ${error instanceof Error ? error.message : String(error)}`); return 1; }
 }

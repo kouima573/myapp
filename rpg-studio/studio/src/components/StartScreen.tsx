@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, Code2, FolderOpen, Gamepad2, MessagesSquare, Plus, Upload } from "lucide-react";
+import { BookOpen, Code2, Dices, FolderOpen, Gamepad2, Lightbulb, MessagesSquare, Plus, Upload } from "lucide-react";
 import { askPersistent, freeId, listProjects, putProject, setCurrentProjectId, type BrowserProject } from "../lib/browserProjects";
 import { projectFromZip } from "../lib/browserExport";
 import { blankProject } from "../lib/blank";
@@ -21,12 +21,23 @@ export function takeOpenSection(): string | null { const v = session.get(OPEN_SE
 
 const formatOf = (p: BrowserProject) => (p.texts["experience.json"] === undefined ? "RPG" : "独立作品");
 
+/** Starting points for the idea box (original ideas; click to fill, then change freely). */
+const IDEA_EXAMPLES = [
+  "夜だけ開く郵便局で、町の人に手紙を届ける",
+  "眠るたびに同じ一日に戻る村で、消えた祭りの理由を探す",
+  "育てた植物と一緒に、枯れた森を取り戻す",
+  "小さな宿屋を切り盛りしながら、泊まり客の秘密を知る",
+  "嘘をつくと道が増える迷宮から、仲間と抜け出す",
+  "時間をお金にして買い物する町で、借りた時間を返す",
+];
+
 /**
  * ブラウザ版の最初の画面: 新しく作る／続きから／見本で試す（お手本・テスト用）／ZIPから開く。
  * 見本は自分の作品ではないことを、ここではっきり分ける。
  */
 export default function StartScreen({ onSample }: { onSample: () => void }) {
   const [title, setTitle] = useState("");
+  const [idea, setIdea] = useState("");
   const [projects, setProjects] = useState<BrowserProject[] | null>(null);
   const [busy, setBusy] = useState("");
   const zipInput = useRef<HTMLInputElement>(null);
@@ -42,7 +53,7 @@ export default function StartScreen({ onSample }: { onSample: () => void }) {
     const name = title.trim() || "わたしのゲーム";
     const id = await freeId("my-game");
     const now = new Date().toISOString();
-    await putProject({ id, title: name, origin: "blank", texts: blankProject(sampleProjectTexts(), { id, title: name }), files: {}, createdAt: now, updatedAt: now });
+    await putProject({ id, title: name, origin: "blank", texts: blankProject(sampleProjectTexts(), { id, title: name, idea }), files: {}, createdAt: now, updatedAt: now });
     void askPersistent();
     open(id, section);
   });
@@ -65,12 +76,25 @@ export default function StartScreen({ onSample }: { onSample: () => void }) {
       <div><h1>RPGシステム工房</h1><p className="muted">思いついたものを、ゲームにする。作ったものは、このブラウザに自動で保存されます。</p></div>
     </header>
 
-    <section className="start-card primary">
-      <h2><Plus size={18} /> 新しく作る</h2>
+    <section className="start-card primary start-idea">
+      <h2><Lightbulb size={18} /> どんなゲームを作りたい？</h2>
+      <p className="muted small">ひとことで大丈夫です。書いた言葉から、使える部品（鍵のかかった扉・お店・仲間・推理・育成…）を工房が探します。まだ決まっていなくても始められます。</p>
+      <textarea className="start-idea-text" rows={3} value={idea} onChange={e => setIdea(e.target.value)} placeholder="例: 夜だけ開く郵便局で、町の人に手紙を届ける" />
+      <div className="chips start-examples"><span className="muted small">例（押すと入ります。あとで好きに変えてください）:</span>{IDEA_EXAMPLES.map(e => <button key={e} className="chip" onClick={() => setIdea(e)}>{e}</button>)}</div>
       <label className="start-title">作品の名前（あとで変えられます）<input value={title} onChange={e => setTitle(e.target.value)} placeholder="わたしのゲーム" /></label>
+      <div className="row start-idea-actions">
+        <button className="button primary start-go" disabled={Boolean(busy)} onClick={() => void createGame("idea")}><Lightbulb size={15} /> {idea.trim() ? "この発想で作りはじめる" : "発想ノートから始める"}</button>
+        {!idea.trim() && <button className="button" disabled={Boolean(busy)} onClick={() => void createGame("idea")}><Dices size={14} /> まだ決まっていない（発想ガチャで考える）</button>}
+      </div>
+      {busy && <p className="muted small">{busy}…</p>}
+    </section>
+
+    <section className="start-card">
+      <h2><Plus size={18} /> 作り方を選んで始める</h2>
+      <p className="muted small">上に発想を書いてから選ぶと、その発想も一緒に入ります。</p>
       <div className="start-choices">
         <button className="start-choice" disabled={Boolean(busy)} onClick={() => void createGame("tutorial")}>
-          <Gamepad2 size={20} /><b>RPGを作る</b><span>マップを歩いて、話して、戦うゲーム。空の舞台から始めます（「はじめての5分」が開きます）</span>
+          <Gamepad2 size={20} /><b>RPGの形から作る</b><span>マップを歩いて、話して、戦うゲーム。空の舞台から始めます（「はじめての5分」が開きます）</span>
         </button>
         <button className="start-choice" disabled={Boolean(busy)} onClick={() => void createGame("chat")}>
           <MessagesSquare size={20} /><b>チャットのAIと作る</b><span>ChatGPT・Claude などに相談しながら、短いRPGを作ります（「チャットで作る」が開きます）</span>
@@ -79,7 +103,6 @@ export default function StartScreen({ onSample }: { onSample: () => void }) {
           <Code2 size={20} /><b>独立作品を作る</b><span>RPGの形にしばられない、ミニゲーム・パズル・体験もの</span>
         </button>
       </div>
-      {busy && <p className="muted small">{busy}…</p>}
     </section>
 
     <section className="start-card">

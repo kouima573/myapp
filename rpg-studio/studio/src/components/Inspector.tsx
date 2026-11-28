@@ -1,12 +1,13 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Play, Trash2 } from "lucide-react";
-import { ConditionSchema, EntitySchema, RegionSchema, NpcSchema, MapTintSchema, type Condition, type Entity, type GameContent, type GameMap, type Interactable, type Npc, type Portal } from "@rpg/schema";
+import { EntitySchema, RegionSchema, NpcSchema, type Entity, type GameContent, type GameMap, type Interactable, type Npc, type Portal } from "@rpg/schema";
 import type { z } from "zod";
 import type { ProjectStore } from "../lib/useProject";
 import type { Selection } from "./MapEditor";
 import EntityForm from "./EntityForm";
 import { ScriptField } from "./ScriptsPanel";
 import UsagePanel from "./UsagePanel";
+import { ConditionEditor, EffectListEditor, TintEditor } from "./forms";
 
 interface Props {
   store: ProjectStore;
@@ -70,9 +71,10 @@ export default function Inspector({ store, content, mapId, selection, onSelect, 
         <Field label="幅"><TextInput type="number" min={4} max={128} value={map.width} onCommit={v => resize(Number(v), map.height)} /></Field>
         <Field label="高さ"><TextInput type="number" min={4} max={128} value={map.height} onCommit={v => resize(map.width, Number(v))} /></Field>
       </div>
-      <Field label="時間帯・画面の色調" hint="条件に合う色を地図全体に重ねます。条件なしなら常時適用。例: 時刻変数で夕方・夜を切り替える">
-        <JsonField value={map.tints} schema={MapTintSchema.array().max(8)} rows={8} placeholder={'[{"when":{"var":"hour","op":">=","value":18},"color":"#263552","opacity":0.32}]'} onCommit={v => edit(d => { if (v?.length) d.tints = v; else delete d.tints; })} />
-      </Field>
+      <div className="field"><span className="field-label">時間帯・画面の色調</span>
+        <TintEditor value={map.tints} content={content} onChange={v => edit(d => { if (v?.length) d.tints = v; else delete d.tints; })} />
+        <span className="field-hint">マップ全体に色を重ねます（夕方・夜・洞窟の暗さ・回想のセピアなど）。「いつ」を決めると、その間だけ重なります</span>
+      </div>
       <Field label="ランダムエンカウント" hint="1歩ごとの確率。0で無効。対象タイルが空なら全通行可タイル">
         <div className="field-row">
           <TextInput type="number" min={0} max={100} value={Math.round((map.encounters?.rate ?? 0) * 100)} onCommit={v => edit(d => {
@@ -123,7 +125,8 @@ export default function Inspector({ store, content, mapId, selection, onSelect, 
         <dt>通行</dt><dd>{tile?.passable ? "可" : tile?.passableWhen ? <>条件付き <code>{JSON.stringify(tile.passableWhen)}</code></> : "不可"}</dd>
       </dl>
       <button className="button" onClick={() => onPlayFrom(selection.x, selection.y)}><Play size={14} /> ここから試遊</button>
-      <p className="muted small">タイルの種類や通行条件は「データ」→ tiles.json で編集します。</p>
+      <button className="button" onClick={() => onSelect(null)}>マップ全体の設定を開く（名前・大きさ・時間帯の色・敵の出現）</button>
+      <p className="muted small">ここに鍵の扉・お店・仲間などを置くには、上の道具の「しかけ箱」（J）を選んでクリックします。タイルの種類や通行条件は「データ」→ tiles.json で編集します。</p>
     </div>;
   }
 
@@ -181,7 +184,7 @@ export default function Inspector({ store, content, mapId, selection, onSelect, 
             <select value={rule.dialogue} onChange={e => set(n => { n.dialogues[index]!.dialogue = e.target.value; })}>
               {Object.values(content.dialogues).map(d => <option key={d.id} value={d.id}>{d.id}（{d.speaker}）</option>)}
             </select>
-            <JsonField<Condition> value={rule.when} schema={ConditionSchema} rows={1} placeholder='条件なし 例: {"flag":"sentinelCalmed"}' onCommit={v => set(n => { if (v) n.dialogues[index]!.when = v; else delete n.dialogues[index]!.when; })} />
+            <ConditionEditor value={rule.when} content={content} onChange={v => set(n => { if (v) n.dialogues[index]!.when = v; else delete n.dialogues[index]!.when; })} />
             <div className="rule-actions">
               <button className="text-button" disabled={index === 0} onClick={() => set(n => { const [r] = n.dialogues.splice(index, 1); n.dialogues.splice(index - 1, 0, r!); })}>↑</button>
               <button className="text-button" disabled={npc.dialogues.length === 1} onClick={() => set(n => { n.dialogues.splice(index, 1); })}>削除</button>
@@ -190,8 +193,9 @@ export default function Inspector({ store, content, mapId, selection, onSelect, 
           <button className="text-button" onClick={() => set(n => { n.dialogues.unshift({ when: { flag: Object.keys(content.project.flags)[0] ?? "flag" }, dialogue: n.dialogues[0]!.dialogue }); })}>＋ 条件付きの会話を先頭に追加</button>
         </div>
       </Field>
-      <Field label="表示条件 visibleWhen"><JsonField<Condition> value={npc.visibleWhen} schema={ConditionSchema} rows={1} placeholder="常に表示" onCommit={v => set(n => { if (v) n.visibleWhen = v; else delete n.visibleWhen; })} /></Field>
-      <p className="muted small">会話本文は「データ」→ dialogues で編集します。</p>
+      <LinesEditor store={store} content={content} dialogueId={(npc.dialogues.find(d => !d.when) ?? npc.dialogues[0])!.dialogue} />
+      <div className="field"><span className="field-label">いる条件（空ならいつもいる）</span><ConditionEditor value={npc.visibleWhen} content={content} onChange={v => set(n => { if (v) n.visibleWhen = v; else delete n.visibleWhen; })} /></div>
+      <p className="muted small">選択肢や条件で変わるセリフは「会話・イベント」で書けます。</p>
       <UsagePanel id={npc.id} store={store} onOpenFile={onOpenFile} />
       <details className="raw"><summary>JSON</summary><pre>{JSON.stringify(NpcSchema.parse(npc), null, 2)}</pre></details>
     </div>;
@@ -216,7 +220,7 @@ export default function Inspector({ store, content, mapId, selection, onSelect, 
         <Field label="到着Y"><TextInput type="number" min={0} max={(target?.height ?? 128) - 1} value={portal.targetY} onCommit={v => set(p => { p.targetY = Number(v); })} /></Field>
         <Field label="到着時の向き"><DirectionSelect value={portal.facing ?? "down"} onChange={v => set(p => { p.facing = v as typeof p.facing; })} /></Field>
       </div>
-      <Field label="通行条件 when"><JsonField<Condition> value={portal.when} schema={ConditionSchema} rows={1} placeholder="常に通れる" onCommit={v => set(p => { if (v) p.when = v; else delete p.when; })} /></Field>
+      <div className="field"><span className="field-label">通れる条件（空ならいつも通れる）</span><ConditionEditor value={portal.when} content={content} onChange={v => set(p => { if (v) p.when = v; else delete p.when; })} /></div>
       <UsagePanel id={portal.id} store={store} onOpenFile={onOpenFile} />
     </div>;
   }
@@ -240,12 +244,33 @@ export default function Inspector({ store, content, mapId, selection, onSelect, 
       <Field label="見た目"><select value={item.marker} onChange={e => set(i => { i.marker = e.target.value as typeof i.marker; })}>{["sparkle", "sign", "chest", "statue", "none"].map(m => <option key={m} value={m}>{m}</option>)}</select></Field>
       <Field label="通れない"><input type="checkbox" checked={item.solid} onChange={e => set(i => { i.solid = e.target.checked; })} /></Field>
     </div>
-    <Field label="表示条件 visibleWhen"><JsonField<Condition> value={item.visibleWhen} schema={ConditionSchema} rows={1} placeholder="常に表示" onCommit={v => set(i => { if (v) i.visibleWhen = v; else delete i.visibleWhen; })} /></Field>
-    {event && <div className="event-summary">
-      <div className="muted small">イベント {event.id}{event.once ? "（1回のみ）" : ""}</div>
-      {event.when && <div><span className="pill">条件</span> <code>{JSON.stringify(event.when)}</code></div>}
-      <ol>{event.effects.map((effect, index) => <li key={index}><code>{effect.type}</code> {"text" in effect ? effect.text : "flag" in effect ? effect.flag : "enemy" in effect ? effect.enemy : "item" in effect ? effect.item : ""}</li>)}</ol>
+    <div className="field"><span className="field-label">ある条件（空ならいつもある）</span><ConditionEditor value={item.visibleWhen} content={content} onChange={v => set(i => { if (v) i.visibleWhen = v; else delete i.visibleWhen; })} /></div>
+    {event && <div className="field event-inline">
+      <span className="field-label">調べたときに起きること（イベント {event.id}{event.once ? "・1回だけ" : ""}）</span>
+      {event.when && <span className="field-hint">条件つきのイベントです（条件に合わないときは別のことが起きます）。くわしくは「会話・イベント」で</span>}
+      <EffectListEditor value={event.effects} content={content} onChange={v => store.updateJson<{ events: Array<{ id: string; effects: unknown[] }> }>(content.project.eventsPath, d => { const ev = d.events.find(x => x.id === event.id); if (ev) ev.effects = v; })} />
     </div>}
     <UsagePanel id={item.id} store={store} onOpenFile={onOpenFile} />
   </div>;
+}
+
+/** The lines of an NPC's usual dialogue, one per line (plain lines only; others are edited on the 会話 screen). */
+function LinesEditor({ store, content, dialogueId }: { store: ProjectStore; content: GameContent; dialogueId: string }) {
+  const dialogue = content.dialogues[dialogueId];
+  const plain = dialogue?.lines.every(l => typeof l === "string");
+  const text = plain ? (dialogue!.lines as string[]).join("\n") : "";
+  const [draft, setDraft] = useState(text);
+  useEffect(() => setDraft(text), [text]);
+  if (!dialogue) return null;
+  if (!plain) return <p className="muted small">セリフ（{dialogue.id}）には表情や条件つきの行があるので、「会話・イベント」で直してください。</p>;
+  const commit = () => {
+    const lines = draft.split("\n").map(l => l.trim()).filter(Boolean);
+    if (!lines.length || lines.join("\n") === text) return;
+    store.updateJson<{ dialogues: Array<{ id: string; lines: unknown[] }> }>(content.project.dialoguesPath, d => { const x = d.dialogues.find(y => y.id === dialogue.id); if (x) x.lines = lines; });
+    try { localStorage.setItem(`rpg-studio:lines-edited:${content.project.id}`, String(Date.now())); } catch { /* only for はじめての5分 */ }
+  };
+  return <label className="field"><span className="field-label">セリフ（1行ずつ。話す人: {dialogue.speaker}）</span>
+    <textarea rows={Math.min(8, Math.max(3, draft.split("\n").length + 1))} value={draft} onChange={e => setDraft(e.target.value)} onBlur={commit} />
+    <span className="field-hint">ほかの人と同じ会話を使っているときは、そちらも変わります</span>
+  </label>;
 }

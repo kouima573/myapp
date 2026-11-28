@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, Braces, Plus, Trash2 } from "lucide-react";
 import { z } from "zod";
-import { ConditionSchema, EffectSchema, type Condition, type Effect, type GameContent } from "@rpg/schema";
+import { ConditionSchema, EffectSchema, type Condition, type Effect, type GameContent, type MapTint } from "@rpg/schema";
 import { MODULES } from "../../../packages/modules/src/index";
 import { JsonField } from "./Inspector";
 
@@ -262,5 +262,52 @@ export function EffectListEditor({ value, onChange, content }: { value: Effect[]
       </div>;
     })}
     <button className="button" onClick={() => onChange([...value, { type: "message", text: "……" }])}><Plus size={12} />効果を足す</button>
+  </div>;
+}
+
+/* ------------------------------------------------------------------ map tints (時間帯・画面の色調) */
+
+/** Day → dusk → night while walking (200 steps a day): needs no variables or code. */
+const stepsOfDay = { mod: [{ steps: true as const }, 200] } as const;
+const TINT_PRESETS: Array<{ label: string; tints: MapTint[] }> = [
+  { label: "いつも少し暗く（洞窟・夜の町）", tints: [{ color: "#101830", opacity: 0.35 }] },
+  { label: "歩くと昼→夕方→夜（200歩で1日）", tints: [
+    { when: { all: [{ compare: [stepsOfDay as never, ">=", 100] }, { compare: [stepsOfDay as never, "<", 140] }] }, color: "#c0603a", opacity: 0.18 },
+    { when: { compare: [stepsOfDay as never, ">=", 140] }, color: "#14203c", opacity: 0.42 },
+  ] },
+  { label: "セピア（回想・昔の場面）", tints: [{ color: "#7a5a30", opacity: 0.3 }] },
+];
+
+/** Conditions written by the presets, said in words (the raw condition stays one click away). */
+const PRESET_WHEN: Array<[string, string]> = [
+  [JSON.stringify(TINT_PRESETS[1]!.tints[0]!.when), "歩いた歩数で、夕方のあいだ（1日200歩のうち100〜139歩目）"],
+  [JSON.stringify(TINT_PRESETS[1]!.tints[1]!.when), "歩いた歩数で、夜のあいだ（1日200歩のうち140〜199歩目）"],
+];
+
+function TintWhen({ value, onChange, content }: { value: MapTint["when"]; onChange: (v: MapTint["when"]) => void } & Ctx) {
+  const said = value ? PRESET_WHEN.find(([w]) => w === JSON.stringify(value))?.[1] : undefined;
+  const [open, setOpen] = useState(false);
+  if (said && !open) return <div className="small">{said} <button className="link-button" onClick={() => setOpen(true)}>条件を直す</button></div>;
+  return <ConditionEditor value={value} onChange={onChange} content={content} />;
+}
+
+export function TintEditor({ value, onChange, content }: { value: MapTint[] | undefined; onChange: (v: MapTint[] | undefined) => void } & Ctx) {
+  const list = value ?? [];
+  const set = (next: MapTint[]) => onChange(next.length ? next : undefined);
+  const update = (i: number, patch: Partial<MapTint>) => set(list.map((t, k) => (k === i ? { ...t, ...patch } : t)));
+  return <div className="tint-editor">
+    {list.map((t, i) => <div key={i} className="tint-row">
+      <div className="form-row">
+        <input type="color" value={t.color} onChange={e => update(i, { color: e.target.value })} title="重ねる色" />
+        <label className="small">濃さ <input type="range" min={0} max={0.8} step={0.02} value={t.opacity} onChange={e => update(i, { opacity: Number(e.target.value) })} /> {Math.round(t.opacity * 100)}%</label>
+        <button className="link-button" onClick={() => set(list.filter((_, k) => k !== i))}>消す</button>
+      </div>
+      <div className="small muted">いつ重ねる？（空ならいつも）</div>
+      <TintWhen value={t.when} onChange={w => update(i, { when: w })} content={content} />
+    </div>)}
+    <div className="form-row wrap">
+      <button className="button" onClick={() => set([...list, { color: "#14203c", opacity: 0.3 }])}>＋ 色を重ねる</button>
+      {TINT_PRESETS.map(p => <button key={p.label} className="button" onClick={() => set([...list, ...p.tints])}>{p.label}</button>)}
+    </div>
   </div>;
 }

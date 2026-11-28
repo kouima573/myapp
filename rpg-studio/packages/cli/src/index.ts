@@ -38,6 +38,8 @@ const USAGE = `RPG Studio CLI
   rpg build    --project <dir> [--out <dir>] [--zip] [--demo] [--run-project-build]  形式に応じて検証・出力（設定コマンドの実行は明示許可が必要）
   rpg audit    --project <dir>          未到達マップ・未使用会話・未使用イベントを検出
   rpg map generate <ID> --project <dir> [--width 30 --height 22 --seed 1 --rooms 6 --enemies a,b --back map:x:y]   部屋と通路のダンジョンを自動生成
+  rpg map gimmick <ID> --project <dir> --kind <種類> --x <列> --y <行>   しかけ箱: 鍵の扉・スイッチ・お店・仲間などをまとめて置く（--kind なしで一覧）
+  rpg idea parts [--project <dir>] [--text "発想"]   発想の言葉から、使える部品・しかけ・ジャンルの作り方を探す
   rpg map export [<ID>] --project <dir> [--out <フォルダ>] [--tile 32]   マップを Tiled 形式（.tmj）と画像（.png）に（ほかのゲームエンジンでも使える）
   rpg devlog   --project <dir> [--days 7] [--out DEVLOG.md]   制作日誌の下書き（いまの内容・コミット・保存履歴の要約）
   rpg sample reset --project projects/<id> [--write]   見本を元の状態に戻す（壊して学ぶ用）
@@ -68,7 +70,7 @@ const USAGE = `RPG Studio CLI
   rpg asset find --kind <bgm|sfx|image…> --words "<言葉>"                        AIが会話で候補を出す用（内蔵素材・取得元の検索URL・条件）
 `;
 
-const SUBCOMMANDS = new Set(["song", "release", "chat", "new", "genres", "mod", "asset", "art", "library", "packs", "refs", "rename", "find", "sample", "map", "help", "--help"]);
+const SUBCOMMANDS = new Set(["song", "release", "chat", "new", "genres", "idea", "mod", "asset", "art", "library", "packs", "refs", "rename", "find", "sample", "map", "help", "--help"]);
 
 function parseArgs(argv: string[]) {
   const [command, ...afterCommand] = argv;
@@ -475,6 +477,19 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
       console.log(`${list.length}件${query ? `（"${query}"）` : ""}。詳しくは docs/genre-atlas.md と docs/genre-modules.md`);
       return 0;
     }
+    case "idea": {
+      if (parsed.sub !== "parts") { console.log("ERROR rpg idea parts [--project <dir>] [--text \"発想の文\"]"); return 2; }
+      const { findParts, findGenres } = await import("./ideaParts");
+      const { parseIdea, ideaText } = await import("./ideaNote");
+      let text = typeof parsed.flags.text === "string" ? parsed.flags.text : "";
+      if (!text) { try { text = ideaText(parseIdea(await fs.readFile(path.join(projectDir(parsed.flags), "IDEA.md"), "utf8"))); } catch { /* no IDEA.md */ } }
+      if (!text.trim()) { console.log("ERROR --text で発想を渡すか、--project の IDEA.md に書いてください"); return 1; }
+      const parts = findParts(text), genres = findGenres(text, parts);
+      for (const { part, hits } of parts) console.log(`${part.title}（${hits.join("・")}）— ${part.what}${part.gimmick ? `\n    しかけ箱: rpg map gimmick <マップID> --kind ${part.gimmick} --x <列> --y <行>` : ""}${part.module ? `\n    モジュール: ${part.module}（project.json の modules）` : ""}`);
+      for (const { genre, level, hits } of genres.slice(0, 8)) console.log(`ジャンル地図: ${genre.name} [${genre.id}] — ${level}（${hits.join("・")}）\n    ${genre.recipe}`);
+      console.log(`${parts.length}個の部品・${genres.length}個のジャンル。決めるのは作り手です（発想を部品に合わせて削らない）`);
+      return 0;
+    }
     case "mod": return cmdMod(parsed.sub, projectDir(parsed.flags), parsed.flags, parsed.arg);
     case "validate": return cmdValidate(parsed.flags);
     case "test": return cmdTest(parsed.flags);
@@ -531,7 +546,7 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
     case "packs": return cmdPacks(parsed.sub, parsed.flags, parsed.args, () => projectDir(parsed.flags));
     default: {
       if (parsed.command && parsed.command !== "help" && parsed.command !== "--help") {
-        const cmds = ["release-check", "release", "song", "chat", "new", "genres", "mod", "validate", "test", "build", "dev", "migrate", "catalog", "audit", "refs", "rename", "proofread", "find", "sample", "devlog", "map", "schema", "asset", "art", "library", "packs"];
+        const cmds = ["release-check", "release", "song", "chat", "new", "genres", "idea", "mod", "validate", "test", "build", "dev", "migrate", "catalog", "audit", "refs", "rename", "proofread", "find", "sample", "devlog", "map", "schema", "asset", "art", "library", "packs"];
         const dist = (a: string, b: string) => {
           const dp = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
           for (let j = 0; j <= b.length; j++) dp[0]![j] = j;

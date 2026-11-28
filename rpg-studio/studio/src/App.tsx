@@ -254,7 +254,7 @@ export default function App({ source }: { source: ProjectSource }) {
 
     <section className="workspace">
       <ScreenGuide key={section} section={section} onGo={s => setSection(s as Section)} />
-      {section === "idea" && <IdeaPanel store={store} content={playContent} />}
+      {section === "idea" && <IdeaPanel store={store} content={playContent} onGo={s => setSection(s as Section)} />}
       {section === "experience" && isExperience && <ExperiencePanel store={store} source={source} />}
       {section === "story" && playContent && <StoryPanel store={store} content={playContent} onOpenFile={openFile} />}
       {section === "rules" && playContent && <RulesPanel store={store} content={playContent} />}

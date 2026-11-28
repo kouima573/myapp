@@ -10,6 +10,7 @@
 1. 対象プロジェクトに `experience.json` がある場合は `docs/experience-projects.md` を読み、`runtime` が `experience` か `static` か確認する。`static` の作者独自の入口・ディレクトリ構成・既存起動方法を尊重し、TypeScriptの `systems/main.ts` やRPG Studioのループに移し替えない。`project.json` の場合は `docs/project-format.md` — データ形式v2（条件・効果・マップ・会話・イベント・戦闘・セーブ）を読む。
 2. `docs/customization-guide.md` — 種族・効果・仕組みをデータで作るレシピ集（フラグ・変数・特性・ルール・式）
    `docs/genre-atlas.md`（`pnpm rpg genres --query <言葉>`）— 111ジャンルそれぞれをこの工房でどう作るか
+   `pnpm rpg idea parts --project projects/<id>`（または `--text "発想"`）— 発想の言葉から使える部品・しかけ・ジャンルを探す（候補を示すだけで、決めるのは作り手）。よくある仕掛け（鍵の扉・スイッチ・お店・宿屋・仲間・見えている敵・家の中・お使い・エンディング）は `pnpm rpg map gimmick <マップID> --project … --kind <種類> --x <列> --y <行>` でまとめて置ける
    `docs/genre-modules.md` — ノベル・アクション・格闘・タクティクス・防衛・落ちもの・リズム・脱出・推理・3Dダンジョン・工場など26種の他ジャンルの遊びを標準RPGランナーに組み込むモジュール
    `docs/innovation-guide.md` — RPG内の拡張部品と、RPG全体を使わない独立作品形式の選び方
 3. `docs/scripting.md` — データで書けない処理を、技・アイテム・特性・敵・仲間・マップ・エンティティに付けるスクリプト（`scripts/*.ts` の `defineScript`）。`docs/extension-api.md` — プロジェクト全体に効くシステム（`defineSystem`）

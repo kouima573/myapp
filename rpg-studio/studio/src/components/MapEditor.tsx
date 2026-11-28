@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { Ghost, SquareDashed, Brush, BoxSelect, Stamp, DoorOpen, Eraser, Flag, MousePointer2, PaintBucket, Pipette, Redo2, Sparkles, Undo2, UserRound, Grid3x3, Eye, ZoomIn, ZoomOut } from "lucide-react";
-import type { GameContent, GameMap, Interactable, Npc, Portal, ProjectManifest } from "@rpg/schema";
+import { Gift, Ghost, SquareDashed, Brush, BoxSelect, Stamp, DoorOpen, Eraser, Flag, MousePointer2, PaintBucket, Pipette, Redo2, Sparkles, Undo2, UserRound, Grid3x3, Eye, ZoomIn, ZoomOut } from "lucide-react";
+import { GIMMICKS, placeGimmick, type GameContent, type GameMap, type GimmickId, type Interactable, type Npc, type Portal, type ProjectManifest } from "@rpg/schema";
 import { drawMap, TILE, type ImageMap } from "../../../packages/runtime/src/render";
 import type { ProjectStore } from "../lib/useProject";
 
@@ -9,7 +9,7 @@ export type Selection =
   | { kind: "npc" | "portal" | "interactable" | "entity" | "region"; id: string; x: number; y: number }
   | null;
 
-export type Tool = "select" | "paint" | "fill" | "erase" | "pick" | "range" | "stamp" | "npc" | "portal" | "interactable" | "entity" | "region" | "start";
+export type Tool = "select" | "paint" | "fill" | "erase" | "pick" | "range" | "stamp" | "gimmick" | "npc" | "portal" | "interactable" | "entity" | "region" | "start";
 
 interface Props {
   store: ProjectStore;
@@ -30,6 +30,7 @@ const TOOLS: Array<{ id: Tool; label: string; key: string; icon: typeof Brush }>
   { id: "pick", label: "スポイト", key: "I", icon: Pipette },
   { id: "range", label: "範囲選択（Ctrl+C コピー・Ctrl+X 切り取り・Delete 消す・Ctrl+V 貼り付け）", key: "M", icon: BoxSelect },
   { id: "stamp", label: "貼り付け（コピーした範囲をクリックした所に置く。別のマップにも）", key: "K", icon: Stamp },
+  { id: "gimmick", label: "しかけ箱（鍵のかかった扉・お店・仲間・宝箱など、よくある仕掛けをまとめて置く）", key: "J", icon: Gift },
   { id: "npc", label: "NPCを置く", key: "N", icon: UserRound },
   { id: "portal", label: "出入口を置く", key: "P", icon: DoorOpen },
   { id: "interactable", label: "仕掛けを置く", key: "T", icon: Sparkles },
@@ -55,6 +56,10 @@ export function entityAt(map: GameMap, x: number, y: number): Selection {
   return null;
 }
 
+/** しかけ箱: another screen (発想) can ask the map editor to open with a gimmick ready to place. */
+let pendingGimmick: GimmickId | null = null;
+export function requestGimmick(kind: GimmickId) { pendingGimmick = kind; }
+
 /** Copied tiles (codes of one layer), kept across maps while the studio is open. */
 let mapClipboard: string[][] | null = null;
 type Range = { x0: number; y0: number; x1: number; y1: number };
@@ -77,7 +82,8 @@ export function pasteRange(rows: string[], clip: string[][], x: number, y: numbe
 
 export default function MapEditor({ store, content, mapId, images, imageRevision, selection, onSelect, onPlayFrom }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [tool, setTool] = useState<Tool>("paint");
+  const [tool, setTool] = useState<Tool>(() => (pendingGimmick ? "gimmick" : "paint"));
+  const [gimmick, setGimmick] = useState<GimmickId>(() => { const g = pendingGimmick ?? "talker"; pendingGimmick = null; return g; });
   /** Which layer paint / fill / erase write to: the ground (rows), objects on top, or the layer over the characters. */
   const [layer, setLayer] = useState<"base" | "decor" | "upper">("base");
   const [tile, setTile] = useState<string>(content.tileset.tiles[0]?.code ?? ".");
@@ -221,6 +227,22 @@ export default function MapEditor({ store, content, mapId, images, imageRevision
         store.updateJson<GameMap>(mapPath, draft => { const rows = layerRows(draft); const next = pasteRange(rows, mapClipboard!, x, y, layer !== "base"); rows.splice(0, rows.length, ...next); });
         break;
       case "pick": setTile(code); setTool("paint"); break;
+      case "gimmick": {
+        const info = GIMMICKS.find(g => g.id === gimmick)!;
+        try {
+          const result = placeGimmick(store.texts, mapId, gimmick, x, y);
+          // New files (a room map) first, then the files that point at them.
+          const paths = Object.keys(result.files).sort((a, b) => Number(store.texts[a] !== undefined) - Number(store.texts[b] !== undefined) || (a === "project.json" ? 1 : b === "project.json" ? -1 : 0));
+          store.beginGroup();
+          for (const p of paths) store.setFileText(p, result.files[p]!);
+          store.endGroup();
+          const placed = result.files[mapPath] ? entityAt(JSON.parse(result.files[mapPath]!) as GameMap, x, y) : null;
+          onSelect(placed ?? { kind: "cell", x, y });
+          setTool("select");
+          store.log("ok", `${info.label}: ${result.message}。${info.after}`);
+        } catch (error) { store.log("warn", `${info.label}を置けません: ${error instanceof Error ? error.message : String(error)}`); }
+        break;
+      }
       case "npc": case "portal": case "interactable": case "entity": case "region": addEntity(tool, x, y); break;
       case "start":
         store.updateJson<ProjectManifest>("project.json", draft => { draft.start = { ...draft.start, mapId, x, y }; });
@@ -344,6 +366,12 @@ export default function MapEditor({ store, content, mapId, images, imageRevision
         <span className="zoom-label">{Math.round(zoom * 100)}%</span>
         <button className="tool" onClick={() => setZoom(z => Math.min(3, z + 0.25))} title="拡大"><ZoomIn size={15} /></button>
       </div>
+      {tool === "gimmick" && <div className="tool-group gimmick-pick">
+        <select className="layer-select" value={gimmick} onChange={e => setGimmick(e.target.value as GimmickId)} title="置くしかけ">
+          {GIMMICKS.map(g => <option key={g.id} value={g.id}>{g.label}</option>)}
+        </select>
+        <span className="small muted">{GIMMICKS.find(g => g.id === gimmick)?.what}。置きたい所をクリック</span>
+      </div>}
       <div className="tool-group">
         <select className="layer-select" value="" title="スタンプ: よく使うタイルの組み合わせ（家・木立・畑…）を名前を付けて残し、いつでも貼り付ける" onChange={e => {
           const v = e.target.value;

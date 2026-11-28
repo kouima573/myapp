@@ -98,7 +98,7 @@ pnpm rpg asset gen-sfx --project projects/<id> --preset confirm --seed 3 --id sf
 
 - おまかせ作曲は AI を使わない決まった作り方です（`packages/schema/src/songCompose.ts`）。同じ場面と番号なら同じ曲になります。旋律はマス目（C4〜B5）に収まるので、そのまま「楽譜で作曲」で直せます。CLI: `pnpm rpg song compose --project … --mood battle --seed 3 [--bars 16] [--battle | --victory | --map <id>]`（`--list` で場面）
 - 音楽AIの条件は、工房が 2026-11 に解説記事・ヘルプの抜粋から調べた目安です（取得元カタログ `soundraw` `suno` `aiva` `stable-audio` `tinymusic` `ai-music`。`verifiedAt` は null。TinyMusic は公式サイトと規約を確認できておらず、紹介サイトの情報も食い違うため commercial: unknown）。使う前に必ず各サービスの規約の原文を読んでください。工房は AI サービスにつながりません（リンクと注文文だけ）
-- 新しいゲーム（ブラウザ版の「RPGを作る」）には見本の曲は入りません。曲は自分で入れます
+- 新しいゲーム（ブラウザ版のスタート画面から作ったもの）には見本の曲は入りません。曲は自分で入れます
 
 ```json
 {

@@ -6,10 +6,10 @@ export interface ScreenGuideData { what: string; first?: string[]; other?: Array
 
 export const GUIDES: Record<string, ScreenGuideData> = {
   tutorial: { what: "工房の使い方を5分で一周します。", first: ["上から順に進めると、マップに人を置いて話しかけるところまでできます"], other: [{ section: "chat", label: "チャットのAIと作る" }, { section: "idea", label: "思いつきを書き留める" }] },
-  idea: { what: "作りたいゲームの思いつきを書き留める場所です（IDEA.md）。", first: ["うまく書かなくて大丈夫。「どんな場所で・誰が・何をする」を1行ずつ書いてみてください"], other: [{ section: "chat", label: "チャットのAIに相談して決める" }, { section: "tutorial", label: "まず工房を一周する" }] },
+  idea: { what: "作りたいゲームの思いつきを書くと、その発想に使える部品（しかけ・モジュール・ジャンルの作り方）が見つかります。", first: ["うまく書かなくて大丈夫。「ひとことで言うと」だけでも始められます", "「この発想に使える部品」の「マップに置いてみる」で、鍵の扉やお店などをすぐ試せます"], other: [{ section: "chat", label: "チャットのAIに相談して決める" }, { section: "tutorial", label: "まず工房を一周する" }] },
   chat: { what: "ChatGPT・Claude などに作業を頼む文を作り、返事を取り込みます。", first: ["短いRPGならチャットだけで作れます。長い作品は、作業用のAI（Codex など）や手元の工房がおすすめです"], other: [{ section: "idea", label: "思いつきを整理する" }] },
   help: { what: "困ったときの答え・用語の説明・完成までのチェックリストです。" },
-  map: { what: "マップの地面や壁を塗り、人物・出入口・宝箱を置きます。", first: ["左のパレットでタイルを選び、マス目をクリック・ドラッグで塗ります", "人を置いたら、「会話・イベント」でセリフを書きます", "人物やマスを選んで「ここから試遊」を押すと、その場所から遊べます"], other: [{ section: "character", label: "タイルを作る（素材作り）" }, { section: "pixel", label: "タイルを自分で描く（ドット絵）" }, { section: "world", label: "マップのつながりを見る" }] },
+  map: { what: "マップの地面や壁を塗り、人物・出入口・宝箱を置きます。", first: ["左のパレットでタイルを選び、マス目をクリック・ドラッグで塗ります", "上の道具の「しかけ箱」（プレゼントの形・J）で、鍵のかかった扉・お店・仲間・家の中などをまとめて置けます", "置いた人を選ぶと、右側でセリフをそのまま書けます", "人物やマスを選んで「ここから試遊」を押すと、その場所から遊べます"], other: [{ section: "character", label: "タイルを作る（素材作り）" }, { section: "pixel", label: "タイルを自分で描く（ドット絵）" }, { section: "world", label: "マップのつながりを見る" }] },
   world: { what: "全部のマップと、そのつながり（出入口）を1枚で見ます。", other: [{ section: "map", label: "マップを編集する" }] },
   story: { what: "人物のセリフ・選択肢・イベント（宝箱を開ける、戦闘が始まる など）を書きます。", first: ["まずは1人に1つの会話から。分岐は「分岐図」で確かめられます"], other: [{ section: "chat", label: "AIにセリフの下書きを頼む" }, { section: "play", label: "試遊で話しかけてみる" }] },
   database: { what: "敵・アイテム・仲間・技などの数値と説明です。", first: ["数値に迷ったら見本の値をまねして、試遊で強さを確かめます"], other: [{ section: "character", label: "敵やキャラの絵を作る" }, { section: "play", label: "試遊で強さを確かめる" }] },

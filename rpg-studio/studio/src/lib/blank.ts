@@ -2,11 +2,11 @@
  * ブラウザ版用の空のRPGデータ土台。実行に必要な主人公・空マップ1枚だけを作り、物語・NPC・イベントは置かない。
  * 独自コードや追加モジュールは含めず、これらが必要な場合はローカル工房で続きを作る。
  */
-import { IDEA_TEMPLATE } from "../../../packages/cli/src/idea-template";
+import { serializeIdea } from "../../../packages/cli/src/ideaNote";
 
 const fmt = (v: unknown) => `${JSON.stringify(v, null, 2)}\n`;
 
-export function blankProject(sample: Record<string, string>, opts: { id: string; title: string }): Record<string, string> {
+export function blankProject(sample: Record<string, string>, opts: { id: string; title: string; idea?: string }): Record<string, string> {
   const project = JSON.parse(sample["project.json"]!) as Record<string, unknown>;
   const width = 16, height = 12;
   const rows = Array.from({ length: height }, (_, y) => Array.from({ length: width }, (_, x) => (x === 0 || y === 0 || x === width - 1 || y === height - 1 ? "T" : ".")).join(""));
@@ -32,7 +32,8 @@ export function blankProject(sample: Record<string, string>, opts: { id: string;
     [String(project.dialoguesPath ?? "dialogues/dialogues.json")]: fmt({ formatVersion: 2, dialogues: [] }),
     [String(project.eventsPath ?? "events/events.json")]: fmt({ formatVersion: 2, events: [] }),
     [String(project.databasePath ?? "database.json")]: fmt({ formatVersion: 2, abilities: [], items: [], enemies: [], traits: [] }),
-    "IDEA.md": IDEA_TEMPLATE(opts.title),
+    // 発想ノート（工房の「発想」画面の入力欄で読み書きする形）。スタート画面で書いた発想があれば「ひとことで」に入れる
+    "IDEA.md": serializeIdea({ fields: opts.idea?.trim() ? { oneLine: opts.idea.trim() } : {}, memo: "", others: [] }, opts.title),
   };
   if (project.rulesPath) out[String(project.rulesPath)] = fmt({ formatVersion: 2, rules: [] });
   // 見本のタイル・絵・効果音の一覧は借りる（画像と音は見本のものを使う）。曲は借りない（音楽画面の「おまかせ作曲」などで自分の曲を入れる）

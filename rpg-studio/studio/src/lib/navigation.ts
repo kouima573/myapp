@@ -40,6 +40,9 @@ export const SECTION_WORDS: Record<string, string[]> = {
 
 /** Features inside screens (so "体験版" finds the screen it lives in). */
 export const FEATURES: Array<{ label: string; section: string; words: string[] }> = [
+  { label: "しかけ箱（鍵のかかった扉・お店・仲間・宝箱などをまとめて置く）", section: "map", words: ["しかけ", "仕掛け", "ギミック", "鍵", "扉", "お店", "宿屋", "仲間", "宝箱", "スイッチ", "家の中", "お使い", "押せる岩"] },
+  { label: "発想から使える部品を探す（発想ノート）", section: "idea", words: ["部品", "発想", "アイデア", "何を作る", "ガチャ"] },
+  { label: "時間帯・夜の色（マップ設定の色調）", section: "map", words: ["夜", "夕方", "暗く", "色調", "セピア", "昼と夜"] },
   { label: "販売前チェック", section: "checks", words: ["販売", "売る", "公開前", "権利"] },
   { label: "素材の「売ってよい」を記録する（規約を読んだ）", section: "assets", words: ["商用", "商用可", "規約", "要確認", "売ってよい"] },
   { label: "体験版を作る", section: "checks", words: ["体験版", "デモ", "無料版"] },
