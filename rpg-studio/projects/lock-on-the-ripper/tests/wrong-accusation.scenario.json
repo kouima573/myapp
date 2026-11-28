@@ -1,0 +1,91 @@
+{
+  "name": "証拠なしで推理を始めると崩せず、サイラスを犯人と断定する結末（END08）へ",
+  "seed": 1,
+  "steps": [
+    {
+      "advance": "all"
+    },
+    {
+      "walkTo": {
+        "x": 18,
+        "y": 5
+      }
+    },
+    {
+      "face": "up"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "walkTo": {
+        "x": 18,
+        "y": 5
+      }
+    },
+    {
+      "face": "up"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "choose": "gather"
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "choose": "start"
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "expect": {
+        "scene": "custom"
+      }
+    },
+    {
+      "sceneInput": "cancel"
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "expect": {
+        "flags": {
+          "debate1-failed": true
+        }
+      }
+    },
+    {
+      "choose": "stop"
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "choose": "end08"
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "expect": {
+        "scene": "ending",
+        "sets": {
+          "endings": [
+            "ending-08"
+          ]
+        }
+      }
+    }
+  ]
+}

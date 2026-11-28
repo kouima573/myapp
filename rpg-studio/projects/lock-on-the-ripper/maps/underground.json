@@ -1,0 +1,403 @@
+{
+  "formatVersion": 2,
+  "id": "underground",
+  "title": "地下通路と機械区画",
+  "width": 26,
+  "height": 16,
+  "rows": [
+    "とととなとととととととととととととととなとととととと",
+    "とちぶちちちととととなとととととててててててててとと",
+    "とちちちちちつつつつつつつつつつてててててててまとと",
+    "とちちちちちつつつつつつつつつつてててててててまとと",
+    "とちちちちちととととととととととててにててにててとと",
+    "とととつつとととととととととととててててててててとと",
+    "とととつつとととととととととととててててててててとと",
+    "とととつつとととととととととととととととつつとととと",
+    "とととつつとととととととととととととととつつとととと",
+    "とちちちちちちちちとととちちぴちととちちちちψちとと",
+    "とちちちちちちちちとととちちちちととちちちちちちとと",
+    "なlkkkkkkちつつへちちちちつつちちちちちちぷと",
+    "とちkkkkkklとととちちちちととちちちちちちとと",
+    "とちちちちちちちちとととちちちちととちちちちちちとと",
+    "とちちちちちちちちとととなとととととちちちちちちとと",
+    "とととととととととととととととととととととなとととと"
+  ],
+  "npcs": [],
+  "portals": [
+    {
+      "id": "to-station",
+      "x": 2,
+      "y": 1,
+      "targetMapId": "station",
+      "targetX": 6,
+      "targetY": 15,
+      "facing": "right"
+    },
+    {
+      "id": "emergency-exit",
+      "x": 24,
+      "y": 11,
+      "targetMapId": "station",
+      "targetX": 22,
+      "targetY": 14,
+      "facing": "up"
+    }
+  ],
+  "interactables": [
+    {
+      "id": "bars",
+      "x": 11,
+      "y": 11,
+      "label": "鉄格子",
+      "event": "vault-bars",
+      "trigger": "action",
+      "solid": false,
+      "marker": "none",
+      "visibleWhen": {
+        "not": {
+          "flag": "vault-open"
+        }
+      }
+    }
+  ],
+  "entities": [
+    {
+      "id": "spot-b01",
+      "name": "階段の泥",
+      "x": 5,
+      "y": 1,
+      "states": [
+        {
+          "when": {
+            "not": {
+              "done": "spot-b01"
+            }
+          },
+          "marker": "sparkle",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-b01",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        },
+        {
+          "sprite": "chr-tag",
+          "marker": "none",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-b01",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-b02",
+      "name": "通路の釘",
+      "x": 11,
+      "y": 2,
+      "states": [
+        {
+          "when": {
+            "not": {
+              "done": "spot-b02"
+            }
+          },
+          "marker": "sparkle",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-b02",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        },
+        {
+          "sprite": "chr-tag",
+          "marker": "none",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-b02",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-b03",
+      "name": "電源切替レバー",
+      "x": 23,
+      "y": 2,
+      "states": [
+        {
+          "when": {
+            "not": {
+              "done": "spot-b03"
+            }
+          },
+          "marker": "sparkle",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-b03",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        },
+        {
+          "sprite": "chr-tag",
+          "marker": "none",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-b03",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-b04",
+      "name": "排水路の紙片",
+      "x": 2,
+      "y": 13,
+      "states": [
+        {
+          "when": {
+            "not": {
+              "done": "spot-b04"
+            }
+          },
+          "marker": "sparkle",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-b04",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        },
+        {
+          "sprite": "chr-tag",
+          "marker": "none",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-b04",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-b05",
+      "name": "鉄の保管箱",
+      "x": 14,
+      "y": 9,
+      "states": [
+        {
+          "when": {
+            "not": {
+              "done": "spot-b05"
+            }
+          },
+          "marker": "sparkle",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-b05",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        },
+        {
+          "sprite": "chr-tag",
+          "marker": "none",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-b05",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-b06",
+      "name": "非常口の鍵",
+      "x": 22,
+      "y": 10,
+      "states": [
+        {
+          "when": {
+            "not": {
+              "done": "spot-b06"
+            }
+          },
+          "marker": "sparkle",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-b06",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        },
+        {
+          "sprite": "chr-tag",
+          "marker": "none",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-b06",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shadow",
+      "name": "霧の影",
+      "x": 13,
+      "y": 3,
+      "states": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "lockon",
+                "op": ">=",
+                "value": 3
+              },
+              {
+                "not": {
+                  "done": "shadow-hit"
+                }
+              }
+            ]
+          },
+          "sprite": "chr-shadow",
+          "marker": "none",
+          "solid": true,
+          "trigger": "touch",
+          "effects": [
+            {
+              "type": "message",
+              "text": "背後から、何かで殴りつけられた——！"
+            },
+            {
+              "type": "if",
+              "when": {
+                "all": [
+                  {
+                    "item": "edward-original"
+                  },
+                  {
+                    "not": {
+                      "flag": "original-safe"
+                    }
+                  }
+                ]
+              },
+              "then": [
+                {
+                  "type": "takeItem",
+                  "item": "edward-original"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "original-stolen",
+                  "value": true
+                },
+                {
+                  "type": "message",
+                  "text": "……気がつくと、原本が消えていた。"
+                },
+                {
+                  "type": "message",
+                  "text": "やられた……！ 誰かに預けておくべきだった……",
+                  "speaker": "アーサー",
+                  "portrait": "face-arthur",
+                  "face": 3
+                }
+              ],
+              "else": [
+                {
+                  "type": "message",
+                  "text": "……気がつくと、影は消えていた。"
+                },
+                {
+                  "type": "message",
+                  "text": "大事な物は手元にない。……預けておいて正解だった。",
+                  "speaker": "アーサー",
+                  "portrait": "face-arthur",
+                  "face": 4
+                }
+              ]
+            },
+            {
+              "type": "setVar",
+              "var": "remain",
+              "value": 30,
+              "op": "sub"
+            },
+            {
+              "type": "markDone",
+              "id": "shadow-hit"
+            },
+            {
+              "type": "teleport",
+              "mapId": "underground",
+              "x": 2,
+              "y": 2,
+              "facing": "down"
+            },
+            {
+              "type": "event",
+              "event": "check-dawn"
+            }
+          ],
+          "behavior": {
+            "type": "chase",
+            "range": 5,
+            "every": 1
+          }
+        }
+      ]
+    }
+  ],
+  "regions": [],
+  "bgm": "song-underground",
+  "overlays": [
+    {
+      "when": {
+        "flag": "vault-open"
+      },
+      "cells": [
+        {
+          "x": 11,
+          "y": 11,
+          "w": 1,
+          "h": 1,
+          "code": "べ"
+        }
+      ]
+    }
+  ],
+  "tints": [
+    {
+      "color": "#080a12",
+      "opacity": 0.4
+    }
+  ]
+}

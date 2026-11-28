@@ -50,6 +50,32 @@ export function removeFlatBackground(img: Rgba, tolerance = 48): Rgba {
 }
 
 interface Box { x0: number; y0: number; x1: number; y1: number }
+
+/**
+ * Where the cells are along one axis. AI pictures are often not spaced evenly, so when the empty gaps between
+ * the pictures give exactly `count` groups, the cells are split halfway between the groups; otherwise equal cells.
+ */
+export function cellRanges(img: Rgba, axis: "x" | "y", count: number): Array<[start: number, end: number, center: number]> {
+  const len = axis === "x" ? img.width : img.height, other = axis === "x" ? img.height : img.width;
+  const equal = Array.from({ length: count }, (_, i) => [Math.floor(i * len / count), Math.floor((i + 1) * len / count), (i + 0.5) * len / count] as [number, number, number]);
+  if (count < 2) return equal;
+  const filled = new Uint32Array(len);
+  for (let a = 0; a < len; a++) for (let b = 0; b < other; b++) {
+    const x = axis === "x" ? a : b, y = axis === "x" ? b : a;
+    if (img.data[idx(img, x, y) + 3]) filled[a]!++;
+  }
+  // runs of non-empty lines; tiny runs (specks) are ignored
+  const runs: Array<{ start: number; end: number; mass: number }> = [];
+  for (let a = 0; a < len; a++) {
+    if (!filled[a]) continue;
+    const last = runs[runs.length - 1];
+    if (last && a - last.end <= 2) { last.end = a + 1; last.mass += filled[a]!; } else runs.push({ start: a, end: a + 1, mass: filled[a]! });
+  }
+  const big = Math.max(0, ...runs.map(r => r.mass));
+  const groups = runs.filter(r => r.mass >= big * 0.05);
+  if (groups.length !== count) return equal;
+  return groups.map((g, i) => [i === 0 ? 0 : Math.floor((groups[i - 1]!.end + g.start) / 2), i === count - 1 ? len : Math.floor((g.end + groups[i + 1]!.start) / 2), (g.start + g.end) / 2] as [number, number, number]);
+}
 function contentBox(img: Rgba, cx0: number, cy0: number, cw: number, ch: number): Box | null {
   let x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
   for (let y = cy0; y < cy0 + ch; y++) for (let x = cx0; x < cx0 + cw; x++) if (img.data[idx(img, x, y) + 3]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
@@ -64,9 +90,10 @@ export function tidySheet(src: Rgba, kind: TidyKind): { image: Rgba; notes: stri
   let img = binarized(src);
   const cornerOpaque = [idx(img, 0, 0), idx(img, img.width - 1, 0), idx(img, 0, img.height - 1), idx(img, img.width - 1, img.height - 1)].some(i => img.data[i + 3]);
   if (cornerOpaque) { img = binarized(removeFlatBackground(src)); notes.push("背景を消しました"); }
-  const cw = Math.floor(img.width / L.cols), ch = Math.floor(img.height / L.rows);
+  const xs = cellRanges(img, "x", L.cols), ys = cellRanges(img, "y", L.rows);
+  const cw = Math.max(...xs.map(([a, b]) => b - a)), ch = Math.max(...ys.map(([a, b]) => b - a));
   const boxes: Array<Box | null> = [];
-  for (let r = 0; r < L.rows; r++) for (let c = 0; c < L.cols; c++) boxes.push(contentBox(img, c * cw, r * ch, cw, ch));
+  for (let r = 0; r < L.rows; r++) for (let c = 0; c < L.cols; c++) boxes.push(contentBox(img, xs[c]![0], ys[r]![0], xs[c]![1] - xs[c]![0], ys[r]![1] - ys[r]![0]));
   const present = boxes.filter((b): b is Box => Boolean(b));
   if (!present.length) throw new Error("絵が見つかりません（背景だけの画像のようです）");
 
@@ -78,14 +105,17 @@ export function tidySheet(src: Rgba, kind: TidyKind): { image: Rgba; notes: stri
   notes.push(`1マス ${cw}×${ch} を ${L.frameW}×${L.frameH} に（${(1 / scale).toFixed(1)}分の1）`);
 
   // Anchors: per row (direction) for walk/attack, per cell for portraits. Feet / shoulders go to the bottom.
+  // Positions are relative to the cell's own start (cells may differ in size).
   const anchors: Array<{ cx: number; bottom: number }> = [];
   for (let r = 0; r < L.rows; r++) {
     const row = boxes.slice(r * L.cols, (r + 1) * L.cols);
     const ref = (kind === "attack" ? [row[0], row[L.cols - 1]] : row).filter((b): b is Box => Boolean(b));
     for (let c = 0; c < L.cols; c++) {
       const b = row[c];
-      if (kind === "portrait" || !ref.length) anchors.push(b ? { cx: (b.x0 + b.x1 + 1) / 2 - c * cw, bottom: b.y1 + 1 - r * ch } : { cx: cw / 2, bottom: ch });
-      else anchors.push({ cx: median(ref.map(x => (x.x0 + x.x1 + 1) / 2 - row.indexOf(x) * cw)), bottom: Math.max(...ref.map(x => x.y1 + 1)) - r * ch });
+      const cellW = xs[c]![1] - xs[c]![0], cellH = ys[r]![1] - ys[r]![0];
+      if (kind === "portrait" || !ref.length) anchors.push(b ? { cx: (b.x0 + b.x1 + 1) / 2 - xs[c]![0], bottom: b.y1 + 1 - ys[r]![0] } : { cx: cellW / 2, bottom: cellH });
+      // the column's centre (where its pictures sit) plus how far this row's pictures lean from their columns
+      else anchors.push({ cx: xs[c]![2] - xs[c]![0] + median(ref.map(x => (x.x0 + x.x1 + 1) / 2 - xs[row.indexOf(x)]![2])), bottom: Math.max(...ref.map(x => x.y1 + 1)) - ys[r]![0] });
     }
   }
 
@@ -93,16 +123,16 @@ export function tidySheet(src: Rgba, kind: TidyKind): { image: Rgba; notes: stri
   const step = 1 / scale;
   for (let r = 0; r < L.rows; r++) for (let c = 0; c < L.cols; c++) {
     const a = anchors[r * L.cols + c]!;
-    const ox = c * cw, oy = r * ch;
+    const [ox, oxEnd] = xs[c]!, [oy, oyEnd] = ys[r]!;
     for (let ty = 0; ty < L.frameH; ty++) for (let tx = 0; tx < L.frameW; tx++) {
-      // source block for this target pixel
+      // source block for this target pixel (never outside this cell)
       const sx0 = ox + a.cx + (tx - L.frameW / 2) * step, sy0 = oy + a.bottom + (ty - (L.frameH - margin)) * step;
-      const xs = Math.max(ox, Math.floor(sx0)), xe = Math.min(ox + cw, Math.ceil(sx0 + step));
-      const ys = Math.max(oy, Math.floor(sy0)), ye = Math.min(oy + ch, Math.ceil(sy0 + step));
-      if (xe <= xs || ye <= ys) continue;
+      const bx0 = Math.max(ox, Math.floor(sx0)), bx1 = Math.min(oxEnd, Math.ceil(sx0 + step));
+      const by0 = Math.max(oy, Math.floor(sy0)), by1 = Math.min(oyEnd, Math.ceil(sy0 + step));
+      if (bx1 <= bx0 || by1 <= by0) continue;
       const rs: number[] = [], gs: number[] = [], bs: number[] = [];
       let total = 0;
-      for (let y = ys; y < ye; y++) for (let x = xs; x < xe; x++) {
+      for (let y = by0; y < by1; y++) for (let x = bx0; x < bx1; x++) {
         total++;
         const i = idx(img, x, y);
         if (!img.data[i + 3]) continue;

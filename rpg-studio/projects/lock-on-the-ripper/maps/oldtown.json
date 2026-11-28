@@ -1,0 +1,267 @@
+{
+  "formatVersion": 2,
+  "id": "oldtown",
+  "title": "旧市街の記録",
+  "width": 26,
+  "height": 16,
+  "rows": [
+    "-444444424444444424444444-",
+    "-444444424444444424444444-",
+    "-4%4%4%424%4%4%4424%4%4%4-",
+    "-444444424444444424444444-",
+    "-444!4442444!44442444!444-",
+    "-2222222<22222222<2222222-",
+    "-222222222222222222222222-",
+    "-222222222222=22222222222-",
+    "-222222222222222222222222-",
+    "-222222222222222222222222-",
+    "-2222222<22222222<2222222-",
+    "-444!4442444!44442444!444-",
+    "-444444424444444424444444-",
+    "-4%4%4%424%4%4%4424%4%4%4-",
+    "-444444424444444424444444-",
+    "-444444424444444424444444-"
+  ],
+  "npcs": [],
+  "portals": [],
+  "interactables": [
+    {
+      "id": "carriage",
+      "x": 1,
+      "y": 8,
+      "label": "辻馬車",
+      "event": "carriage-to-station",
+      "trigger": "action",
+      "solid": true,
+      "marker": "sign"
+    }
+  ],
+  "entities": [
+    {
+      "id": "spot-c01",
+      "name": "新聞社資料庫",
+      "x": 4,
+      "y": 4,
+      "states": [
+        {
+          "when": {
+            "not": {
+              "done": "spot-c01"
+            }
+          },
+          "marker": "sparkle",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-c01",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        },
+        {
+          "sprite": "chr-tag",
+          "marker": "none",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-c01",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-c02",
+      "name": "慈善病院の会計室",
+      "x": 12,
+      "y": 4,
+      "states": [
+        {
+          "when": {
+            "not": {
+              "done": "spot-c02"
+            }
+          },
+          "marker": "sparkle",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-c02",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        },
+        {
+          "sprite": "chr-tag",
+          "marker": "none",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-c02",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-c03",
+      "name": "警察記録庫",
+      "x": 21,
+      "y": 4,
+      "states": [
+        {
+          "when": {
+            "not": {
+              "done": "spot-c03"
+            }
+          },
+          "marker": "sparkle",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-c03",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        },
+        {
+          "sprite": "chr-tag",
+          "marker": "none",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-c03",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-c04",
+      "name": "医療記録室",
+      "x": 4,
+      "y": 11,
+      "states": [
+        {
+          "when": {
+            "not": {
+              "done": "spot-c04"
+            }
+          },
+          "marker": "sparkle",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-c04",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        },
+        {
+          "sprite": "chr-tag",
+          "marker": "none",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-c04",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-c05",
+      "name": "旧電信局",
+      "x": 12,
+      "y": 11,
+      "states": [
+        {
+          "when": {
+            "not": {
+              "done": "spot-c05"
+            }
+          },
+          "marker": "sparkle",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-c05",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        },
+        {
+          "sprite": "chr-tag",
+          "marker": "none",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-c05",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-c06",
+      "name": "モーガン家の旧宅",
+      "x": 21,
+      "y": 11,
+      "states": [
+        {
+          "when": {
+            "not": {
+              "done": "spot-c06"
+            }
+          },
+          "marker": "sparkle",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-c06",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        },
+        {
+          "sprite": "chr-tag",
+          "marker": "none",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-c06",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        }
+      ]
+    }
+  ],
+  "regions": [],
+  "bgm": "song-oldtown",
+  "tints": [
+    {
+      "color": "#10162a",
+      "opacity": 0.45,
+      "when": {
+        "var": "remain",
+        "op": ">",
+        "value": 60
+      }
+    },
+    {
+      "color": "#4a3a5e",
+      "opacity": 0.3,
+      "when": {
+        "var": "remain",
+        "op": "<=",
+        "value": 60
+      }
+    }
+  ]
+}

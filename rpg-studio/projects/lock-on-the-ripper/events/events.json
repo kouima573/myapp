@@ -1,4 +1,2367 @@
 {
   "formatVersion": 2,
-  "events": []
+  "events": [
+    {
+      "id": "spot-a01",
+      "label": "入口の泥と赤い封筒",
+      "effects": [
+        {
+          "type": "message",
+          "text": "正面入口。濡れた床に、いくつもの靴跡。招待状の赤い封筒も落ちている。"
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev01"
+        },
+        {
+          "type": "message",
+          "text": "【招待状の筆跡】招待状はサイラスの文体に似るが、封蝋に別の人物が触れた痕跡がある。"
+        },
+        {
+          "type": "message",
+          "text": "……招集者はサイラスだが、封筒の受け渡しに別人が介在した。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev26"
+        },
+        {
+          "type": "message",
+          "text": "【靴底の石粉】ヴィクターの靴底に地下通路特有の石粉が付着している。"
+        },
+        {
+          "type": "message",
+          "text": "……入口付近にいたというアリバイと矛盾する。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "lockon",
+          "value": 1,
+          "op": "add"
+        },
+        {
+          "type": "event",
+          "event": "lockon-warn"
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 15,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": [
+        {
+          "type": "message",
+          "text": "入口の泥と赤い封筒は、もう調べた。（見つけた証拠はメニューの「証拠手帳」で見返せる）"
+        }
+      ]
+    },
+    {
+      "id": "spot-a02",
+      "label": "待合室の脅迫状",
+      "effects": [
+        {
+          "type": "message",
+          "text": "待合室のベンチの下に、署名のない紙。「原本を送れば、家族の名も消える」。"
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev02"
+        },
+        {
+          "type": "message",
+          "text": "【脅迫状の言い回し】脅迫状はアシュフォード家の法務文書と同じ言い回しを含む。"
+        },
+        {
+          "type": "message",
+          "text": "……ヴィクターの周辺がトーマスを脅していた可能性。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 15,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": [
+        {
+          "type": "message",
+          "text": "待合室の脅迫状は、もう調べた。（見つけた証拠はメニューの「証拠手帳」で見返せる）"
+        }
+      ]
+    },
+    {
+      "id": "spot-a03a",
+      "label": "電信機",
+      "effects": [
+        {
+          "type": "message",
+          "text": "電信室。折れた電信キーと、途中で途切れた送信記録。"
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev05"
+        },
+        {
+          "type": "message",
+          "text": "【電信キーの破損】金属の折れ目は外力によるもので、自然故障ではない。"
+        },
+        {
+          "type": "message",
+          "text": "……送信を妨害するための細工。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev06"
+        },
+        {
+          "type": "message",
+          "text": "【欠落した送信ログ】欠落部分の時刻は、トーマスが死亡したと推定される時間帯と重なる。"
+        },
+        {
+          "type": "message",
+          "text": "……電信室の記録は改ざんされている。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 15,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": [
+        {
+          "type": "message",
+          "text": "電信機は、もう調べた。（見つけた証拠はメニューの「証拠手帳」で見返せる）"
+        }
+      ]
+    },
+    {
+      "id": "spot-a03b",
+      "label": "記録棚",
+      "effects": [
+        {
+          "type": "message",
+          "text": "記録棚には駅の運行記録簿と、予備電池の交換記録がある。"
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev08"
+        },
+        {
+          "type": "message",
+          "text": "【運行記録の時刻差】駅の運行記録簿は電信ログより4分進んでいる。"
+        },
+        {
+          "type": "message",
+          "text": "……時刻の矛盾は装置の故障ではなく人為的な調整。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev27"
+        },
+        {
+          "type": "message",
+          "text": "【予備電池の交換記録】交換記録にヴィクターの立ち入り時刻が残っている。"
+        },
+        {
+          "type": "message",
+          "text": "……ヴィクターは送信装置に接触できた。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 15,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": [
+        {
+          "type": "message",
+          "text": "記録棚は、もう調べた。（見つけた証拠はメニューの「証拠手帳」で見返せる）"
+        }
+      ]
+    },
+    {
+      "id": "spot-a04",
+      "label": "駅長室の机と鍵",
+      "effects": [
+        {
+          "type": "message",
+          "text": "駅長室。鍵と運行記録の保管場所だ。鍵穴に新しい傷がある。"
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev07"
+        },
+        {
+          "type": "message",
+          "text": "【鍵の擦過痕】駅長室の鍵穴には複製鍵を急いで使った擦過痕がある。"
+        },
+        {
+          "type": "message",
+          "text": "……鍵の使用者を証言だけで特定できない。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 15,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": [
+        {
+          "type": "message",
+          "text": "駅長室の机と鍵は、もう調べた。（見つけた証拠はメニューの「証拠手帳」で見返せる）"
+        }
+      ]
+    },
+    {
+      "id": "spot-a05a",
+      "label": "工具棚",
+      "effects": [
+        {
+          "type": "message",
+          "text": "物置の工具棚。黄銅製の整備工具が一本、棚から外れている。"
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev12"
+        },
+        {
+          "type": "message",
+          "text": "【工具の打撃痕】工具の先端形状は遺体頭部の損傷と一致する。"
+        },
+        {
+          "type": "message",
+          "text": "……凶器は黄銅製の整備工具である可能性が高い。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 15,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": [
+        {
+          "type": "message",
+          "text": "工具棚は、もう調べた。（見つけた証拠はメニューの「証拠手帳」で見返せる）"
+        }
+      ]
+    },
+    {
+      "id": "spot-a05b",
+      "label": "古い鍵束の箱",
+      "effects": [
+        {
+          "type": "message",
+          "text": "木箱の底に、古い鍵束。慈善病院と旧電信局の刻印がある。"
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev11"
+        },
+        {
+          "type": "message",
+          "text": "【鍵束の刻印】旧電信局の鍵は、現在の駅の地下通路に通じる扉と一致する。"
+        },
+        {
+          "type": "message",
+          "text": "……地下通路を通れる人物は限られる。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev32"
+        },
+        {
+          "type": "message",
+          "text": "【鍵の移動時刻】鍵束の保管記録が23時前後に一度途切れている。"
+        },
+        {
+          "type": "message",
+          "text": "……犯行前後に鍵が持ち出された。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "giveItem",
+          "item": "old-keys"
+        },
+        {
+          "type": "message",
+          "text": "古い鍵束を持っていくことにした。"
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 15,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": [
+        {
+          "type": "message",
+          "text": "古い鍵束の箱は、もう調べた。（見つけた証拠はメニューの「証拠手帳」で見返せる）"
+        }
+      ]
+    },
+    {
+      "id": "spot-a06a",
+      "label": "トーマスの遺体",
+      "effects": [
+        {
+          "type": "message",
+          "text": "線路脇。トーマス・グレイが横たわっている。懐中時計は23時47分で止まっていた。"
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev03"
+        },
+        {
+          "type": "message",
+          "text": "【時計の停止時刻】懐中時計の針は人為的に23時47分へ合わせられている。"
+        },
+        {
+          "type": "message",
+          "text": "……死亡時刻を23時47分と断定できない。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev33"
+        },
+        {
+          "type": "message",
+          "text": "【血痕と足跡の順序】血痕の飛散と足跡の重なりは、殴打後に遺体が少し移動したことを示す。"
+        },
+        {
+          "type": "message",
+          "text": "……時計と遺体位置は犯行後に偽装された。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev24"
+        },
+        {
+          "type": "message",
+          "text": "【トーマスの予定メモ】名刺裏のメモは23時28分にヴィクターと会う予定を示す。"
+        },
+        {
+          "type": "message",
+          "text": "……ヴィクターは被害者との接触を否定できない。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev34"
+        },
+        {
+          "type": "message",
+          "text": "【トーマスの最後の約束】トーマスは「父の名だけでなく、名前を奪われた人々を残す」と記していた。"
+        },
+        {
+          "type": "message",
+          "text": "……真相の公表は一人の名誉回復だけでなく犠牲者の記録にも関わる。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "lockon",
+          "value": 1,
+          "op": "add"
+        },
+        {
+          "type": "event",
+          "event": "lockon-warn"
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 15,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": [
+        {
+          "type": "message",
+          "text": "トーマスの遺体は、もう調べた。（見つけた証拠はメニューの「証拠手帳」で見返せる）"
+        }
+      ]
+    },
+    {
+      "id": "spot-a06b",
+      "label": "線路脇の茂み",
+      "effects": [
+        {
+          "type": "message",
+          "text": "線路脇の砂利の陰に、血のついた手袋が押し込まれていた。"
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev04"
+        },
+        {
+          "type": "message",
+          "text": "【手袋の血痕】血液はトーマスのもの。繊維はヴィクターのコートと一致する。"
+        },
+        {
+          "type": "message",
+          "text": "……ヴィクターと現場を結びつける物証の一つ。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "lockon",
+          "value": 1,
+          "op": "add"
+        },
+        {
+          "type": "event",
+          "event": "lockon-warn"
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 15,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": [
+        {
+          "type": "message",
+          "text": "線路脇の茂みは、もう調べた。（見つけた証拠はメニューの「証拠手帳」で見返せる）"
+        }
+      ]
+    },
+    {
+      "id": "spot-b01",
+      "label": "階段の泥",
+      "effects": [
+        {
+          "type": "message",
+          "text": "地下階段。灰白色の石粉と泥に、はっきりした靴底の模様。"
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev31"
+        },
+        {
+          "type": "message",
+          "text": "【ヴィクターの移動経路】駅長室の床と地下通路の泥が同じ靴底模様を示す。"
+        },
+        {
+          "type": "message",
+          "text": "……ヴィクターは現場と地下通路を移動した。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 15,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": [
+        {
+          "type": "message",
+          "text": "階段の泥は、もう調べた。（見つけた証拠はメニューの「証拠手帳」で見返せる）"
+        }
+      ]
+    },
+    {
+      "id": "spot-b02",
+      "label": "通路の釘",
+      "effects": [
+        {
+          "type": "message",
+          "text": "保守通路。壁の釘に、黒い布の繊維が引っかかっている。"
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev25"
+        },
+        {
+          "type": "message",
+          "text": "【黒い繊維の一致】地下通路の繊維とヴィクターのコート裏地が一致する。"
+        },
+        {
+          "type": "message",
+          "text": "……ヴィクターの地下通路利用を裏付ける。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "lockon",
+          "value": 1,
+          "op": "add"
+        },
+        {
+          "type": "event",
+          "event": "lockon-warn"
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 15,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": [
+        {
+          "type": "message",
+          "text": "通路の釘は、もう調べた。（見つけた証拠はメニューの「証拠手帳」で見返せる）"
+        }
+      ]
+    },
+    {
+      "id": "spot-b03",
+      "label": "電源切替レバー",
+      "effects": [
+        {
+          "type": "message",
+          "text": "機械室。電源切替レバーの位置が、記録と食い違っている。"
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev13"
+        },
+        {
+          "type": "message",
+          "text": "【電源切替の不一致】電源切替レバーの位置と記録簿の記載が一致しない。"
+        },
+        {
+          "type": "message",
+          "text": "……送信を止めた時刻が意図的に隠されている。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 15,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": [
+        {
+          "type": "message",
+          "text": "電源切替レバーは、もう調べた。（見つけた証拠はメニューの「証拠手帳」で見返せる）"
+        }
+      ]
+    },
+    {
+      "id": "spot-b04",
+      "label": "排水路の紙片",
+      "effects": [
+        {
+          "type": "message",
+          "text": "排水路。流れの淀みに、濡れた紙片が引っかかっている。"
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev14"
+        },
+        {
+          "type": "message",
+          "text": "【紙片の繊維一致】排水路の紙片は暗号化された送信票と同じ紙質。"
+        },
+        {
+          "type": "message",
+          "text": "……送信票は破棄されかけたが完全には失われていない。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 15,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": [
+        {
+          "type": "message",
+          "text": "排水路の紙片は、もう調べた。（見つけた証拠はメニューの「証拠手帳」で見返せる）"
+        }
+      ]
+    },
+    {
+      "id": "spot-b05",
+      "label": "鉄の保管箱",
+      "effects": [
+        {
+          "type": "message",
+          "text": "隠し保管庫。鉄の箱の二重底に、古い紙束が隠されていた。"
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev10"
+        },
+        {
+          "type": "message",
+          "text": "【保管箱の二重底】鉄箱の二重底には原本を隠した跡と紙の繊維が残る。"
+        },
+        {
+          "type": "message",
+          "text": "……原本は会合直前まで安全に隠されていた。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev23"
+        },
+        {
+          "type": "message",
+          "text": "【告発状の署名】エドワードの署名は当時の電信勤務簿の署名と一致する。"
+        },
+        {
+          "type": "message",
+          "text": "……告発状は後世の偽造ではない。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev35"
+        },
+        {
+          "type": "message",
+          "text": "【エドワードの無実を示す照合】勤務簿、署名、電信記録は、エドワードが告発状を書いた時刻に別地点にいたという主張と整合する。"
+        },
+        {
+          "type": "message",
+          "text": "……エドワードが「リッパー」であったという公式結論は崩れる。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "giveItem",
+          "item": "edward-original"
+        },
+        {
+          "type": "message",
+          "text": "——エドワード・ベルの原本告発状だ。"
+        },
+        {
+          "type": "message",
+          "text": "原本は資金流用を告発していた。記録の矛盾は、エドワードを犯人にするための後付けだった。"
+        },
+        {
+          "type": "setVar",
+          "var": "lockon",
+          "value": 2,
+          "op": "add"
+        },
+        {
+          "type": "event",
+          "event": "lockon-warn"
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 15,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": [
+        {
+          "type": "message",
+          "text": "鉄の保管箱は、もう調べた。（見つけた証拠はメニューの「証拠手帳」で見返せる）"
+        }
+      ]
+    },
+    {
+      "id": "spot-b06",
+      "label": "非常口の鍵",
+      "effects": [
+        {
+          "type": "message",
+          "text": "非常口の脇に、鍵が掛けてある。鍵の溝に新しい石粉。"
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev16"
+        },
+        {
+          "type": "message",
+          "text": "【非常口の鍵の石粉】鍵の溝に地下通路の石粉が付着している。"
+        },
+        {
+          "type": "message",
+          "text": "……誰かが地下通路を通って移動した。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 15,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": [
+        {
+          "type": "message",
+          "text": "非常口の鍵は、もう調べた。（見つけた証拠はメニューの「証拠手帳」で見返せる）"
+        }
+      ]
+    },
+    {
+      "id": "spot-c01",
+      "label": "新聞社資料庫",
+      "effects": [
+        {
+          "type": "message",
+          "text": "新聞社の資料庫。焼け残った新聞と、未掲載記事の校正刷り。"
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev09"
+        },
+        {
+          "type": "message",
+          "text": "【新聞の焼却跡】焼け残った見出しはエドワードの告発記事の存在を裏付ける。"
+        },
+        {
+          "type": "message",
+          "text": "……記事は存在したが、意図的に消された。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev17"
+        },
+        {
+          "type": "message",
+          "text": "【掲載差し止めの校正刷り】編集部の指示でエドワードの告発記事が掲載されなかった。"
+        },
+        {
+          "type": "message",
+          "text": "……報道機関も隠蔽に加担した。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 15,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": [
+        {
+          "type": "message",
+          "text": "新聞社資料庫は、もう調べた。（見つけた証拠はメニューの「証拠手帳」で見返せる）"
+        }
+      ]
+    },
+    {
+      "id": "spot-c02",
+      "label": "慈善病院の会計室",
+      "effects": [
+        {
+          "type": "message",
+          "text": "慈善病院の会計室。寄付台帳の数字を追う。"
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev18"
+        },
+        {
+          "type": "message",
+          "text": "【慈善病院の資金移動】台帳は寄付金がアシュフォード家の関連口座へ移されたことを示す。"
+        },
+        {
+          "type": "message",
+          "text": "……過去の動機は資金流用とその告発の封じ込め。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 15,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": [
+        {
+          "type": "message",
+          "text": "慈善病院の会計室は、もう調べた。（見つけた証拠はメニューの「証拠手帳」で見返せる）"
+        }
+      ]
+    },
+    {
+      "id": "spot-c03",
+      "label": "警察記録庫",
+      "effects": [
+        {
+          "type": "message",
+          "text": "警察記録庫。当時の捜査に使われた黒革の手帳がある。"
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev15"
+        },
+        {
+          "type": "message",
+          "text": "【手帳の筆跡比較】手帳には複数の筆跡があり、事件ごとに異なる記録者がいる。"
+        },
+        {
+          "type": "message",
+          "text": "……すべての事件を一人の連続殺人犯に帰する根拠は弱い。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 15,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": [
+        {
+          "type": "message",
+          "text": "警察記録庫は、もう調べた。（見つけた証拠はメニューの「証拠手帳」で見返せる）"
+        }
+      ]
+    },
+    {
+      "id": "spot-c04",
+      "label": "医療記録室",
+      "effects": [
+        {
+          "type": "message",
+          "text": "医療記録室。1878年の検案書の束。"
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev20"
+        },
+        {
+          "type": "message",
+          "text": "【検案時刻の訂正】検案書の時刻が後から訂正され、訂正理由の欄が空白になっている。"
+        },
+        {
+          "type": "message",
+          "text": "……過去の死因調査も不正確だった可能性。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 15,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": [
+        {
+          "type": "message",
+          "text": "医療記録室は、もう調べた。（見つけた証拠はメニューの「証拠手帳」で見返せる）"
+        }
+      ]
+    },
+    {
+      "id": "spot-c05",
+      "label": "旧電信局",
+      "effects": [
+        {
+          "type": "message",
+          "text": "旧電信局。古い暗号表と、未送信の送信票が残っていた。"
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev21"
+        },
+        {
+          "type": "message",
+          "text": "【旧暗号表との一致】送信票の符号は旧電信暗号表で正しく復元できる。"
+        },
+        {
+          "type": "message",
+          "text": "……トーマスは原本を複数の公的機関へ送ろうとしていた。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev28"
+        },
+        {
+          "type": "message",
+          "text": "【暗号票の宛先】宛先は新聞社だけではなく、裁判所と警察監察部を含む。"
+        },
+        {
+          "type": "message",
+          "text": "……トーマスの目的は一媒体への独占公開ではなかった。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 15,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": [
+        {
+          "type": "message",
+          "text": "旧電信局は、もう調べた。（見つけた証拠はメニューの「証拠手帳」で見返せる）"
+        }
+      ]
+    },
+    {
+      "id": "spot-c06",
+      "label": "モーガン家の旧宅",
+      "effects": [
+        {
+          "type": "message",
+          "text": "モーガン家の旧宅。アイリスの姉が残した手紙が、引き出しにしまわれていた。"
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev22"
+        },
+        {
+          "type": "message",
+          "text": "【犠牲者の手紙】アイリスの姉は「同じリッパーではない」と書き、異なる服装や手口を記録している。"
+        },
+        {
+          "type": "message",
+          "text": "……被害者の証言は単一犯説に反する。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 15,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": [
+        {
+          "type": "message",
+          "text": "モーガン家の旧宅は、もう調べた。（見つけた証拠はメニューの「証拠手帳」で見返せる）"
+        }
+      ]
+    },
+    {
+      "id": "vault-bars",
+      "label": "隠し保管庫の鉄格子",
+      "effects": [
+        {
+          "type": "message",
+          "text": "古い鍵束の一本が、錆びた錠前にはまった。"
+        },
+        {
+          "type": "message",
+          "text": "鉄格子が軋みながら開いた。"
+        },
+        {
+          "type": "setFlag",
+          "flag": "vault-open",
+          "value": true
+        }
+      ],
+      "otherwise": [
+        {
+          "type": "message",
+          "text": "鉄格子に錠がかかっている。古い鍵が要りそうだ。"
+        }
+      ],
+      "once": false,
+      "afterDone": [],
+      "when": {
+        "item": "old-keys"
+      }
+    },
+    {
+      "id": "own-bag",
+      "label": "自分の鞄",
+      "effects": [
+        {
+          "type": "message",
+          "text": "自分の鞄。底に、トーマスから預かった現場メモが入っている。"
+        },
+        {
+          "type": "message",
+          "text": "……上層部の圧力を恐れて、私はこれを正式な記録に登録しなかった。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 3
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "ev19"
+        },
+        {
+          "type": "message",
+          "text": "【未登録記録の空白】警察の正式記録には、トーマスが提出した現場メモが含まれていない。"
+        },
+        {
+          "type": "message",
+          "text": "……アーサーは記録の保管・登録について説明する必要がある。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setFlag",
+          "flag": "arthur-record",
+          "value": true
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": [
+        {
+          "type": "message",
+          "text": "トーマスの現場メモ。……私が登録しなかった記録だ。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 3
+        }
+      ]
+    },
+    {
+      "id": "carriage-to-town",
+      "label": "辻馬車（旧市街へ）",
+      "effects": [
+        {
+          "type": "message",
+          "text": "辻馬車で、霧の旧市街へ向かう。（20分）"
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 20,
+          "op": "sub"
+        },
+        {
+          "type": "teleport",
+          "mapId": "oldtown",
+          "x": 2,
+          "y": 8,
+          "facing": "right"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": false,
+      "afterDone": []
+    },
+    {
+      "id": "carriage-to-station",
+      "label": "辻馬車（廃駅へ）",
+      "effects": [
+        {
+          "type": "message",
+          "text": "辻馬車で、ブラックベル廃駅へ戻る。（20分）"
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 20,
+          "op": "sub"
+        },
+        {
+          "type": "teleport",
+          "mapId": "station",
+          "x": 2,
+          "y": 8,
+          "facing": "right"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "otherwise": [],
+      "once": false,
+      "afterDone": []
+    },
+    {
+      "id": "check-dawn",
+      "label": "夜明けの確認",
+      "effects": [
+        {
+          "type": "if",
+          "when": {
+            "var": "remain",
+            "op": "<=",
+            "value": 0
+          },
+          "then": [
+            {
+              "type": "event",
+              "event": "dawn"
+            }
+          ]
+        }
+      ],
+      "otherwise": [],
+      "once": false,
+      "afterDone": []
+    },
+    {
+      "id": "dawn",
+      "label": "夜明け",
+      "effects": [
+        {
+          "type": "message",
+          "text": "東の空が白みはじめた。ヤードの馬車の音が、霧の向こうから近づいてくる。"
+        },
+        {
+          "type": "message",
+          "text": "サイラスが皆を待合室に集めた。——時間切れだ。今ある証拠で、推理するしかない。"
+        },
+        {
+          "type": "event",
+          "event": "gathering"
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": []
+    },
+    {
+      "id": "lockon-warn",
+      "label": "ロックオン",
+      "effects": [
+        {
+          "type": "message",
+          "text": "……背中に、誰かの視線が突き刺さった気がした。（ロックオン +）"
+        },
+        {
+          "type": "if",
+          "when": {
+            "all": [
+              {
+                "var": "lockon",
+                "op": ">=",
+                "value": 3
+              },
+              {
+                "not": {
+                  "flag": "shadow-warned"
+                }
+              }
+            ]
+          },
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "shadow-warned",
+              "value": true
+            },
+            {
+              "type": "message",
+              "text": "見られている。……地下では、背後に気をつけた方がいい。",
+              "speaker": "アーサー",
+              "portrait": "face-arthur",
+              "face": 4
+            }
+          ]
+        }
+      ],
+      "otherwise": [],
+      "once": false,
+      "afterDone": []
+    },
+    {
+      "id": "gathering",
+      "label": "皆を集める",
+      "effects": [
+        {
+          "type": "playBgm",
+          "music": "song-debate"
+        },
+        {
+          "type": "message",
+          "text": "待合室に、六人がそろった。霧雨が窓を叩いている。"
+        },
+        {
+          "type": "if",
+          "when": {
+            "all": [
+              {
+                "var": "lockon",
+                "op": ">=",
+                "value": 5
+              },
+              {
+                "item": "edward-original"
+              },
+              {
+                "not": {
+                  "flag": "original-safe"
+                }
+              }
+            ]
+          },
+          "then": [
+            {
+              "type": "takeItem",
+              "item": "edward-original"
+            },
+            {
+              "type": "setFlag",
+              "flag": "original-stolen",
+              "value": true
+            },
+            {
+              "type": "message",
+              "text": "……人が集まる混乱の隙に、鞄の中の原本が消えていた。"
+            },
+            {
+              "type": "message",
+              "text": "しまった……！ 狙われていたのか。",
+              "speaker": "アーサー",
+              "portrait": "face-arthur",
+              "face": 4
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "text": "警部。……始めてください。",
+          "speaker": "サイラス・ベル",
+          "portrait": "face-silas",
+          "face": 0
+        },
+        {
+          "type": "startScene",
+          "system": "deduce",
+          "scene": "case",
+          "args": {
+            "title": "第二討論：トーマス・グレイ殺害",
+            "intro": "ヴィクターの証言に、矛盾する証拠を突きつけよう。証拠が足りなければ、崩せない証言もある。（やめると推理は失敗になる）",
+            "evidence": [
+              {
+                "id": "ev26",
+                "label": "靴底の石粉",
+                "text": "ヴィクターの靴底に地下通路特有の石粉が付着している。",
+                "when": {
+                  "set": "clues",
+                  "has": "ev26"
+                }
+              },
+              {
+                "id": "ev25",
+                "label": "黒い繊維の一致",
+                "text": "地下通路の繊維とヴィクターのコート裏地が一致する。",
+                "when": {
+                  "set": "clues",
+                  "has": "ev25"
+                }
+              },
+              {
+                "id": "ev31",
+                "label": "ヴィクターの移動経路",
+                "text": "駅長室の床と地下通路の泥が同じ靴底模様を示す。",
+                "when": {
+                  "set": "clues",
+                  "has": "ev31"
+                }
+              },
+              {
+                "id": "ev24",
+                "label": "トーマスの予定メモ",
+                "text": "名刺裏のメモは23時28分にヴィクターと会う予定を示す。",
+                "when": {
+                  "set": "clues",
+                  "has": "ev24"
+                }
+              },
+              {
+                "id": "ev03",
+                "label": "時計の停止時刻",
+                "text": "懐中時計の針は人為的に23時47分へ合わせられている。",
+                "when": {
+                  "set": "clues",
+                  "has": "ev03"
+                }
+              },
+              {
+                "id": "ev33",
+                "label": "血痕と足跡の順序",
+                "text": "血痕の飛散と足跡の重なりは、殴打後に遺体が少し移動したことを示す。",
+                "when": {
+                  "set": "clues",
+                  "has": "ev33"
+                }
+              },
+              {
+                "id": "henry-estimate",
+                "label": "ヘンリーの所見",
+                "text": "遺体の体温と血の乾き方は、時計が示す23時47分より前の死亡を示している。",
+                "when": {
+                  "set": "clues",
+                  "has": "henry-estimate"
+                }
+              },
+              {
+                "id": "ev12",
+                "label": "工具の打撃痕",
+                "text": "工具の先端形状は遺体頭部の損傷と一致する。",
+                "when": {
+                  "set": "clues",
+                  "has": "ev12"
+                }
+              },
+              {
+                "id": "ev04",
+                "label": "手袋の血痕",
+                "text": "血液はトーマスのもの。繊維はヴィクターのコートと一致する。",
+                "when": {
+                  "set": "clues",
+                  "has": "ev04"
+                }
+              },
+              {
+                "id": "ev27",
+                "label": "予備電池の交換記録",
+                "text": "交換記録にヴィクターの立ち入り時刻が残っている。",
+                "when": {
+                  "set": "clues",
+                  "has": "ev27"
+                }
+              },
+              {
+                "id": "ev05",
+                "label": "電信キーの破損",
+                "text": "金属の折れ目は外力によるもので、自然故障ではない。",
+                "when": {
+                  "set": "clues",
+                  "has": "ev05"
+                }
+              },
+              {
+                "id": "ev06",
+                "label": "欠落した送信ログ",
+                "text": "欠落部分の時刻は、トーマスが死亡したと推定される時間帯と重なる。",
+                "when": {
+                  "set": "clues",
+                  "has": "ev06"
+                }
+              },
+              {
+                "id": "silas-key",
+                "label": "サイラスの見立て",
+                "text": "電信キーは故障ではない。後から誰かが力ずくで折った折れ方だ。",
+                "when": {
+                  "set": "clues",
+                  "has": "silas-key"
+                }
+              },
+              {
+                "id": "ev29",
+                "label": "未使用の護身用拳銃",
+                "text": "アイリスの拳銃は未発射で、弾丸もすべて残っている。",
+                "when": {
+                  "set": "clues",
+                  "has": "ev29"
+                }
+              },
+              {
+                "id": "ev01",
+                "label": "招待状の筆跡",
+                "text": "招待状はサイラスの文体に似るが、封蝋に別の人物が触れた痕跡がある。",
+                "when": {
+                  "set": "clues",
+                  "has": "ev01"
+                }
+              },
+              {
+                "id": "ev02",
+                "label": "脅迫状の言い回し",
+                "text": "脅迫状はアシュフォード家の法務文書と同じ言い回しを含む。",
+                "when": {
+                  "set": "clues",
+                  "has": "ev02"
+                }
+              },
+              {
+                "id": "ev07",
+                "label": "鍵の擦過痕",
+                "text": "駅長室の鍵穴には複製鍵を急いで使った擦過痕がある。",
+                "when": {
+                  "set": "clues",
+                  "has": "ev07"
+                }
+              },
+              {
+                "id": "ev08",
+                "label": "運行記録の時刻差",
+                "text": "駅の運行記録簿は電信ログより4分進んでいる。",
+                "when": {
+                  "set": "clues",
+                  "has": "ev08"
+                }
+              }
+            ],
+            "statements": [
+              {
+                "speaker": "ヴィクター",
+                "text": "23時20分から40分まで、私は正面入口で馬車を待っていた。駅舎の奥にも、地下にも入っていない。",
+                "contradiction": "ev26",
+                "press": "雨の夜に馬車を待つのは、紳士のたしなみだよ。",
+                "broken": "……靴の粉、だと？ 雨の日には、どこでも粉くらい……"
+              },
+              {
+                "speaker": "ヴィクター",
+                "text": "トーマス君とは今夜、言葉も交わしていない。会う約束など、あるはずがない。",
+                "contradiction": "ev24",
+                "press": "彼とは古い知り合いだが、それだけだ。",
+                "broken": "……走り書き一枚で、私を疑うのかね。"
+              },
+              {
+                "speaker": "ヴィクター",
+                "text": "彼の時計は23時47分で止まっていた。その時刻、私は皆と入口にいた。私には無理だよ。",
+                "contradiction": "ev03",
+                "press": "時計は嘘をつかない。そうだろう？",
+                "broken": "……針が、後から合わせられていた……？"
+              },
+              {
+                "speaker": "ヴィクター",
+                "text": "凶器など見つかっていない。銃声を聞いた者もいる。アイリス嬢は拳銃を持っているそうじゃないか。",
+                "contradiction": "ev12",
+                "press": "銃声の話は、私が言い出したわけではないがね。",
+                "broken": "……黄銅の工具、か。"
+              },
+              {
+                "speaker": "ヴィクター",
+                "text": "電信室？ 私は一度も入っていない。機械が壊れたのは、サイラス君の手入れが悪いせいだろう。",
+                "contradiction": "ev27",
+                "press": "機械のことは、技師に聞きたまえ。",
+                "broken": "…………。"
+              }
+            ],
+            "question": {
+              "prompt": "トーマス・グレイを殺したのは、誰か。",
+              "options": [
+                {
+                  "id": "victor",
+                  "label": "ヴィクター・アシュフォード"
+                },
+                {
+                  "id": "silas",
+                  "label": "サイラス・ベル"
+                },
+                {
+                  "id": "henry",
+                  "label": "ヘンリー・ブラックウッド"
+                },
+                {
+                  "id": "iris",
+                  "label": "アイリス・モーガン"
+                },
+                {
+                  "id": "eleanor",
+                  "label": "エレノア・リード"
+                }
+              ],
+              "answer": "victor"
+            },
+            "lives": 3,
+            "onWin": [
+              {
+                "type": "setFlag",
+                "flag": "culprit-proven",
+                "value": true
+              },
+              {
+                "type": "message",
+                "text": "……ヴィクター・アシュフォード。トーマスを殺したのは、あなたですね。",
+                "speaker": "アーサー",
+                "portrait": "face-arthur",
+                "face": 2
+              },
+              {
+                "type": "message",
+                "text": "……ずいぶん集めたものだね、警部。",
+                "speaker": "ヴィクター・アシュフォード",
+                "portrait": "face-victor",
+                "face": 2
+              },
+              {
+                "type": "message",
+                "text": "23時28分、駅長室。原本を見せに来たトーマスを、ヴィクターは黄銅の工具で殴った。時計の針を進め、電信キーを折り、記録を抜いて——『リッパー』の霧に紛れようとした。"
+              },
+              {
+                "type": "event",
+                "event": "past-offer"
+              }
+            ],
+            "onLose": [
+              {
+                "type": "setFlag",
+                "flag": "debate1-failed",
+                "value": true
+              },
+              {
+                "type": "message",
+                "text": "推理は行き詰まった。疑いの目は、会合を企画したサイラスへと向かっていく……"
+              },
+              {
+                "type": "event",
+                "event": "past-offer"
+              }
+            ]
+          }
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": []
+    },
+    {
+      "id": "past-offer",
+      "label": "1878年の記録へ",
+      "effects": [
+        {
+          "type": "choice",
+          "prompt": "トーマスの事件だけでなく、1878年の「リッパー」の記録にも踏み込むか？",
+          "options": [
+            {
+              "id": "past",
+              "label": "1878年の記録を問い直す",
+              "effects": [
+                {
+                  "type": "startScene",
+                  "system": "deduce",
+                  "scene": "case",
+                  "args": {
+                    "title": "1878年の記録：リッパーは一人か",
+                    "intro": "公式記録の一文ずつに、それを崩す証拠を突きつけよう。",
+                    "evidence": [
+                      {
+                        "id": "ev22",
+                        "label": "犠牲者の手紙",
+                        "text": "アイリスの姉は「同じリッパーではない」と書き、異なる服装や手口を記録している。",
+                        "when": {
+                          "set": "clues",
+                          "has": "ev22"
+                        }
+                      },
+                      {
+                        "id": "ev15",
+                        "label": "手帳の筆跡比較",
+                        "text": "手帳には複数の筆跡があり、事件ごとに異なる記録者がいる。",
+                        "when": {
+                          "set": "clues",
+                          "has": "ev15"
+                        }
+                      },
+                      {
+                        "id": "ev18",
+                        "label": "慈善病院の資金移動",
+                        "text": "台帳は寄付金がアシュフォード家の関連口座へ移されたことを示す。",
+                        "when": {
+                          "set": "clues",
+                          "has": "ev18"
+                        }
+                      },
+                      {
+                        "id": "ev17",
+                        "label": "掲載差し止めの校正刷り",
+                        "text": "編集部の指示でエドワードの告発記事が掲載されなかった。",
+                        "when": {
+                          "set": "clues",
+                          "has": "ev17"
+                        }
+                      },
+                      {
+                        "id": "ev09",
+                        "label": "新聞の焼却跡",
+                        "text": "焼け残った見出しはエドワードの告発記事の存在を裏付ける。",
+                        "when": {
+                          "set": "clues",
+                          "has": "ev09"
+                        }
+                      },
+                      {
+                        "id": "ev23",
+                        "label": "告発状の署名",
+                        "text": "エドワードの署名は当時の電信勤務簿の署名と一致する。",
+                        "when": {
+                          "set": "clues",
+                          "has": "ev23"
+                        }
+                      },
+                      {
+                        "id": "ev35",
+                        "label": "エドワードの無実を示す照合",
+                        "text": "勤務簿、署名、電信記録は、エドワードが告発状を書いた時刻に別地点にいたという主張と整合する。",
+                        "when": {
+                          "set": "clues",
+                          "has": "ev35"
+                        }
+                      },
+                      {
+                        "id": "ev20",
+                        "label": "検案時刻の訂正",
+                        "text": "検案書の時刻が後から訂正され、訂正理由の欄が空白になっている。",
+                        "when": {
+                          "set": "clues",
+                          "has": "ev20"
+                        }
+                      },
+                      {
+                        "id": "henry-confession",
+                        "label": "ヘンリーの告白",
+                        "text": "1878年、上司の命令で死体検案記録の時刻を書き直した。死因を偽ったのではなく、記録の辻褄を合わせるためだった。",
+                        "when": {
+                          "set": "clues",
+                          "has": "henry-confession"
+                        }
+                      },
+                      {
+                        "id": "ev21",
+                        "label": "旧暗号表との一致",
+                        "text": "送信票の符号は旧電信暗号表で正しく復元できる。",
+                        "when": {
+                          "set": "clues",
+                          "has": "ev21"
+                        }
+                      },
+                      {
+                        "id": "ev28",
+                        "label": "暗号票の宛先",
+                        "text": "宛先は新聞社だけではなく、裁判所と警察監察部を含む。",
+                        "when": {
+                          "set": "clues",
+                          "has": "ev28"
+                        }
+                      },
+                      {
+                        "id": "ev10",
+                        "label": "保管箱の二重底",
+                        "text": "鉄箱の二重底には原本を隠した跡と紙の繊維が残る。",
+                        "when": {
+                          "set": "clues",
+                          "has": "ev10"
+                        }
+                      },
+                      {
+                        "id": "eleanor-memo",
+                        "label": "古い編集メモ",
+                        "text": "トーマスが見せた編集部のメモ。「リッパー事件は一人の犯人によるものではない」。",
+                        "when": {
+                          "set": "clues",
+                          "has": "eleanor-memo"
+                        }
+                      },
+                      {
+                        "id": "iris-letter-hint",
+                        "label": "姉の遺品の手紙",
+                        "text": "アイリスの姉の手紙には、病院の会計帳簿と「別々の男たち」という言葉が記されていた。",
+                        "when": {
+                          "set": "clues",
+                          "has": "iris-letter-hint"
+                        }
+                      },
+                      {
+                        "id": "ev34",
+                        "label": "トーマスの最後の約束",
+                        "text": "トーマスは「父の名だけでなく、名前を奪われた人々を残す」と記していた。",
+                        "when": {
+                          "set": "clues",
+                          "has": "ev34"
+                        }
+                      }
+                    ],
+                    "statements": [
+                      {
+                        "speaker": "1878年の公式記録",
+                        "text": "ブラックベルの連続殺人は、すべて同じ手口による一人の犯行である。",
+                        "contradiction": "ev22",
+                        "press": "（記録には、犯行の手口がひとまとめに書かれている）",
+                        "broken": "（犠牲者自身が、別々の手口を書き残していた）"
+                      },
+                      {
+                        "speaker": "1878年の公式記録",
+                        "text": "慈善病院の会計に、不正はなかった。",
+                        "contradiction": "ev18",
+                        "press": "（監査の署名は、アシュフォード家の顧問のものだ）",
+                        "broken": "（寄付金は、アシュフォード家の関連口座へ流れていた）"
+                      },
+                      {
+                        "speaker": "1878年の公式記録",
+                        "text": "新聞は、事件を公正に報じた。",
+                        "contradiction": "ev17",
+                        "press": "（当時の記事は、どれも同じ言い回しだ）",
+                        "broken": "（告発記事は、圧力で差し止められていた）"
+                      },
+                      {
+                        "speaker": "1878年の公式記録",
+                        "text": "エドワード・ベルの告発状なるものは存在しない。息子の作り話である。",
+                        "contradiction": "ev23",
+                        "press": "（記録は、告発状に一言も触れていない）",
+                        "broken": "（原本の署名は、当時の勤務簿と一致した）"
+                      },
+                      {
+                        "speaker": "1878年の公式記録",
+                        "text": "検案記録の死亡時刻に、誤りはない。",
+                        "contradiction": "ev20",
+                        "press": "（訂正の理由欄は、空白のままだ）",
+                        "broken": "（時刻は後から書き直されていた）"
+                      }
+                    ],
+                    "question": {
+                      "prompt": "エドワード・ベルとは、何者だったのか。",
+                      "options": [
+                        {
+                          "id": "ripper",
+                          "label": "連続殺人犯「リッパー」本人"
+                        },
+                        {
+                          "id": "accomplice",
+                          "label": "犯人の共犯者"
+                        },
+                        {
+                          "id": "accuser",
+                          "label": "病院の不正を告発した人"
+                        },
+                        {
+                          "id": "bystander",
+                          "label": "事件と無関係の人"
+                        }
+                      ],
+                      "answer": "accuser"
+                    },
+                    "lives": 3,
+                    "onWin": [
+                      {
+                        "type": "setFlag",
+                        "flag": "past-proven",
+                        "value": true
+                      },
+                      {
+                        "type": "addToSet",
+                        "set": "clues",
+                        "value": "ev36"
+                      },
+                      {
+                        "type": "message",
+                        "text": "記録は嘘をついていた。「リッパー」は、いくつもの事件と誤認を束ねた呼び名だった。"
+                      },
+                      {
+                        "type": "message",
+                        "text": "父さんは……犯人じゃなかった。",
+                        "speaker": "サイラス・ベル",
+                        "portrait": "face-silas",
+                        "face": 3
+                      },
+                      {
+                        "type": "event",
+                        "event": "final"
+                      }
+                    ],
+                    "onLose": [
+                      {
+                        "type": "setFlag",
+                        "flag": "past-failed",
+                        "value": true
+                      },
+                      {
+                        "type": "message",
+                        "text": "1878年の記録は、まだ崩せない。……証拠が足りなかった。"
+                      },
+                      {
+                        "type": "event",
+                        "event": "final"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "stop",
+              "label": "今夜はここまでにする",
+              "effects": [
+                {
+                  "type": "event",
+                  "event": "final"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "otherwise": [],
+      "once": false,
+      "afterDone": []
+    },
+    {
+      "id": "final",
+      "label": "最終選択：真実を誰に渡すか",
+      "effects": [
+        {
+          "type": "message",
+          "text": "証拠は出そろった。……真実を知ることと、公表することは同じではない。"
+        },
+        {
+          "type": "message",
+          "text": "誰の名を、歴史に残す？",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "message",
+          "text": "（集めた証拠と推理の結果で、選べる結末が変わる）"
+        },
+        {
+          "type": "choice",
+          "prompt": "最終選択：真実を誰に渡すか",
+          "options": [
+            {
+              "id": "end01",
+              "label": "二つの事件を明らかにし、すべてを公表する",
+              "effects": [
+                {
+                  "type": "playBgm",
+                  "music": "song-ending"
+                },
+                {
+                  "type": "message",
+                  "text": "原本は電信で、新聞社と裁判所と警察監察部へ送られた。"
+                },
+                {
+                  "type": "message",
+                  "text": "書くわ。トーマスさんの名前も、エドワードさんの名前も。",
+                  "speaker": "エレノア・リード",
+                  "portrait": "face-eleanor",
+                  "face": 1
+                },
+                {
+                  "type": "ending",
+                  "ending": "ending-01"
+                }
+              ],
+              "when": {
+                "all": [
+                  {
+                    "flag": "culprit-proven"
+                  },
+                  {
+                    "flag": "past-proven"
+                  },
+                  {
+                    "item": "edward-original"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "end02",
+              "label": "ヴィクターを警察に引き渡す",
+              "effects": [
+                {
+                  "type": "playBgm",
+                  "music": "song-ending"
+                },
+                {
+                  "type": "message",
+                  "text": "夜明けとともに、ヴィクターはヤードの馬車に乗せられた。"
+                },
+                {
+                  "type": "ending",
+                  "ending": "ending-02"
+                }
+              ],
+              "when": {
+                "flag": "culprit-proven"
+              }
+            },
+            {
+              "id": "end03",
+              "label": "犯人は告発するが、原本の公開は保留する",
+              "effects": [
+                {
+                  "type": "playBgm",
+                  "music": "song-ending"
+                },
+                {
+                  "type": "message",
+                  "text": "原本は、時が来るまで安全な場所に。",
+                  "speaker": "アーサー",
+                  "portrait": "face-arthur",
+                  "face": 3
+                },
+                {
+                  "type": "ending",
+                  "ending": "ending-03"
+                }
+              ],
+              "when": {
+                "all": [
+                  {
+                    "flag": "culprit-proven"
+                  },
+                  {
+                    "item": "edward-original"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "end04",
+              "label": "エドワードの名誉回復を優先する",
+              "effects": [
+                {
+                  "type": "playBgm",
+                  "music": "song-ending"
+                },
+                {
+                  "type": "message",
+                  "text": "……父さん。やっと、名前が戻ったよ。",
+                  "speaker": "サイラス・ベル",
+                  "portrait": "face-silas",
+                  "face": 3
+                },
+                {
+                  "type": "ending",
+                  "ending": "ending-04"
+                }
+              ],
+              "when": {
+                "all": [
+                  {
+                    "flag": "past-proven"
+                  },
+                  {
+                    "item": "edward-original"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "end05",
+              "label": "情報源を守り、確かめた事実だけを公表する",
+              "effects": [
+                {
+                  "type": "playBgm",
+                  "music": "song-ending"
+                },
+                {
+                  "type": "message",
+                  "text": "全部は書けない。でも、書ける事実は全部書く。",
+                  "speaker": "エレノア・リード",
+                  "portrait": "face-eleanor",
+                  "face": 0
+                },
+                {
+                  "type": "ending",
+                  "ending": "ending-05"
+                }
+              ],
+              "when": {
+                "all": [
+                  {
+                    "flag": "eleanor-trust"
+                  },
+                  {
+                    "any": [
+                      {
+                        "flag": "past-proven"
+                      },
+                      {
+                        "set": "clues",
+                        "has": "ev17"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "end06",
+              "label": "アイリスの復讐を止めない",
+              "effects": [
+                {
+                  "type": "playBgm",
+                  "music": "song-sorrow"
+                },
+                {
+                  "type": "message",
+                  "text": "……姉さんの名前を、あいつに聞かせてやる。",
+                  "speaker": "アイリス・モーガン",
+                  "portrait": "face-iris",
+                  "face": 2
+                },
+                {
+                  "type": "ending",
+                  "ending": "ending-06"
+                }
+              ],
+              "when": {
+                "all": [
+                  {
+                    "flag": "iris-trust"
+                  },
+                  {
+                    "flag": "culprit-proven"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "end07",
+              "label": "自分が記録を隠していたことを告白する",
+              "effects": [
+                {
+                  "type": "playBgm",
+                  "music": "song-ending"
+                },
+                {
+                  "type": "message",
+                  "text": "トーマスから預かった記録を、私は登録しなかった。……その責任を取る。",
+                  "speaker": "アーサー",
+                  "portrait": "face-arthur",
+                  "face": 3
+                },
+                {
+                  "type": "ending",
+                  "ending": "ending-07"
+                }
+              ],
+              "when": {
+                "flag": "arthur-record"
+              }
+            },
+            {
+              "id": "end08",
+              "label": "サイラスを犯人と断定する",
+              "effects": [
+                {
+                  "type": "playBgm",
+                  "music": "song-sorrow"
+                },
+                {
+                  "type": "message",
+                  "text": "会合を企画した男が、すべての黒幕に仕立てられていく。"
+                },
+                {
+                  "type": "message",
+                  "text": "……僕じゃない。僕じゃないんだ……！",
+                  "speaker": "サイラス・ベル",
+                  "portrait": "face-silas",
+                  "face": 2
+                },
+                {
+                  "type": "ending",
+                  "ending": "ending-08"
+                }
+              ]
+            },
+            {
+              "id": "end09s",
+              "label": "（原本は奪われた。霧の中へ——）",
+              "effects": [
+                {
+                  "type": "playBgm",
+                  "music": "song-sorrow"
+                },
+                {
+                  "type": "message",
+                  "text": "原本も、鍵も、霧の中へ消えた。"
+                },
+                {
+                  "type": "ending",
+                  "ending": "ending-09"
+                }
+              ],
+              "when": {
+                "flag": "original-stolen"
+              }
+            },
+            {
+              "id": "end09",
+              "label": "原本を破棄して、逃げ道を作る",
+              "effects": [
+                {
+                  "type": "playBgm",
+                  "music": "song-sorrow"
+                },
+                {
+                  "type": "message",
+                  "text": "原本は暖炉の火にくべられた。"
+                },
+                {
+                  "type": "ending",
+                  "ending": "ending-09"
+                }
+              ],
+              "when": {
+                "all": [
+                  {
+                    "item": "edward-original"
+                  },
+                  {
+                    "not": {
+                      "flag": "original-stolen"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "end10",
+              "label": "全員で沈黙を選ぶ",
+              "effects": [
+                {
+                  "type": "playBgm",
+                  "music": "song-sorrow"
+                },
+                {
+                  "type": "message",
+                  "text": "誰も、何も言わなかった。"
+                },
+                {
+                  "type": "ending",
+                  "ending": "ending-10"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "otherwise": [],
+      "once": true,
+      "afterDone": []
+    }
+  ]
 }

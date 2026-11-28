@@ -1,0 +1,511 @@
+{
+  "formatVersion": 2,
+  "id": "station",
+  "title": "ブラックベル廃駅",
+  "width": 28,
+  "height": 17,
+  "rows": [
+    "----444&4444&44444&444------",
+    "-0004ぇててて>4}>>}4αええαρ4AA++j-",
+    "-0<04ててててて4}}}}4ααααα4AA++j-",
+    "-0004ててててて4}}}}4ααααα4<A++j-",
+    "-000!てててててか}}}}かααααα!AA++j-",
+    "-0004ててててて4}}}}4ααααα4AA++j-",
+    "-0004ててててて4}}}}4ααααα4AA++j-",
+    "-0004ててててて4}>>}4ααααα4AA++j-",
+    "-000444か44444444444444AA++j-",
+    "-0004ρρααα4ぁぁτω4BBσσB4AA++j-",
+    "-0004αααえα4ちちちち4BBBBB4AA++j-",
+    "-0004ααααα4ちちちち4BBBBB4AA++j-",
+    "-0004αααααかちちちちかBBBBB!AA++j-",
+    "-0004ααααα4ちちちち4BBBBB4<A++j-",
+    "-0<04ααααα4ちちちち4BBBBB4AA++j-",
+    "-0004おαααα4ωちちぁ4BBBBB4AA++j-",
+    "----444&4444&44444&444------"
+  ],
+  "npcs": [
+    {
+      "id": "victor",
+      "name": "ヴィクター・アシュフォード",
+      "x": 7,
+      "y": 2,
+      "facing": "down",
+      "sprite": "chr-victor",
+      "dialogues": [
+        {
+          "when": {
+            "flag": "talked-victor"
+          },
+          "dialogue": "victor-menu"
+        },
+        {
+          "dialogue": "victor-first"
+        }
+      ]
+    },
+    {
+      "id": "eleanor",
+      "name": "エレノア・リード",
+      "x": 12,
+      "y": 3,
+      "facing": "down",
+      "sprite": "chr-eleanor",
+      "dialogues": [
+        {
+          "when": {
+            "flag": "talked-eleanor"
+          },
+          "dialogue": "eleanor-menu"
+        },
+        {
+          "dialogue": "eleanor-first"
+        }
+      ]
+    },
+    {
+      "id": "henry",
+      "name": "ヘンリー・ブラックウッド",
+      "x": 13,
+      "y": 5,
+      "facing": "up",
+      "sprite": "chr-henry",
+      "dialogues": [
+        {
+          "when": {
+            "flag": "talked-henry"
+          },
+          "dialogue": "henry-menu"
+        },
+        {
+          "dialogue": "henry-first"
+        }
+      ]
+    },
+    {
+      "id": "silas",
+      "name": "サイラス・ベル",
+      "x": 18,
+      "y": 4,
+      "facing": "down",
+      "sprite": "chr-silas",
+      "dialogues": [
+        {
+          "when": {
+            "flag": "talked-silas"
+          },
+          "dialogue": "silas-menu"
+        },
+        {
+          "dialogue": "silas-first"
+        }
+      ]
+    },
+    {
+      "id": "iris",
+      "name": "アイリス・モーガン",
+      "x": 7,
+      "y": 14,
+      "facing": "up",
+      "sprite": "chr-iris",
+      "dialogues": [
+        {
+          "when": {
+            "flag": "talked-iris"
+          },
+          "dialogue": "iris-menu"
+        },
+        {
+          "dialogue": "iris-first"
+        }
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "id": "to-underground",
+      "x": 5,
+      "y": 15,
+      "targetMapId": "underground",
+      "targetX": 2,
+      "targetY": 2,
+      "facing": "down"
+    }
+  ],
+  "interactables": [
+    {
+      "id": "carriage",
+      "x": 1,
+      "y": 8,
+      "label": "辻馬車",
+      "event": "carriage-to-town",
+      "trigger": "action",
+      "solid": true,
+      "marker": "sign"
+    }
+  ],
+  "entities": [
+    {
+      "id": "spot-a01",
+      "name": "入口の泥と赤い封筒",
+      "x": 5,
+      "y": 6,
+      "states": [
+        {
+          "when": {
+            "not": {
+              "done": "spot-a01"
+            }
+          },
+          "marker": "sparkle",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-a01",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        },
+        {
+          "sprite": "chr-tag",
+          "marker": "none",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-a01",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-a02",
+      "name": "待合室の脅迫状",
+      "x": 14,
+      "y": 6,
+      "states": [
+        {
+          "when": {
+            "not": {
+              "done": "spot-a02"
+            }
+          },
+          "marker": "sparkle",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-a02",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        },
+        {
+          "sprite": "chr-tag",
+          "marker": "none",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-a02",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-a03a",
+      "name": "電信機",
+      "x": 17,
+      "y": 1,
+      "states": [
+        {
+          "when": {
+            "not": {
+              "done": "spot-a03a"
+            }
+          },
+          "marker": "sparkle",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-a03a",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        },
+        {
+          "sprite": "chr-tag",
+          "marker": "none",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-a03a",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-a03b",
+      "name": "記録棚",
+      "x": 20,
+      "y": 1,
+      "states": [
+        {
+          "when": {
+            "not": {
+              "done": "spot-a03b"
+            }
+          },
+          "marker": "sparkle",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-a03b",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        },
+        {
+          "sprite": "chr-tag",
+          "marker": "none",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-a03b",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-a04",
+      "name": "駅長室の机と鍵",
+      "x": 8,
+      "y": 10,
+      "states": [
+        {
+          "when": {
+            "not": {
+              "done": "spot-a04"
+            }
+          },
+          "marker": "sparkle",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-a04",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        },
+        {
+          "sprite": "chr-tag",
+          "marker": "none",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-a04",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-a05a",
+      "name": "工具棚",
+      "x": 13,
+      "y": 9,
+      "states": [
+        {
+          "when": {
+            "not": {
+              "done": "spot-a05a"
+            }
+          },
+          "marker": "sparkle",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-a05a",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        },
+        {
+          "sprite": "chr-tag",
+          "marker": "none",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-a05a",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-a05b",
+      "name": "古い鍵束の箱",
+      "x": 12,
+      "y": 9,
+      "states": [
+        {
+          "when": {
+            "not": {
+              "done": "spot-a05b"
+            }
+          },
+          "marker": "sparkle",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-a05b",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        },
+        {
+          "sprite": "chr-tag",
+          "marker": "none",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-a05b",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-a06a",
+      "name": "トーマスの遺体",
+      "x": 23,
+      "y": 12,
+      "states": [
+        {
+          "when": {
+            "not": {
+              "done": "spot-a06a"
+            }
+          },
+          "marker": "sparkle",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-a06a",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          },
+          "sprite": "chr-body"
+        },
+        {
+          "sprite": "chr-body",
+          "marker": "none",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-a06a",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-a06b",
+      "name": "線路脇の茂み",
+      "x": 26,
+      "y": 13,
+      "states": [
+        {
+          "when": {
+            "not": {
+              "done": "spot-a06b"
+            }
+          },
+          "marker": "sparkle",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-a06b",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        },
+        {
+          "sprite": "chr-tag",
+          "marker": "none",
+          "solid": true,
+          "trigger": "action",
+          "event": "spot-a06b",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-bag",
+      "name": "自分の鞄",
+      "x": 9,
+      "y": 6,
+      "states": [
+        {
+          "when": {
+            "not": {
+              "done": "own-bag"
+            }
+          },
+          "marker": "sparkle",
+          "solid": true,
+          "trigger": "action",
+          "event": "own-bag",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        },
+        {
+          "sprite": "chr-tag",
+          "marker": "none",
+          "solid": true,
+          "trigger": "action",
+          "event": "own-bag",
+          "effects": [],
+          "behavior": {
+            "type": "still"
+          }
+        }
+      ]
+    }
+  ],
+  "regions": [],
+  "bgm": "song-station",
+  "tints": [
+    {
+      "color": "#10162a",
+      "opacity": 0.45,
+      "when": {
+        "var": "remain",
+        "op": ">",
+        "value": 60
+      }
+    },
+    {
+      "color": "#4a3a5e",
+      "opacity": 0.3,
+      "when": {
+        "var": "remain",
+        "op": "<=",
+        "value": 60
+      }
+    }
+  ]
+}

@@ -1,0 +1,552 @@
+{
+  "name": "真相ルート: 物証で殺人犯を崩し、1878年の記録も覆し、原本を守ってすべてを公表する（END01）",
+  "seed": 1,
+  "steps": [
+    {
+      "advance": "all"
+    },
+    {
+      "walkTo": {
+        "x": 5,
+        "y": 7
+      }
+    },
+    {
+      "face": "up"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "walkTo": {
+        "x": 23,
+        "y": 13
+      }
+    },
+    {
+      "face": "up"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "walkTo": {
+        "x": 13,
+        "y": 10
+      }
+    },
+    {
+      "face": "up"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "walkTo": {
+        "x": 20,
+        "y": 2
+      }
+    },
+    {
+      "face": "up"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "walkTo": {
+        "x": 12,
+        "y": 10
+      }
+    },
+    {
+      "face": "up"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "expect": {
+        "items": {
+          "old-keys": 1
+        },
+        "vars": {
+          "lockon": 2
+        }
+      }
+    },
+    {
+      "walkTo": {
+        "x": 5,
+        "y": 15
+      }
+    },
+    {
+      "expect": {
+        "mapId": "underground"
+      }
+    },
+    {
+      "walkTo": {
+        "x": 10,
+        "y": 11
+      }
+    },
+    {
+      "face": "right"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "expect": {
+        "flags": {
+          "vault-open": true
+        }
+      }
+    },
+    {
+      "walkTo": {
+        "x": 14,
+        "y": 10
+      }
+    },
+    {
+      "face": "up"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "expect": {
+        "items": {
+          "edward-original": 1
+        },
+        "vars": {
+          "lockon": 4
+        }
+      }
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "walkTo": {
+        "x": 24,
+        "y": 11
+      }
+    },
+    {
+      "expect": {
+        "mapId": "station"
+      }
+    },
+    {
+      "walkTo": {
+        "x": 18,
+        "y": 5
+      }
+    },
+    {
+      "face": "up"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "walkTo": {
+        "x": 18,
+        "y": 5
+      }
+    },
+    {
+      "face": "up"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "choose": "entrust"
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "expect": {
+        "flags": {
+          "original-safe": true
+        }
+      }
+    },
+    {
+      "walkTo": {
+        "x": 2,
+        "y": 8
+      }
+    },
+    {
+      "face": "left"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "expect": {
+        "mapId": "oldtown"
+      }
+    },
+    {
+      "walkTo": {
+        "x": 21,
+        "y": 10
+      }
+    },
+    {
+      "face": "down"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "walkTo": {
+        "x": 12,
+        "y": 5
+      }
+    },
+    {
+      "face": "up"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "walkTo": {
+        "x": 4,
+        "y": 5
+      }
+    },
+    {
+      "face": "up"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "walkTo": {
+        "x": 4,
+        "y": 10
+      }
+    },
+    {
+      "face": "down"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "walkTo": {
+        "x": 2,
+        "y": 8
+      }
+    },
+    {
+      "face": "left"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "expect": {
+        "mapId": "station"
+      }
+    },
+    {
+      "walkTo": {
+        "x": 18,
+        "y": 5
+      }
+    },
+    {
+      "face": "up"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "choose": "gather"
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "choose": "start"
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "expect": {
+        "scene": "custom"
+      }
+    },
+    {
+      "sceneInput": {
+        "custom": {
+          "cursor": 0,
+          "evidence": 0
+        }
+      }
+    },
+    {
+      "sceneInput": {
+        "custom": {
+          "present": true
+        }
+      }
+    },
+    {
+      "sceneInput": {
+        "custom": {
+          "cursor": 1,
+          "evidence": 1
+        }
+      }
+    },
+    {
+      "sceneInput": {
+        "custom": {
+          "present": true
+        }
+      }
+    },
+    {
+      "sceneInput": {
+        "custom": {
+          "cursor": 2,
+          "evidence": 2
+        }
+      }
+    },
+    {
+      "sceneInput": {
+        "custom": {
+          "present": true
+        }
+      }
+    },
+    {
+      "sceneInput": {
+        "custom": {
+          "cursor": 3,
+          "evidence": 4
+        }
+      }
+    },
+    {
+      "sceneInput": {
+        "custom": {
+          "present": true
+        }
+      }
+    },
+    {
+      "sceneInput": {
+        "custom": {
+          "cursor": 4,
+          "evidence": 5
+        }
+      }
+    },
+    {
+      "sceneInput": {
+        "custom": {
+          "present": true
+        }
+      }
+    },
+    {
+      "sceneInput": {
+        "custom": {
+          "answer": "victor"
+        }
+      }
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "expect": {
+        "flags": {
+          "culprit-proven": true
+        }
+      }
+    },
+    {
+      "choose": "past"
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "sceneInput": {
+        "custom": {
+          "cursor": 0,
+          "evidence": 0
+        }
+      }
+    },
+    {
+      "sceneInput": {
+        "custom": {
+          "present": true
+        }
+      }
+    },
+    {
+      "sceneInput": {
+        "custom": {
+          "cursor": 1,
+          "evidence": 1
+        }
+      }
+    },
+    {
+      "sceneInput": {
+        "custom": {
+          "present": true
+        }
+      }
+    },
+    {
+      "sceneInput": {
+        "custom": {
+          "cursor": 2,
+          "evidence": 2
+        }
+      }
+    },
+    {
+      "sceneInput": {
+        "custom": {
+          "present": true
+        }
+      }
+    },
+    {
+      "sceneInput": {
+        "custom": {
+          "cursor": 3,
+          "evidence": 4
+        }
+      }
+    },
+    {
+      "sceneInput": {
+        "custom": {
+          "present": true
+        }
+      }
+    },
+    {
+      "sceneInput": {
+        "custom": {
+          "cursor": 4,
+          "evidence": 6
+        }
+      }
+    },
+    {
+      "sceneInput": {
+        "custom": {
+          "present": true
+        }
+      }
+    },
+    {
+      "sceneInput": {
+        "custom": {
+          "answer": "accuser"
+        }
+      }
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "expect": {
+        "flags": {
+          "past-proven": true
+        },
+        "sets": {
+          "clues": [
+            "ev36"
+          ]
+        }
+      }
+    },
+    {
+      "choose": "end01"
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "expect": {
+        "scene": "ending",
+        "sets": {
+          "endings": [
+            "ending-01"
+          ]
+        }
+      }
+    }
+  ]
+}

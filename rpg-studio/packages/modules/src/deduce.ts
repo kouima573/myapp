@@ -107,11 +107,12 @@ export default defineSystem({
         const main = h("div", "padding:.7em 1em;display:flex;flex-direction:column;gap:.3em;overflow:auto", undefined, "rpg-window");
         if (d.phase === "statements") d.args.statements.forEach((s, i) => {
           const b = button(`${s.speaker ? `${s.speaker}「` : ""}${interpolate(s.text, view.state, { content: view.content })}${s.speaker ? "」" : ""}${d.broken.includes(i) ? "　✕崩した" : ""}`, () => view.send({ type: "custom", value: { cursor: i } }), i === d.cursor);
+          b.classList.add("wrap"); // statements are sentences: wrap instead of running off the window
           main.appendChild(b);
         });
         else {
           main.appendChild(h("div", "", d.args.question!.prompt));
-          d.args.question!.options.forEach((o, i) => main.appendChild(button(o.label, () => view.send({ type: "custom", value: { answer: o.id } }), i === d.cursor)));
+          d.args.question!.options.forEach((o, i) => { const b = button(o.label, () => view.send({ type: "custom", value: { answer: o.id } }), i === d.cursor); b.classList.add("wrap"); main.appendChild(b); });
         }
         const bottom = h("div", "display:grid;grid-template-columns:1fr 1fr;gap:2%");
         const msg = h("div", "padding:.6em .9em;min-height:5em;white-space:pre-wrap;line-height:1.6", undefined, "rpg-window");

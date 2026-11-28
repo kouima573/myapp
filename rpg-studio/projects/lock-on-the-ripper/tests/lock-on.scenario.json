@@ -1,0 +1,118 @@
+{
+  "name": "ロックオン: 原本を預けずに地下を歩くと、霧の影に襲われて原本を奪われる",
+  "seed": 1,
+  "steps": [
+    {
+      "advance": "all"
+    },
+    {
+      "walkTo": {
+        "x": 12,
+        "y": 10
+      }
+    },
+    {
+      "face": "up"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "walkTo": {
+        "x": 5,
+        "y": 7
+      }
+    },
+    {
+      "face": "up"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "walkTo": {
+        "x": 5,
+        "y": 15
+      }
+    },
+    {
+      "walkTo": {
+        "x": 10,
+        "y": 11
+      }
+    },
+    {
+      "face": "right"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "walkTo": {
+        "x": 14,
+        "y": 10
+      }
+    },
+    {
+      "face": "up"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "expect": {
+        "vars": {
+          "lockon": 3
+        },
+        "items": {
+          "edward-original": 1
+        }
+      }
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "walkTo": {
+        "x": 12,
+        "y": 3
+      }
+    },
+    {
+      "move": "right"
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "expect": {
+        "flags": {
+          "original-stolen": true
+        },
+        "items": {
+          "edward-original": 0
+        },
+        "done": [
+          "shadow-hit"
+        ],
+        "mapId": "underground",
+        "at": {
+          "x": 2,
+          "y": 2
+        }
+      }
+    }
+  ]
+}

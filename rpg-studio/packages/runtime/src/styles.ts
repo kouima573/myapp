@@ -86,6 +86,7 @@ export const RUNTIME_CSS = String.raw`
 .rpg-option.is-selected::before { opacity:1; }
 .rpg-option:disabled { color:#7d7a70; cursor:default; }
 .rpg-option-label { white-space:nowrap; }
+.rpg-option.wrap .rpg-option-label { white-space:normal; overflow-wrap:anywhere; line-height:1.5; text-align:left; }
 .rpg-option-hint { font-size:.75em; color:var(--rpg-dim); white-space:nowrap; }
 .rpg-commands[data-grid] .rpg-option-hint { display:none; }
 .rpg-root[data-scene="menu"] .rpg-hud { display:none; }

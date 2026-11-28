@@ -1,7 +1,20 @@
 {
   "formatVersion": 2,
   "abilities": [],
-  "items": [],
+  "items": [
+    {
+      "id": "old-keys",
+      "name": "古い鍵束",
+      "description": "慈善病院と旧電信局の刻印がある鍵束。地下の扉にも合うらしい。",
+      "key": true
+    },
+    {
+      "id": "edward-original",
+      "name": "エドワードの原本告発状",
+      "description": "1878年、慈善病院の資金流用と検案記録の改ざんを告発した原本。",
+      "key": true
+    }
+  ],
   "enemies": [],
   "traits": []
 }

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { tidySheet, removeFlatBackground, reducePalette } from "./artgen/tidy";
+import { tidySheet, removeFlatBackground, reducePalette, cellRanges } from "./artgen/tidy";
 import { decodePng } from "./artgen/png";
 
 /** A W×H RGBA picture filled with one colour. */
@@ -45,6 +45,22 @@ describe("AIで作った絵を整える", () => {
     expect([image.width, image.height]).toEqual([480, 96]);
     for (let k = 0; k < 5; k++) expect(alphaAt(image, k * 96 + 48, 60)).toBe(255);
     expect(alphaAt(image, 2, 2)).toBe(0);
+  });
+
+  it("間隔が均等でない顔の並びでも、すき間で区切るので隣の顔が写り込まない", () => {
+    const src = canvas(1000, 200, [0, 0, 0, 0]);
+    // five faces, 120px wide, unevenly spaced: equal 200px cells would cut the 2nd and 5th
+    const starts = [10, 165, 400, 610, 860];
+    for (const x of starts) { rect(src, x, 20, 120, 170, [230, 190, 160]); rect(src, x + 30, 60, 10, 10, [20, 20, 30]); }
+    const ranges = cellRanges(src, "x", 5);
+    starts.forEach((x, i) => { expect(ranges[i]![0]).toBeLessThanOrEqual(x); expect(ranges[i]![1]).toBeGreaterThanOrEqual(x + 120); });
+    const { image } = tidySheet(src, "portrait");
+    // each 96×96 face has a clear (transparent) column at both edges: nothing of the neighbours
+    for (let k = 0; k < 5; k++) for (const x of [0, 95]) {
+      let any = false;
+      for (let y = 0; y < 96; y++) if (alphaAt(image, k * 96 + x, y)) any = true;
+      expect(any, `face ${k} edge ${x}`).toBe(false);
+    }
   });
 
   it("背景消しは、ふちから続く同じ色だけを消す（中の同じ色は残る）", () => {

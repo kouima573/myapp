@@ -1,4 +1,886 @@
 {
   "formatVersion": 2,
-  "dialogues": []
+  "dialogues": [
+    {
+      "id": "victor-first",
+      "speaker": "ヴィクター・アシュフォード",
+      "portrait": "face-victor",
+      "lines": [
+        {
+          "text": "警部。……ひどい夜だ。",
+          "face": 0
+        },
+        {
+          "text": "私は23時20分から40分まで、正面入口で馬車を待っていた。駅舎の奥には入っていないよ。",
+          "face": 0
+        },
+        {
+          "text": "地下？ さあ、そんなものがあったかね。",
+          "face": 1
+        }
+      ],
+      "effects": [
+        {
+          "type": "addToSet",
+          "set": "testimony",
+          "value": "victor"
+        },
+        {
+          "type": "setFlag",
+          "flag": "talked-victor",
+          "value": true
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 10,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "victor-menu",
+      "speaker": "ヴィクター・アシュフォード",
+      "portrait": "face-victor",
+      "lines": [
+        "まだ何か、警部？"
+      ],
+      "effects": [],
+      "choices": [
+        {
+          "id": "card",
+          "label": "トーマスとの約束について",
+          "effects": [
+            {
+              "type": "message",
+              "text": "トーマスの名刺に「23:28、駅長室。ヴィクターに原本を見せる」とある。",
+              "speaker": "アーサー",
+              "portrait": "face-arthur",
+              "face": 0
+            },
+            {
+              "type": "message",
+              "text": "彼が勝手に書いたのだろう。私は知らないね。",
+              "speaker": "ヴィクター・アシュフォード",
+              "portrait": "face-victor",
+              "face": 1
+            },
+            {
+              "type": "setVar",
+              "var": "lockon",
+              "value": 1,
+              "op": "add"
+            },
+            {
+              "type": "event",
+              "event": "lockon-warn"
+            },
+            {
+              "type": "setFlag",
+              "flag": "asked-victor-card",
+              "value": true
+            }
+          ],
+          "once": false,
+          "when": {
+            "all": [
+              {
+                "set": "clues",
+                "has": "ev24"
+              },
+              {
+                "not": {
+                  "flag": "asked-victor-card"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "dust",
+          "label": "靴の石粉について",
+          "effects": [
+            {
+              "type": "message",
+              "text": "あなたの靴底に、地下にしかない石粉がついている。",
+              "speaker": "アーサー",
+              "portrait": "face-arthur",
+              "face": 0
+            },
+            {
+              "type": "message",
+              "text": "雨の夜だ。どこでも粉くらいつくさ。",
+              "speaker": "ヴィクター・アシュフォード",
+              "portrait": "face-victor",
+              "face": 2
+            },
+            {
+              "type": "setVar",
+              "var": "lockon",
+              "value": 1,
+              "op": "add"
+            },
+            {
+              "type": "event",
+              "event": "lockon-warn"
+            },
+            {
+              "type": "setFlag",
+              "flag": "asked-victor-dust",
+              "value": true
+            }
+          ],
+          "once": false,
+          "when": {
+            "all": [
+              {
+                "set": "clues",
+                "has": "ev26"
+              },
+              {
+                "not": {
+                  "flag": "asked-victor-dust"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "tunnel",
+          "label": "地下通路について",
+          "effects": [
+            {
+              "type": "message",
+              "text": "……警部。夜道には、気をつけたまえ。",
+              "speaker": "ヴィクター・アシュフォード",
+              "portrait": "face-victor",
+              "face": 1
+            },
+            {
+              "type": "setVar",
+              "var": "lockon",
+              "value": 1,
+              "op": "add"
+            },
+            {
+              "type": "event",
+              "event": "lockon-warn"
+            },
+            {
+              "type": "setFlag",
+              "flag": "asked-victor-tunnel",
+              "value": true
+            }
+          ],
+          "once": false,
+          "when": {
+            "all": [
+              {
+                "any": [
+                  {
+                    "set": "clues",
+                    "has": "ev25"
+                  },
+                  {
+                    "set": "clues",
+                    "has": "ev31"
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "flag": "asked-victor-tunnel"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "bye",
+          "label": "（話を終える）",
+          "effects": [],
+          "once": false
+        }
+      ]
+    },
+    {
+      "id": "eleanor-first",
+      "speaker": "エレノア・リード",
+      "portrait": "face-eleanor",
+      "lines": [
+        {
+          "text": "アーサー警部。23時15分ごろ、ここでメモを整理して、それから電信室へ行ったわ。",
+          "face": 0
+        },
+        {
+          "text": "トーマスさんに、古い編集メモを見せられたの。",
+          "face": 3
+        }
+      ],
+      "effects": [
+        {
+          "type": "addToSet",
+          "set": "testimony",
+          "value": "eleanor"
+        },
+        {
+          "type": "setFlag",
+          "flag": "talked-eleanor",
+          "value": true
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "eleanor-memo"
+        },
+        {
+          "type": "message",
+          "text": "【古い編集メモ】トーマスが見せた編集部のメモ。「リッパー事件は一人の犯人によるものではない」。"
+        },
+        {
+          "type": "message",
+          "text": "……新聞社の中にも、真相に気づいていた者がいた。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 10,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "eleanor-menu",
+      "speaker": "エレノア・リード",
+      "portrait": "face-eleanor",
+      "lines": [
+        "何か分かった？"
+      ],
+      "effects": [],
+      "choices": [
+        {
+          "id": "source",
+          "label": "差し止めの記録について聞く",
+          "effects": [
+            {
+              "type": "message",
+              "text": "……新聞社は1878年、エドワード・ベルの告発記事を載せなかった。広告主と有力者の圧力でね。",
+              "speaker": "エレノア・リード",
+              "portrait": "face-eleanor",
+              "face": 3
+            },
+            {
+              "type": "message",
+              "text": "写しはあるわ。でも、情報をくれた人を危険にさらすわけにはいかない。",
+              "speaker": "エレノア・リード",
+              "portrait": "face-eleanor",
+              "face": 0
+            },
+            {
+              "type": "choice",
+              "prompt": "エレノアは情報源を気にしている。",
+              "options": [
+                {
+                  "id": "promise",
+                  "label": "情報源は必ず守る、と約束する",
+                  "effects": [
+                    {
+                      "type": "setFlag",
+                      "flag": "eleanor-trust",
+                      "value": true
+                    },
+                    {
+                      "type": "message",
+                      "text": "……信じるわ。これが、差し止めの記録の写し。",
+                      "speaker": "エレノア・リード",
+                      "portrait": "face-eleanor",
+                      "face": 1
+                    },
+                    {
+                      "type": "addToSet",
+                      "set": "clues",
+                      "value": "ev17"
+                    },
+                    {
+                      "type": "message",
+                      "text": "【掲載差し止めの校正刷り】編集部の指示でエドワードの告発記事が掲載されなかった。"
+                    },
+                    {
+                      "type": "message",
+                      "text": "……報道機関も隠蔽に加担した。",
+                      "speaker": "アーサー",
+                      "portrait": "face-arthur",
+                      "face": 0
+                    }
+                  ]
+                },
+                {
+                  "id": "later",
+                  "label": "今はやめておく",
+                  "effects": [
+                    {
+                      "type": "message",
+                      "text": "そう。気が変わったら言って。",
+                      "speaker": "エレノア・リード",
+                      "portrait": "face-eleanor",
+                      "face": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "setFlag",
+              "flag": "asked-eleanor-source",
+              "value": true
+            }
+          ],
+          "once": false,
+          "when": {
+            "not": {
+              "flag": "asked-eleanor-source"
+            }
+          }
+        },
+        {
+          "id": "funding",
+          "label": "ヴィクターと新聞社の関係",
+          "effects": [
+            {
+              "type": "message",
+              "text": "アシュフォード家は、うちの新聞社の最大の出資者よ。……記事を止められる側の人間。",
+              "speaker": "エレノア・リード",
+              "portrait": "face-eleanor",
+              "face": 2
+            },
+            {
+              "type": "setFlag",
+              "flag": "asked-eleanor-funding",
+              "value": true
+            }
+          ],
+          "once": false,
+          "when": {
+            "not": {
+              "flag": "asked-eleanor-funding"
+            }
+          }
+        },
+        {
+          "id": "entrust",
+          "label": "原本を預ける",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "original-safe",
+              "value": true
+            },
+            {
+              "type": "setFlag",
+              "flag": "entrusted-eleanor",
+              "value": true
+            },
+            {
+              "type": "message",
+              "text": "……預かる。命に代えても守る。",
+              "speaker": "エレノア・リード",
+              "portrait": "face-eleanor",
+              "face": 0
+            },
+            {
+              "type": "message",
+              "text": "頼む。",
+              "speaker": "アーサー",
+              "portrait": "face-arthur",
+              "face": 1
+            }
+          ],
+          "once": false,
+          "when": {
+            "all": [
+              {
+                "item": "edward-original"
+              },
+              {
+                "not": {
+                  "flag": "original-safe"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "bye",
+          "label": "（話を終える）",
+          "effects": [],
+          "once": false
+        }
+      ]
+    },
+    {
+      "id": "henry-first",
+      "speaker": "ヘンリー・ブラックウッド",
+      "portrait": "face-henry",
+      "lines": [
+        {
+          "text": "……23時10分から30分まで、ここでトーマスと口論していた。それきりで、遺体は見ていない。",
+          "face": 3
+        },
+        {
+          "text": "だが医者として言わせてくれ。体温と血の乾き方からして、時計の時刻より前に亡くなっている。",
+          "face": 0
+        }
+      ],
+      "effects": [
+        {
+          "type": "addToSet",
+          "set": "testimony",
+          "value": "henry"
+        },
+        {
+          "type": "setFlag",
+          "flag": "talked-henry",
+          "value": true
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "henry-estimate"
+        },
+        {
+          "type": "message",
+          "text": "【ヘンリーの所見】遺体の体温と血の乾き方は、時計が示す23時47分より前の死亡を示している。"
+        },
+        {
+          "type": "message",
+          "text": "……時計の時刻は、そのまま信じられない。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 10,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "henry-menu",
+      "speaker": "ヘンリー・ブラックウッド",
+      "portrait": "face-henry",
+      "lines": [
+        "ほかに聞きたいことは？"
+      ],
+      "effects": [],
+      "choices": [
+        {
+          "id": "record",
+          "label": "1878年の検案記録の訂正について",
+          "effects": [
+            {
+              "type": "message",
+              "text": "医療記録室で見た。1878年の検案書の時刻が、後から訂正されている。",
+              "speaker": "アーサー",
+              "portrait": "face-arthur",
+              "face": 0
+            },
+            {
+              "type": "message",
+              "text": "……私だ。上司の命令で、時刻を書き直した。死因を偽ったのではない。記録の辻褄を合わせるためだった。",
+              "speaker": "ヘンリー・ブラックウッド",
+              "portrait": "face-henry",
+              "face": 3
+            },
+            {
+              "type": "message",
+              "text": "それが、誰かを犯人に仕立てるのに使われたのなら……私も同罪だ。",
+              "speaker": "ヘンリー・ブラックウッド",
+              "portrait": "face-henry",
+              "face": 3
+            },
+            {
+              "type": "addToSet",
+              "set": "clues",
+              "value": "henry-confession"
+            },
+            {
+              "type": "message",
+              "text": "【ヘンリーの告白】1878年、上司の命令で死体検案記録の時刻を書き直した。死因を偽ったのではなく、記録の辻褄を合わせるためだった。"
+            },
+            {
+              "type": "message",
+              "text": "……過去の記録は、権力の都合で整えられていた。",
+              "speaker": "アーサー",
+              "portrait": "face-arthur",
+              "face": 0
+            },
+            {
+              "type": "setFlag",
+              "flag": "henry-confessed",
+              "value": true
+            }
+          ],
+          "once": false,
+          "when": {
+            "all": [
+              {
+                "set": "clues",
+                "has": "ev20"
+              },
+              {
+                "not": {
+                  "flag": "henry-confessed"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "bye",
+          "label": "（話を終える）",
+          "effects": [],
+          "once": false
+        }
+      ]
+    },
+    {
+      "id": "silas-first",
+      "speaker": "サイラス・ベル",
+      "portrait": "face-silas",
+      "lines": [
+        {
+          "text": "23時18分から36分まで、ここで送信装置を直していた。トーマスさんの原本を、今夜のうちに送るはずだったんです。",
+          "face": 3
+        },
+        {
+          "text": "警部、あの電信キーの折れ方……あれは故障じゃない。",
+          "face": 2
+        }
+      ],
+      "effects": [
+        {
+          "type": "addToSet",
+          "set": "testimony",
+          "value": "silas"
+        },
+        {
+          "type": "setFlag",
+          "flag": "talked-silas",
+          "value": true
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "silas-key"
+        },
+        {
+          "type": "message",
+          "text": "【サイラスの見立て】電信キーは故障ではない。後から誰かが力ずくで折った折れ方だ。"
+        },
+        {
+          "type": "message",
+          "text": "……送信を止め、時刻をごまかす細工。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 10,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "silas-menu",
+      "speaker": "サイラス・ベル",
+      "portrait": "face-silas",
+      "lines": [
+        "警部、何か分かりましたか。"
+      ],
+      "effects": [],
+      "choices": [
+        {
+          "id": "father",
+          "label": "父エドワードのことを聞く",
+          "effects": [
+            {
+              "type": "message",
+              "text": "父は慈善病院の金の流れを告発した。なのに『リッパー』にされて、拘束されたまま死んだ。",
+              "speaker": "サイラス・ベル",
+              "portrait": "face-silas",
+              "face": 3
+            },
+            {
+              "type": "message",
+              "text": "……今夜、父の原本を世に出すつもりだった。トーマスさんを殺したのは、僕じゃない。",
+              "speaker": "サイラス・ベル",
+              "portrait": "face-silas",
+              "face": 2
+            },
+            {
+              "type": "setFlag",
+              "flag": "asked-silas-father",
+              "value": true
+            }
+          ],
+          "once": false,
+          "when": {
+            "not": {
+              "flag": "asked-silas-father"
+            }
+          }
+        },
+        {
+          "id": "entrust",
+          "label": "原本を預ける",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "original-safe",
+              "value": true
+            },
+            {
+              "type": "setFlag",
+              "flag": "entrusted-silas",
+              "value": true
+            },
+            {
+              "type": "message",
+              "text": "……預かる。命に代えても守る。",
+              "speaker": "サイラス・ベル",
+              "portrait": "face-silas",
+              "face": 0
+            },
+            {
+              "type": "message",
+              "text": "頼む。",
+              "speaker": "アーサー",
+              "portrait": "face-arthur",
+              "face": 1
+            }
+          ],
+          "once": false,
+          "when": {
+            "all": [
+              {
+                "item": "edward-original"
+              },
+              {
+                "not": {
+                  "flag": "original-safe"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "gather",
+          "label": "皆を集めて、推理を始める",
+          "effects": [
+            {
+              "type": "choice",
+              "prompt": "まだ調べ残しがあっても、ここで推理を始めますか？（夜明けを待たずに）",
+              "options": [
+                {
+                  "id": "start",
+                  "label": "始める",
+                  "effects": [
+                    {
+                      "type": "event",
+                      "event": "gathering"
+                    }
+                  ]
+                },
+                {
+                  "id": "wait",
+                  "label": "まだ調べる",
+                  "effects": []
+                }
+              ]
+            }
+          ],
+          "once": false
+        },
+        {
+          "id": "bye",
+          "label": "（話を終える）",
+          "effects": [],
+          "once": false
+        }
+      ]
+    },
+    {
+      "id": "iris-first",
+      "speaker": "アイリス・モーガン",
+      "portrait": "face-iris",
+      "lines": [
+        {
+          "text": "23時25分から38分まで、地下階段のあたりにいたわ。……銃声みたいな音を聞いた。",
+          "face": 0
+        },
+        {
+          "text": "姉の手紙のこと、話しておくわ。",
+          "face": 3
+        }
+      ],
+      "effects": [
+        {
+          "type": "addToSet",
+          "set": "testimony",
+          "value": "iris"
+        },
+        {
+          "type": "setFlag",
+          "flag": "talked-iris",
+          "value": true
+        },
+        {
+          "type": "addToSet",
+          "set": "clues",
+          "value": "iris-letter-hint"
+        },
+        {
+          "type": "message",
+          "text": "【姉の遺品の手紙】アイリスの姉の手紙には、病院の会計帳簿と「別々の男たち」という言葉が記されていた。"
+        },
+        {
+          "type": "message",
+          "text": "……過去の事件は、一人の仕業ではないかもしれない。",
+          "speaker": "アーサー",
+          "portrait": "face-arthur",
+          "face": 0
+        },
+        {
+          "type": "setVar",
+          "var": "remain",
+          "value": 10,
+          "op": "sub"
+        },
+        {
+          "type": "event",
+          "event": "check-dawn"
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "iris-menu",
+      "speaker": "アイリス・モーガン",
+      "portrait": "face-iris",
+      "lines": [
+        "……何？"
+      ],
+      "effects": [],
+      "choices": [
+        {
+          "id": "pistol",
+          "label": "銃声について",
+          "effects": [
+            {
+              "type": "message",
+              "text": "……これのこと？ 身を守るために持っているだけ。撃ってはいないわ。",
+              "speaker": "アイリス・モーガン",
+              "portrait": "face-iris",
+              "face": 2
+            },
+            {
+              "type": "addToSet",
+              "set": "clues",
+              "value": "ev29"
+            },
+            {
+              "type": "message",
+              "text": "【未使用の護身用拳銃】アイリスの拳銃は未発射で、弾丸もすべて残っている。"
+            },
+            {
+              "type": "message",
+              "text": "……銃声の証言を殺害手段の証拠にしてはならない。",
+              "speaker": "アーサー",
+              "portrait": "face-arthur",
+              "face": 0
+            },
+            {
+              "type": "message",
+              "text": "銃声に聞こえたのは、駅の蒸気弁の破裂音だったらしい。"
+            },
+            {
+              "type": "setFlag",
+              "flag": "asked-iris-pistol",
+              "value": true
+            }
+          ],
+          "once": false,
+          "when": {
+            "not": {
+              "flag": "asked-iris-pistol"
+            }
+          }
+        },
+        {
+          "id": "sister",
+          "label": "姉さんのことを聞く",
+          "effects": [
+            {
+              "type": "message",
+              "text": "姉は慈善病院で死んだ。記録では『リッパーの犠牲者』。……でも姉は、別々の男たちのことを書いていた。",
+              "speaker": "アイリス・モーガン",
+              "portrait": "face-iris",
+              "face": 3
+            },
+            {
+              "type": "message",
+              "text": "法廷で裁かれるのを待つか、この手で終わらせるか……まだ決めていないの。",
+              "speaker": "アイリス・モーガン",
+              "portrait": "face-iris",
+              "face": 2
+            },
+            {
+              "type": "setFlag",
+              "flag": "iris-trust",
+              "value": true
+            }
+          ],
+          "once": false,
+          "when": {
+            "not": {
+              "flag": "iris-trust"
+            }
+          }
+        },
+        {
+          "id": "bye",
+          "label": "（話を終える）",
+          "effects": [],
+          "once": false
+        }
+      ]
+    }
+  ]
 }

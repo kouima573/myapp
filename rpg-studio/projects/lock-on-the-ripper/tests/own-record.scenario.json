@@ -1,0 +1,39 @@
+{
+  "name": "自分の鞄: 警部が登録しなかった記録を出すと、告白の結末（END07）が選べるようになる（時間はかからない）",
+  "seed": 1,
+  "steps": [
+    {
+      "advance": "all"
+    },
+    {
+      "walkTo": {
+        "x": 9,
+        "y": 7
+      }
+    },
+    {
+      "face": "up"
+    },
+    {
+      "interact": true
+    },
+    {
+      "advance": "all"
+    },
+    {
+      "expect": {
+        "flags": {
+          "arthur-record": true
+        },
+        "sets": {
+          "clues": [
+            "ev19"
+          ]
+        },
+        "vars": {
+          "remain": 300
+        }
+      }
+    }
+  ]
+}

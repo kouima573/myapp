@@ -1,0 +1,4407 @@
+{
+  "format": "scenario-studio",
+  "schemaVersion": 1,
+  "exportedAt": "2026-10-15T14:43:00+09:00",
+  "scenario": {
+    "schemaVersion": 1,
+    "id": "scenario-lock-on-the-ripper-05",
+    "title": "lock-on the ripper",
+    "summary": "1888年の霧深い廃駅で起きた殺人と、1878年に「リッパー」の名で隠蔽された事件群。現在の犯人を追いながら、冤罪、資金流用、報道差し止めの真相を暴く6人用マーダーミステリー。",
+    "synopsis": "ブラックベル廃駅に集められた六人。彼らを招集した電信技師サイラス・ベルは、父エドワードの告発状を公開すると宣言する。しかし会合の中心人物トーマス・グレイが殺害される。壊れた電信キー、止まった時計、地下通路の石粉、消された新聞記事、改ざんされた検案記録を調べると、現在の殺人と十年前の「リッパー」事件は別の謎であることが見えてくる。ヴィクターの犯行を暴くだけでは終わらない。エドワードの冤罪を晴らすのか、情報源を守るのか、復讐を選ぶのか。最後に誰の名を歴史へ残すかは、プレイヤーの選択に委ねられる。",
+    "genre": "マーダーミステリー",
+    "tags": [
+      "推理",
+      "ゴシック",
+      "歴史ミステリー",
+      "冤罪",
+      "二重事件",
+      "分岐型",
+      "GM不要"
+    ],
+    "series": "人狼UI流用マーダーミステリー",
+    "related": [],
+    "status": "構想中",
+    "setting": "1888年、ロンドンの架空地区ブラックベル。霧雨の廃駅、地下保守通路、新聞社資料庫、慈善病院、旧電信局などを調査する。",
+    "era": "ヴィクトリア朝末期・1888年",
+    "world": "「切り裂き魔（リッパー）」という名が恐怖と報道の中で独り歩きし、異なる事件まで一つの伝説へまとめられてしまった世界。超常現象は存在せず、事件は人間の欲望、権力、記録改ざん、誤認によって説明される。",
+    "players": 6,
+    "duration": 150,
+    "progression": "選択型",
+    "notes": "GM不要を想定。人狼UIのキャラクターシートを個別秘密に、調査行動を夜行動UIに、全体討論を昼議論UIに転用する。プレイヤーキャラクターは6名。被害者トーマス・グレイはNPCとして人物データに登録。",
+    "favorite": false,
+    "archived": false,
+    "deleted": false,
+    "createdAt": "2026-10-15T14:43:00+09:00",
+    "updatedAt": "2026-10-15T14:43:00+09:00",
+    "revision": 1,
+    "characters": [
+      {
+        "id": "character-arthur-gray",
+        "name": "アーサー・グレイ",
+        "description": "ブラックベル地区の警部。慎重で実務的だが、過去の事件記録の一部を正式登録せず保管している。",
+        "kind": "人物",
+        "fields": {
+          "role": "プレイヤーキャラクター",
+          "profile": "ロンドン警視庁からブラックベル地区に派遣された警部。現場検証と証言の照合を重視する。",
+          "secret": "トーマスから預かった未登録の証拠片を、上層部の圧力を恐れて公文書に登録しなかった。",
+          "goal": "トーマス殺害の犯人を特定し、記録隠蔽について自分の責任を認めるか判断する。",
+          "motive": "過去の誤判を正す責任と、警察組織への忠誠の間で揺れている。",
+          "alibi": "23時20分から23時40分まで駅長室で駅の記録を調べていたと主張する。",
+          "personalGoal": "未登録証拠の存在を認める。真相の公開範囲は自分で選ぶ。",
+          "startingInformation": "トーマスは会合前に「電信記録だけでなく医療記録も見てほしい」と告げた。"
+        },
+        "links": [
+          "incident-thomas-murder",
+          "incident-blackbell-case"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 2,
+        "visibility": "public"
+      },
+      {
+        "id": "character-eleanor-reed",
+        "name": "エレノア・リード",
+        "description": "新聞記者。鋭い観察眼と文章力を持ち、過去の報道差し止めに疑問を抱く。",
+        "kind": "人物",
+        "fields": {
+          "role": "プレイヤーキャラクター",
+          "profile": "ブラックベル・クロニクルの記者。連続殺人「リッパー」事件を追ってきた。",
+          "secret": "新聞社は1878年のエドワード・ベル告発記事を、広告主と有力者の圧力で掲載しなかった。彼女はその差し止め記録の写しを持つ。",
+          "goal": "事実を裏付けて記事にする。ただし、情報提供者を危険にさらさない。",
+          "motive": "被害者の名誉を回復し、報道機関が加担した隠蔽を明らかにしたい。",
+          "alibi": "23時15分ごろ待合室でメモを整理し、その後電信室へ向かったと主張する。",
+          "personalGoal": "証拠の出所を守りながら、少なくとも一つの隠蔽を公にする。",
+          "startingInformation": "トーマスは「リッパー事件は一人の犯人によるものではない」と書かれた古い編集メモを見せた。"
+        },
+        "links": [
+          "incident-thomas-murder",
+          "incident-blackbell-case"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 2,
+        "visibility": "public"
+      },
+      {
+        "id": "character-henry-blackwood",
+        "name": "ヘンリー・ブラックウッド",
+        "description": "医師。落ち着いた態度だが、過去の検案書に不自然な訂正があることを知っている。",
+        "kind": "人物",
+        "fields": {
+          "role": "プレイヤーキャラクター",
+          "profile": "地区の医師。1878年の慈善病院で助手を務め、現在は開業医として働く。",
+          "secret": "当時、上司の命令で死体検案記録の時刻を訂正した。死因を偽装したのではなく、記録の整合性を装うためだった。",
+          "goal": "トーマスの死亡時刻を推定し、医療記録の改ざんを説明する。",
+          "motive": "自分の過去の過失を隠したい一方、無実の人間を再び犠牲にしたくない。",
+          "alibi": "23時10分から23時30分まで待合室でトーマスと口論した後、遺体を見ていないと主張する。",
+          "personalGoal": "医療記録の訂正理由を明らかにし、現在の事件の推理に正しく使わせる。",
+          "startingInformation": "遺体の体温と血液の乾燥状態は、時計が示す23時47分より前の死亡を示唆する。"
+        },
+        "links": [
+          "incident-thomas-murder",
+          "incident-blackbell-case"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 2,
+        "visibility": "public"
+      },
+      {
+        "id": "character-victor-ashford",
+        "name": "ヴィクター・アシュフォード",
+        "description": "慈善病院の後援者一族に連なる貴族。品位と冷静さを装うが、証拠公開を恐れている。",
+        "kind": "人物",
+        "fields": {
+          "role": "プレイヤーキャラクター",
+          "profile": "アシュフォード家の相続人。慈善病院と新聞社に資金を提供してきた。",
+          "secret": "トーマスが原本の告発状を公開すると知り、23時28分ごろ地下通路から駅構内へ戻り、駅長室の鍵を使ってトーマスを呼び出した。口論の末、重い黄銅製工具で頭部を殴り、電信室の故障に見せかけた。",
+          "goal": "自分への疑いをそらし、原本と電信記録を失わせる。",
+          "motive": "告発状が公開されれば、家族の資産と自分が関与した過去の隠蔽が露見する。",
+          "alibi": "23時20分から23時40分まで正面入口付近で待っていたと主張するが、石粉と黒い繊維が矛盾する。",
+          "personalGoal": "告発状の公開を阻止する。犯人として特定されないことを目指す。",
+          "startingInformation": "駅の設備と鍵の管理について詳しい。地下通路に関する質問には話題を変える。"
+        },
+        "links": [
+          "incident-thomas-murder",
+          "incident-blackbell-case"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 2,
+        "visibility": "public"
+      },
+      {
+        "id": "character-silas-bell",
+        "name": "サイラス・ベル",
+        "description": "電信技師。冤罪で死んだエドワード・ベルの息子。今回の会合を企画したが、トーマス殺害犯ではない。",
+        "kind": "人物",
+        "fields": {
+          "role": "プレイヤーキャラクター",
+          "profile": "鉄道電信設備の技師。父エドワード・ベルが1878年にリッパー事件の犯人として処刑同然の死を遂げたことを調べている。",
+          "secret": "父の名誉を回復するため、過去の複数事件を結びつける偽の「リッパー」伝説を一時的に利用し、関係者を廃駅へ集めた。以前の事件の一つでは証拠を隠す手助けをしてしまった。",
+          "goal": "父の冤罪を晴らし、原本の告発状を送信する。",
+          "motive": "家族の名誉回復と、父を切り捨てた権力構造への怒り。",
+          "alibi": "23時18分から23時36分まで電信室で送信装置を修理していた。",
+          "personalGoal": "エドワードの告発状を少なくとも一人の信頼できる相手に渡す。トーマス殺害の責任は負わない。",
+          "startingInformation": "壊れた電信キーは、犯行時刻を偽装するため後から折られた可能性がある。"
+        },
+        "links": [
+          "incident-thomas-murder",
+          "incident-blackbell-case"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 2,
+        "visibility": "public"
+      },
+      {
+        "id": "character-iris-morgan",
+        "name": "アイリス・モーガン",
+        "description": "過去の犠牲者の親族。復讐心を抱えるが、暴力ではなく証拠で決着をつける道も残している。",
+        "kind": "人物",
+        "fields": {
+          "role": "プレイヤーキャラクター",
+          "profile": "1878年の慈善病院事件で姉を失った家族の一員。被害者の名誉回復を求めている。",
+          "secret": "身を守るため小型拳銃を携帯しているが、今回の事件では使用していない。発砲音を聞いたという証言は、駅の蒸気弁の破裂音と混同されている。",
+          "goal": "姉の死と過去の犠牲者に関する真実を明らかにする。",
+          "motive": "長年の不信と悲しみ。正義を望む気持ちと、加害者に報復したい気持ちが衝突する。",
+          "alibi": "23時25分から23時38分まで地下階段付近にいたと主張する。",
+          "personalGoal": "姉の名前を最終報告に含める。復讐を選ぶか、裁きを選ぶかは自分で決める。",
+          "startingInformation": "姉の遺品の手紙には、病院の会計帳簿と「別々の男たち」という言葉が記されていた。"
+        },
+        "links": [
+          "incident-thomas-murder",
+          "incident-blackbell-case"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 2,
+        "visibility": "public"
+      },
+      {
+        "id": "character-thomas-gray",
+        "name": "トーマス・グレイ",
+        "description": "被害者。元新聞編集補助で、過去の事件を結びつける原本と記録を入手していた。",
+        "kind": "人物",
+        "fields": {
+          "role": "NPC・被害者",
+          "profile": "元新聞編集補助。1878年の告発状と複数の事件記録を照合し、真相を公表しようとしていた。",
+          "secret": "会合でエドワードの原本を公開し、過去の事件が単一犯によるものではなく、複数の犯罪と誤認が「リッパー」の名にまとめられたと証明するつもりだった。",
+          "goal": "生前の目的は原本を電信で送信し、エドワードの冤罪と被害者の記録を回復すること。",
+          "motive": "沈黙によって犠牲者が二度殺されることを止めたい。",
+          "alibi": "23時28分に駅長室へ向かい、そこでヴィクターと会った。",
+          "personalGoal": "事件解決後、原本の内容と被害者たちの名前が残ること。",
+          "startingInformation": "死後、彼のポケットから破れた送信先メモが見つかる。"
+        },
+        "links": [],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 0,
+        "visibility": "public"
+      }
+    ],
+    "chapters": [
+      {
+        "id": "chapter-01",
+        "name": "第一幕：霧の廃駅",
+        "description": "現場の調査と六人の証言。",
+        "kind": "章",
+        "fields": {
+          "sceneIds": [
+            "scene-01",
+            "scene-02",
+            "scene-03",
+            "scene-04"
+          ],
+          "purpose": "現在の事件の基本情報と人物の利害を提示する。"
+        },
+        "links": [
+          "scene-01",
+          "scene-02",
+          "scene-03",
+          "scene-04"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "chapter-02",
+        "name": "第二幕：消された記録",
+        "description": "地下通路、新聞、慈善病院、警察、医療、電信の記録を照合する。",
+        "kind": "章",
+        "fields": {
+          "sceneIds": [
+            "scene-05",
+            "scene-06"
+          ],
+          "purpose": "歴史的な隠蔽と現在の犯行を結びつけ、同時に切り分ける。"
+        },
+        "links": [
+          "scene-05",
+          "scene-06"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "chapter-03",
+        "name": "第三幕：誰の名を残すか",
+        "description": "二つの事件を推理し、犯人の処遇と真実の公開範囲を選ぶ。",
+        "kind": "章",
+        "fields": {
+          "sceneIds": [
+            "scene-07",
+            "scene-08",
+            "ending-01",
+            "ending-02",
+            "ending-03",
+            "ending-04",
+            "ending-05",
+            "ending-06",
+            "ending-07",
+            "ending-08",
+            "ending-09",
+            "ending-10"
+          ],
+          "purpose": "推理結果を結末へ反映する。"
+        },
+        "links": [
+          "scene-07",
+          "scene-08",
+          "ending-01",
+          "ending-02",
+          "ending-03",
+          "ending-04",
+          "ending-05",
+          "ending-06",
+          "ending-07",
+          "ending-08",
+          "ending-09",
+          "ending-10"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      }
+    ],
+    "scenes": [
+      {
+        "id": "scene-01",
+        "name": "序章：ブラックベル駅の招待状",
+        "description": "1888年10月、霧雨の降る夜。廃駅ブラックベルに六人が集められた。招集者サイラスは、1878年の慈善病院事件と「切り裂き魔」伝説に関する原本を公表すると告げる。だが、会合の中心人物トーマス・グレイが駅長室近くで死亡しているのが見つかる。",
+        "kind": "シーン",
+        "fields": {
+          "phase": "introduction",
+          "purpose": "現在の殺人と過去のリッパー事件という二重の謎を提示する。"
+        },
+        "links": [],
+        "assetIds": [],
+        "actions": [],
+        "choices": [
+          {
+            "id": "choice-start-telegraph",
+            "label": "電信室を調べる",
+            "target": "scene-02",
+            "actions": [
+              {
+                "type": "set",
+                "key": "route_telegraph",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          },
+          {
+            "id": "choice-start-body",
+            "label": "遺体と時計を調べる",
+            "target": "scene-03",
+            "actions": [
+              {
+                "type": "set",
+                "key": "route_body",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          },
+          {
+            "id": "choice-start-testimony",
+            "label": "全員の証言を聞く",
+            "target": "scene-04",
+            "actions": [
+              {
+                "type": "set",
+                "key": "route_testimony",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          }
+        ],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "scene-02",
+        "name": "第一調査：電信室",
+        "description": "電信室には折れた電信キー、送信記録の欠落、交換された予備電池が残る。装置の故障だけでは説明できない痕跡があり、送信時刻の偽装が疑われる。",
+        "kind": "シーン",
+        "fields": {
+          "phase": "investigation",
+          "locationId": "A03",
+          "route": "telegraph",
+          "purpose": "送信記録の欠落と時刻偽装を調べる。"
+        },
+        "links": [],
+        "assetIds": [],
+        "actions": [],
+        "choices": [
+          {
+            "id": "choice-telegraph-to-body",
+            "label": "死亡時刻と照合する",
+            "target": "scene-03",
+            "actions": [
+              {
+                "type": "set",
+                "key": "telegraph_checked",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          },
+          {
+            "id": "choice-telegraph-to-records",
+            "label": "旧市街の記録を調べる",
+            "target": "scene-05",
+            "actions": [
+              {
+                "type": "set",
+                "key": "telegraph_record_route",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          }
+        ],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "scene-03",
+        "name": "第一調査：遺体と時計",
+        "description": "トーマスの遺体は駅長室と線路脇の境界に横たわる。懐中時計は23時47分で止まっているが、血液の乾きと体温はそれより早い死亡を示す。殴打に使われた凶器は現場にない。",
+        "kind": "シーン",
+        "fields": {
+          "phase": "investigation",
+          "locationId": "A06",
+          "route": "death-time",
+          "purpose": "死亡推定時刻と偽装された時計を検証する。"
+        },
+        "links": [],
+        "assetIds": [],
+        "actions": [],
+        "choices": [
+          {
+            "id": "choice-body-to-testimony",
+            "label": "証言と照合する",
+            "target": "scene-04",
+            "actions": [
+              {
+                "type": "set",
+                "key": "body_checked",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          },
+          {
+            "id": "choice-body-to-records",
+            "label": "医療・警察記録を照合する",
+            "target": "scene-05",
+            "actions": [
+              {
+                "type": "set",
+                "key": "death_record_route",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          }
+        ],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "scene-04",
+        "name": "第一討論：六人の証言",
+        "description": "六人は互いの行動を説明する。アーサーの未登録証拠、エレノアの編集メモ、ヘンリーの医療記録、ヴィクターの曖昧な移動経路、サイラスの電信作業、アイリスの地下階段付近での目撃が浮かび上がる。",
+        "kind": "シーン",
+        "fields": {
+          "phase": "testimony",
+          "purpose": "各人物の秘密と矛盾する証言を提示する。"
+        },
+        "links": [],
+        "assetIds": [],
+        "actions": [],
+        "choices": [
+          {
+            "id": "choice-testimony-to-telegraph",
+            "label": "サイラスの電信記録を旧市街資料と照合する",
+            "target": "scene-05",
+            "actions": [
+              {
+                "type": "set",
+                "key": "testimony_crosscheck",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          },
+          {
+            "id": "choice-testimony-to-accusation",
+            "label": "証言を原本と照合する",
+            "target": "scene-06",
+            "actions": [
+              {
+                "type": "set",
+                "key": "testimony_crosscheck",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          }
+        ],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "scene-05",
+        "name": "第二調査：地下通路と旧市街の記録",
+        "description": "地下通路には石粉、黒い布繊維、鍵の擦過痕がある。旧市街の新聞庫、慈善病院台帳、警察記録、医療記録を照合すると、同じ「リッパー」の名で記録された事件の手口や時刻が一致しない。",
+        "kind": "シーン",
+        "fields": {
+          "phase": "investigation",
+          "route": "old-records",
+          "purpose": "過去の事件が単一犯によるものではないことを示す。"
+        },
+        "links": [],
+        "assetIds": [],
+        "actions": [],
+        "choices": [
+          {
+            "id": "choice-records-to-original",
+            "label": "原本を探す",
+            "target": "scene-06",
+            "actions": [
+              {
+                "type": "set",
+                "key": "old_records_checked",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          },
+          {
+            "id": "choice-records-to-deduction",
+            "label": "現在の現場証拠と照合する",
+            "target": "scene-07",
+            "actions": [
+              {
+                "type": "set",
+                "key": "past_case_separated",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          }
+        ],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "scene-06",
+        "name": "原本：エドワード・ベルの告発状",
+        "description": "隠し保管庫からエドワードの原本が見つかる。彼は慈善病院の資金流用と検案記録の改ざんを告発していた。署名、電信コード、病院台帳、新聞の差し止め記録が一致し、父は犯人ではなく告発者だった可能性が高まる。",
+        "kind": "シーン",
+        "fields": {
+          "phase": "reconstruction",
+          "route": "original-accusation",
+          "purpose": "歴史的な冤罪と隠蔽の構造を明らかにする。"
+        },
+        "links": [],
+        "assetIds": [],
+        "actions": [],
+        "choices": [
+          {
+            "id": "choice-original-to-deduction",
+            "label": "二つの事件を分けて推理する",
+            "target": "scene-07",
+            "actions": [
+              {
+                "type": "set",
+                "key": "original_found",
+                "value": true
+              },
+              {
+                "type": "set",
+                "key": "edward_evidence",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          }
+        ],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "scene-07",
+        "name": "第二討論：二つの事件を分ける",
+        "description": "トーマス殺害と過去のリッパー事件を同じ犯人の仕業と決めつけてはいけない。死亡時刻、鍵の移動、石粉、黒い繊維、電信記録を組み合わせると、ヴィクターの証言が現場の物証と矛盾する。サイラスは会合を企画したが、殺害現場にいた証拠はない。",
+        "kind": "シーン",
+        "fields": {
+          "phase": "deduction",
+          "purpose": "現在の犯人と過去の隠蔽を別々に推理する。"
+        },
+        "links": [],
+        "assetIds": [],
+        "actions": [],
+        "choices": [
+          {
+            "id": "choice-deduction-to-final",
+            "label": "最終選択へ進む",
+            "target": "scene-08",
+            "actions": [
+              {
+                "type": "set",
+                "key": "deduction_phase_complete",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          }
+        ],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "scene-08",
+        "name": "最終選択：真実を誰に渡すか",
+        "description": "証拠はそろった。プレイヤーはヴィクターを告発するか、警察に引き渡すか、公開を保留するか、復讐を選ぶかを決める。エドワードの告発状を公開するか、情報源を守って一部だけ公表するか、すべてを封印するかも選択する。",
+        "kind": "シーン",
+        "fields": {
+          "phase": "final-choice",
+          "purpose": "犯人の処遇と歴史的真実の扱いを決定する。"
+        },
+        "links": [],
+        "assetIds": [],
+        "actions": [],
+        "choices": [
+          {
+            "id": "choice-final-01",
+            "label": "END01：二つの事件を解決し、すべてを公表する",
+            "target": "ending-01",
+            "actions": [
+              {
+                "type": "set",
+                "key": "ending_selected",
+                "value": "ending-01"
+              },
+              {
+                "type": "set",
+                "key": "culprit_identified",
+                "value": true
+              },
+              {
+                "type": "set",
+                "key": "historical_truth_public",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          },
+          {
+            "id": "choice-final-02",
+            "label": "END02：ヴィクターを警察に引き渡す",
+            "target": "ending-02",
+            "actions": [
+              {
+                "type": "set",
+                "key": "ending_selected",
+                "value": "ending-02"
+              },
+              {
+                "type": "set",
+                "key": "culprit_identified",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          },
+          {
+            "id": "choice-final-03",
+            "label": "END03：犯人は告発するが原本を保留する",
+            "target": "ending-03",
+            "actions": [
+              {
+                "type": "set",
+                "key": "ending_selected",
+                "value": "ending-03"
+              },
+              {
+                "type": "set",
+                "key": "culprit_identified",
+                "value": true
+              },
+              {
+                "type": "set",
+                "key": "historical_truth_held",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          },
+          {
+            "id": "choice-final-04",
+            "label": "END04：エドワードの名誉回復を優先する",
+            "target": "ending-04",
+            "actions": [
+              {
+                "type": "set",
+                "key": "ending_selected",
+                "value": "ending-04"
+              },
+              {
+                "type": "set",
+                "key": "historical_truth_public",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          },
+          {
+            "id": "choice-final-05",
+            "label": "END05：情報源を守り一部だけ公表する",
+            "target": "ending-05",
+            "actions": [
+              {
+                "type": "set",
+                "key": "ending_selected",
+                "value": "ending-05"
+              },
+              {
+                "type": "set",
+                "key": "limited_publication",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          },
+          {
+            "id": "choice-final-06",
+            "label": "END06：復讐を選ぶ",
+            "target": "ending-06",
+            "actions": [
+              {
+                "type": "set",
+                "key": "ending_selected",
+                "value": "ending-06"
+              },
+              {
+                "type": "set",
+                "key": "revenge_chosen",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          },
+          {
+            "id": "choice-final-07",
+            "label": "END07：警部が隠蔽を告白する",
+            "target": "ending-07",
+            "actions": [
+              {
+                "type": "set",
+                "key": "ending_selected",
+                "value": "ending-07"
+              },
+              {
+                "type": "set",
+                "key": "arthur_confessed",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          },
+          {
+            "id": "choice-final-08",
+            "label": "END08：サイラスを犯人と断定する",
+            "target": "ending-08",
+            "actions": [
+              {
+                "type": "set",
+                "key": "ending_selected",
+                "value": "ending-08"
+              },
+              {
+                "type": "set",
+                "key": "wrong_accusation",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          },
+          {
+            "id": "choice-final-09",
+            "label": "END09：原本を破棄して逃げ道を作る",
+            "target": "ending-09",
+            "actions": [
+              {
+                "type": "set",
+                "key": "ending_selected",
+                "value": "ending-09"
+              },
+              {
+                "type": "set",
+                "key": "evidence_destroyed",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          },
+          {
+            "id": "choice-final-10",
+            "label": "END10：全員で沈黙を選ぶ",
+            "target": "ending-10",
+            "actions": [
+              {
+                "type": "set",
+                "key": "ending_selected",
+                "value": "ending-10"
+              },
+              {
+                "type": "set",
+                "key": "truth_suppressed",
+                "value": true
+              }
+            ],
+            "maxUses": 1
+          }
+        ],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "ending-01",
+        "name": "END01：最後の標的",
+        "description": "トーマス殺害犯ヴィクターを特定し、物証を添えて告発。エドワードの原本と被害者名簿も公開され、過去と現在の二つの事件が区別されて記録される。",
+        "kind": "エンディング",
+        "fields": {
+          "phase": "ending",
+          "endingType": "true",
+          "terminal": true,
+          "text": "トーマス殺害犯ヴィクターを特定し、物証を添えて告発。エドワードの原本と被害者名簿も公開され、過去と現在の二つの事件が区別されて記録される。"
+        },
+        "links": [
+          "incident-thomas-murder",
+          "incident-blackbell-case"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 10,
+        "visibility": "public"
+      },
+      {
+        "id": "ending-02",
+        "name": "END02：霧の中の正義",
+        "description": "ヴィクターは警察に引き渡される。トーマス殺害は解決するが、過去の資料は一部しか公表されず、エドワードの冤罪は完全には晴れない。",
+        "kind": "エンディング",
+        "fields": {
+          "phase": "ending",
+          "endingType": "good",
+          "terminal": true,
+          "text": "ヴィクターは警察に引き渡される。トーマス殺害は解決するが、過去の資料は一部しか公表されず、エドワードの冤罪は完全には晴れない。"
+        },
+        "links": [
+          "incident-thomas-murder",
+          "incident-blackbell-case"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 10,
+        "visibility": "public"
+      },
+      {
+        "id": "ending-03",
+        "name": "END03：真実はまだ眠る",
+        "description": "犯人は特定されたが、告発状の公開は延期される。プレイヤーたちは証拠を安全な場所へ移し、世論と権力の動きを待つ。",
+        "kind": "エンディング",
+        "fields": {
+          "phase": "ending",
+          "endingType": "mixed",
+          "terminal": true,
+          "text": "犯人は特定されたが、告発状の公開は延期される。プレイヤーたちは証拠を安全な場所へ移し、世論と権力の動きを待つ。"
+        },
+        "links": [
+          "incident-thomas-murder",
+          "incident-blackbell-case"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 10,
+        "visibility": "public"
+      },
+      {
+        "id": "ending-04",
+        "name": "END04：戻された名前",
+        "description": "エドワード・ベルの告発状、病院台帳、検案記録の矛盾が公表される。彼はリッパーではなく、資金流用を告発した人物として記録し直される。",
+        "kind": "エンディング",
+        "fields": {
+          "phase": "ending",
+          "endingType": "truth",
+          "terminal": true,
+          "text": "エドワード・ベルの告発状、病院台帳、検案記録の矛盾が公表される。彼はリッパーではなく、資金流用を告発した人物として記録し直される。"
+        },
+        "links": [
+          "incident-thomas-murder",
+          "incident-blackbell-case"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 10,
+        "visibility": "public"
+      },
+      {
+        "id": "ending-05",
+        "name": "END05：沈黙の証人",
+        "description": "エレノアは情報提供者を守るため、原本の全文ではなく検証済みの事実だけを記事にする。大きな隠蔽は揺らぐが、すべての関係者が裁かれるわけではない。",
+        "kind": "エンディング",
+        "fields": {
+          "phase": "ending",
+          "endingType": "partial",
+          "terminal": true,
+          "text": "エレノアは情報提供者を守るため、原本の全文ではなく検証済みの事実だけを記事にする。大きな隠蔽は揺らぐが、すべての関係者が裁かれるわけではない。"
+        },
+        "links": [
+          "incident-thomas-murder",
+          "incident-blackbell-case"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 10,
+        "visibility": "public"
+      },
+      {
+        "id": "ending-06",
+        "name": "END06：復讐の代価",
+        "description": "アイリスは法廷を待たず、ヴィクターに復讐する道を選ぶ。彼女は姉の名を叫ぶが、証拠の連鎖は途切れ、事件の公式記録は再び歪められる。",
+        "kind": "エンディング",
+        "fields": {
+          "phase": "ending",
+          "endingType": "bad",
+          "terminal": true,
+          "text": "アイリスは法廷を待たず、ヴィクターに復讐する道を選ぶ。彼女は姉の名を叫ぶが、証拠の連鎖は途切れ、事件の公式記録は再び歪められる。"
+        },
+        "links": [
+          "incident-thomas-murder",
+          "incident-blackbell-case"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 10,
+        "visibility": "public"
+      },
+      {
+        "id": "ending-07",
+        "name": "END07：警部の告白",
+        "description": "アーサーは未登録証拠を隠していた責任を告白する。自らの職を失う可能性を受け入れ、警察記録を訂正することで、今後の捜査の土台を作る。",
+        "kind": "エンディング",
+        "fields": {
+          "phase": "ending",
+          "endingType": "confession",
+          "terminal": true,
+          "text": "アーサーは未登録証拠を隠していた責任を告白する。自らの職を失う可能性を受け入れ、警察記録を訂正することで、今後の捜査の土台を作る。"
+        },
+        "links": [
+          "incident-thomas-murder",
+          "incident-blackbell-case"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 10,
+        "visibility": "public"
+      },
+      {
+        "id": "ending-08",
+        "name": "END08：偽りのリッパー",
+        "description": "決定的な物証が無視され、サイラスが父の名誉回復を狙った黒幕として誤って告発される。ヴィクターは逃げおおせ、歴史は同じ嘘を繰り返す。",
+        "kind": "エンディング",
+        "fields": {
+          "phase": "ending",
+          "endingType": "false",
+          "terminal": true,
+          "text": "決定的な物証が無視され、サイラスが父の名誉回復を狙った黒幕として誤って告発される。ヴィクターは逃げおおせ、歴史は同じ嘘を繰り返す。"
+        },
+        "links": [
+          "incident-thomas-murder",
+          "incident-blackbell-case"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 10,
+        "visibility": "public"
+      },
+      {
+        "id": "ending-09",
+        "name": "END09：LOCKED ON",
+        "description": "ヴィクターは証拠の破棄と鍵のすり替えに成功し、霧の中へ消える。事件は再び「リッパーの仕業」として片づけられ、真実を知る者たちは標的にされる。",
+        "kind": "エンディング",
+        "fields": {
+          "phase": "ending",
+          "endingType": "bad",
+          "terminal": true,
+          "text": "ヴィクターは証拠の破棄と鍵のすり替えに成功し、霧の中へ消える。事件は再び「リッパーの仕業」として片づけられ、真実を知る者たちは標的にされる。"
+        },
+        "links": [
+          "incident-thomas-murder",
+          "incident-blackbell-case"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 10,
+        "visibility": "public"
+      },
+      {
+        "id": "ending-10",
+        "name": "END10：もう誰の名も残らない",
+        "description": "誰も公表にも告発にも踏み切らず、証拠は封印される。トーマスの死は未解決事件となり、エドワードと過去の犠牲者の名前も記録の隙間に沈む。",
+        "kind": "エンディング",
+        "fields": {
+          "phase": "ending",
+          "endingType": "secret",
+          "terminal": true,
+          "text": "誰も公表にも告発にも踏み切らず、証拠は封印される。トーマスの死は未解決事件となり、エドワードと過去の犠牲者の名前も記録の隙間に沈む。"
+        },
+        "links": [
+          "incident-thomas-murder",
+          "incident-blackbell-case"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 10,
+        "visibility": "public"
+      }
+    ],
+    "incidents": [
+      {
+        "id": "incident-thomas-murder",
+        "name": "トーマス・グレイ殺害事件",
+        "description": "1888年、ブラックベル廃駅でトーマスが黄銅製の整備工具で殴打され死亡した。ヴィクターは原本公開を止めるために殺害し、懐中時計と電信記録を偽装した。",
+        "kind": "事件",
+        "fields": {
+          "subject": "トーマス・グレイ",
+          "culprit": "character-victor-ashford",
+          "method": "ヴィクターは23時28分ごろ駅長室でトーマスと口論し、黄銅製整備工具で頭部を殴った。遺体と時計を動かし、電信キーを破損させ、送信記録を欠落させて死亡時刻を誤認させた。",
+          "trueTimeline": "22:50 サイラスが六人を招集。23:05 トーマスが原本を確認。23:18 サイラスは電信室で装置修理を開始。23:20 アーサーは駅長室で記録を調べる。23:24 ヘンリーはトーマスと短く口論。23:28 トーマスは駅長室でヴィクターと会う。23:31 ヴィクターがトーマスを殴打。23:34 ヴィクターは鍵と遺体位置を偽装。23:36 電信キーを折り、ログを抜く。23:40 ヴィクターは入口付近に戻る。23:47 時計をその時刻に止める。23:52 遺体が発見される。",
+          "falseLeads": [
+            "アイリスの拳銃による発砲",
+            "サイラスが会合を企画したこと自体を殺害の証拠とする",
+            "ヘンリーが過去の検案記録を訂正したことを現在の殺人と結びつける"
+          ],
+          "lockedTruth": "ヴィクター・アシュフォードが単独でトーマスを殺害した。サイラスは会合の企画者だが殺害犯ではない。"
+        },
+        "links": [
+          "character-thomas-gray",
+          "character-victor-ashford",
+          "item-engraved-tool",
+          "evidence-12",
+          "evidence-24",
+          "evidence-25",
+          "evidence-26"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 0,
+        "visibility": "secret"
+      },
+      {
+        "id": "incident-blackbell-case",
+        "name": "1878年ブラックベル事件と「リッパー」伝説",
+        "description": "慈善病院の資金流用を告発したエドワード・ベルは、複数の事件を単一犯の仕業とする物語に巻き込まれ、犯人として扱われた。記録は改ざんされ、記事は差し止められた。",
+        "kind": "事件",
+        "fields": {
+          "subject": "エドワード・ベルの冤罪と慈善病院の資金流用",
+          "method": "異なる犯人による犯罪、事故、誤認を「リッパー」の名で束ね、検案記録と新聞報道を操作してエドワードに罪を着せた。",
+          "trueTimeline": "1878年春 慈善病院の資金流用をエドワードが発見。1878年夏 エドワードが告発状を作成。1878年秋 新聞社が記事を差し止める。検案記録の時刻が訂正され、複数事件が同一犯と記録される。エドワードは拘束中に死亡し、公式記録では自殺とされた。1888年 トーマスが原本と複数資料を照合する。",
+          "falseLeads": [
+            "エドワードがすべての事件の犯人だった",
+            "サイラスが父の冤罪を晴らすためにトーマスを殺した",
+            "すべての事件が同一の手口だった"
+          ],
+          "lockedTruth": "エドワードは告発者であり、リッパーではない。過去の複数事件は別々の原因を持ち、権力者が単一犯の伝説を利用した。"
+        },
+        "links": [
+          "character-silas-bell",
+          "character-arthur-gray",
+          "character-henry-blackwood",
+          "item-edward-accusation",
+          "item-charity-ledger",
+          "item-unpublished-article"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 0,
+        "visibility": "secret"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "evidence-01",
+        "name": "招待状の筆跡",
+        "description": "招待状はサイラスの文体に似るが、封蝋に別の人物が触れた痕跡がある。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-01",
+          "locationId": "scene-01",
+          "content": "招待状はサイラスの文体に似るが、封蝋に別の人物が触れた痕跡がある。",
+          "investigationMethod": "scene-01で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "招集者はサイラスだが、封筒の受け渡しに別人が介在した。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-red-envelope",
+          "scene-01"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-02",
+        "name": "脅迫状の言い回し",
+        "description": "脅迫状はアシュフォード家の法務文書と同じ言い回しを含む。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-02",
+          "locationId": "scene-01",
+          "content": "脅迫状はアシュフォード家の法務文書と同じ言い回しを含む。",
+          "investigationMethod": "scene-01で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "ヴィクターの周辺がトーマスを脅していた可能性。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-signed-threat",
+          "scene-01"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-03",
+        "name": "時計の停止時刻",
+        "description": "懐中時計の針は人為的に23時47分へ合わせられている。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-03",
+          "locationId": "scene-03",
+          "content": "懐中時計の針は人為的に23時47分へ合わせられている。",
+          "investigationMethod": "scene-03で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "死亡時刻を23時47分と断定できない。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-stopped-watch",
+          "scene-03"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-04",
+        "name": "手袋の血痕",
+        "description": "血液はトーマスのもの。繊維はヴィクターのコートと一致する。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-04",
+          "locationId": "scene-03",
+          "content": "血液はトーマスのもの。繊維はヴィクターのコートと一致する。",
+          "investigationMethod": "scene-03で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "ヴィクターと現場を結びつける物証の一つ。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-bloody-glove",
+          "scene-03"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-05",
+        "name": "電信キーの破損",
+        "description": "金属の折れ目は外力によるもので、自然故障ではない。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-05",
+          "locationId": "scene-02",
+          "content": "金属の折れ目は外力によるもので、自然故障ではない。",
+          "investigationMethod": "scene-02で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "送信を妨害するための細工。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-broken-telegraph-key",
+          "scene-02"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-06",
+        "name": "欠落した送信ログ",
+        "description": "欠落部分の時刻は、トーマスが死亡したと推定される時間帯と重なる。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-06",
+          "locationId": "scene-02",
+          "content": "欠落部分の時刻は、トーマスが死亡したと推定される時間帯と重なる。",
+          "investigationMethod": "scene-02で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "電信室の記録は改ざんされている。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-transmission-fragment",
+          "scene-02"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-07",
+        "name": "鍵の擦過痕",
+        "description": "駅長室の鍵穴には複製鍵を急いで使った擦過痕がある。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-07",
+          "locationId": "scene-03",
+          "content": "駅長室の鍵穴には複製鍵を急いで使った擦過痕がある。",
+          "investigationMethod": "scene-03で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "鍵の使用者を証言だけで特定できない。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-stationmaster-key",
+          "scene-03"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-08",
+        "name": "運行記録の時刻差",
+        "description": "駅の運行記録簿は電信ログより4分進んでいる。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-08",
+          "locationId": "scene-02",
+          "content": "駅の運行記録簿は電信ログより4分進んでいる。",
+          "investigationMethod": "scene-02で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "時刻の矛盾は装置の故障ではなく人為的な調整。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-station-logbook",
+          "scene-02"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-09",
+        "name": "新聞の焼却跡",
+        "description": "焼け残った見出しはエドワードの告発記事の存在を裏付ける。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-09",
+          "locationId": "scene-05",
+          "content": "焼け残った見出しはエドワードの告発記事の存在を裏付ける。",
+          "investigationMethod": "scene-05で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "記事は存在したが、意図的に消された。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-charred-newspaper",
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-10",
+        "name": "保管箱の二重底",
+        "description": "鉄箱の二重底には原本を隠した跡と紙の繊維が残る。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-10",
+          "locationId": "scene-06",
+          "content": "鉄箱の二重底には原本を隠した跡と紙の繊維が残る。",
+          "investigationMethod": "scene-06で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "原本は会合直前まで安全に隠されていた。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-iron-box",
+          "scene-06"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-11",
+        "name": "鍵束の刻印",
+        "description": "旧電信局の鍵は、現在の駅の地下通路に通じる扉と一致する。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-11",
+          "locationId": "scene-05",
+          "content": "旧電信局の鍵は、現在の駅の地下通路に通じる扉と一致する。",
+          "investigationMethod": "scene-05で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "地下通路を通れる人物は限られる。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-old-key-ring",
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-12",
+        "name": "工具の打撃痕",
+        "description": "工具の先端形状は遺体頭部の損傷と一致する。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-12",
+          "locationId": "scene-03",
+          "content": "工具の先端形状は遺体頭部の損傷と一致する。",
+          "investigationMethod": "scene-03で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "凶器は黄銅製の整備工具である可能性が高い。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-engraved-tool",
+          "scene-03"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-13",
+        "name": "電源切替の不一致",
+        "description": "電源切替レバーの位置と記録簿の記載が一致しない。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-13",
+          "locationId": "scene-02",
+          "content": "電源切替レバーの位置と記録簿の記載が一致しない。",
+          "investigationMethod": "scene-02で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "送信を止めた時刻が意図的に隠されている。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-power-lever",
+          "scene-02"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-14",
+        "name": "紙片の繊維一致",
+        "description": "排水路の紙片は暗号化された送信票と同じ紙質。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-14",
+          "locationId": "scene-05",
+          "content": "排水路の紙片は暗号化された送信票と同じ紙質。",
+          "investigationMethod": "scene-05で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "送信票は破棄されかけたが完全には失われていない。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-wet-paper-fragment",
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-15",
+        "name": "手帳の筆跡比較",
+        "description": "手帳には複数の筆跡があり、事件ごとに異なる記録者がいる。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-15",
+          "locationId": "scene-05",
+          "content": "手帳には複数の筆跡があり、事件ごとに異なる記録者がいる。",
+          "investigationMethod": "scene-05で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "すべての事件を一人の連続殺人犯に帰する根拠は弱い。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-black-leather-notebook",
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-16",
+        "name": "非常口の鍵の石粉",
+        "description": "鍵の溝に地下通路の石粉が付着している。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-16",
+          "locationId": "scene-05",
+          "content": "鍵の溝に地下通路の石粉が付着している。",
+          "investigationMethod": "scene-05で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "誰かが地下通路を通って移動した。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-emergency-exit-key",
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-17",
+        "name": "掲載差し止めの校正刷り",
+        "description": "編集部の指示でエドワードの告発記事が掲載されなかった。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-17",
+          "locationId": "scene-05",
+          "content": "編集部の指示でエドワードの告発記事が掲載されなかった。",
+          "investigationMethod": "scene-05で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "報道機関も隠蔽に加担した。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-unpublished-article",
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-18",
+        "name": "慈善病院の資金移動",
+        "description": "台帳は寄付金がアシュフォード家の関連口座へ移されたことを示す。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-18",
+          "locationId": "scene-05",
+          "content": "台帳は寄付金がアシュフォード家の関連口座へ移されたことを示す。",
+          "investigationMethod": "scene-05で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "過去の動機は資金流用とその告発の封じ込め。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-charity-ledger",
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-19",
+        "name": "未登録記録の空白",
+        "description": "警察の正式記録には、トーマスが提出した現場メモが含まれていない。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-19",
+          "locationId": "scene-03",
+          "content": "警察の正式記録には、トーマスが提出した現場メモが含まれていない。",
+          "investigationMethod": "scene-03で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "アーサーは記録の保管・登録について説明する必要がある。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-unregistered-police-record",
+          "scene-03"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-20",
+        "name": "検案時刻の訂正",
+        "description": "検案書の時刻が後から訂正され、訂正理由の欄が空白になっている。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-20",
+          "locationId": "scene-05",
+          "content": "検案書の時刻が後から訂正され、訂正理由の欄が空白になっている。",
+          "investigationMethod": "scene-05で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "過去の死因調査も不正確だった可能性。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-medical-record",
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-21",
+        "name": "旧暗号表との一致",
+        "description": "送信票の符号は旧電信暗号表で正しく復元できる。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-21",
+          "locationId": "scene-02",
+          "content": "送信票の符号は旧電信暗号表で正しく復元できる。",
+          "investigationMethod": "scene-02で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "トーマスは原本を複数の公的機関へ送ろうとしていた。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-old-codebook",
+          "scene-02"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-22",
+        "name": "犠牲者の手紙",
+        "description": "アイリスの姉は「同じリッパーではない」と書き、異なる服装や手口を記録している。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-22",
+          "locationId": "scene-05",
+          "content": "アイリスの姉は「同じリッパーではない」と書き、異なる服装や手口を記録している。",
+          "investigationMethod": "scene-05で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "被害者の証言は単一犯説に反する。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-victim-letter",
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-23",
+        "name": "告発状の署名",
+        "description": "エドワードの署名は当時の電信勤務簿の署名と一致する。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-23",
+          "locationId": "scene-06",
+          "content": "エドワードの署名は当時の電信勤務簿の署名と一致する。",
+          "investigationMethod": "scene-06で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "告発状は後世の偽造ではない。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-edward-accusation",
+          "scene-06"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-24",
+        "name": "トーマスの予定メモ",
+        "description": "名刺裏のメモは23時28分にヴィクターと会う予定を示す。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-24",
+          "locationId": "scene-03",
+          "content": "名刺裏のメモは23時28分にヴィクターと会う予定を示す。",
+          "investigationMethod": "scene-03で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "ヴィクターは被害者との接触を否定できない。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-thomas-card",
+          "scene-03"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-25",
+        "name": "黒い繊維の一致",
+        "description": "地下通路の繊維とヴィクターのコート裏地が一致する。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-25",
+          "locationId": "scene-05",
+          "content": "地下通路の繊維とヴィクターのコート裏地が一致する。",
+          "investigationMethod": "scene-05で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "ヴィクターの地下通路利用を裏付ける。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-black-fibers",
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-26",
+        "name": "靴底の石粉",
+        "description": "ヴィクターの靴底に地下通路特有の石粉が付着している。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-26",
+          "locationId": "scene-05",
+          "content": "ヴィクターの靴底に地下通路特有の石粉が付着している。",
+          "investigationMethod": "scene-05で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "入口付近にいたというアリバイと矛盾する。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-stone-dust",
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-27",
+        "name": "予備電池の交換記録",
+        "description": "交換記録にヴィクターの立ち入り時刻が残っている。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-27",
+          "locationId": "scene-02",
+          "content": "交換記録にヴィクターの立ち入り時刻が残っている。",
+          "investigationMethod": "scene-02で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "ヴィクターは送信装置に接触できた。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-spare-battery",
+          "scene-02"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-28",
+        "name": "暗号票の宛先",
+        "description": "宛先は新聞社だけではなく、裁判所と警察監察部を含む。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-28",
+          "locationId": "scene-06",
+          "content": "宛先は新聞社だけではなく、裁判所と警察監察部を含む。",
+          "investigationMethod": "scene-06で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "トーマスの目的は一媒体への独占公開ではなかった。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-encrypted-slip",
+          "scene-06"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-29",
+        "name": "未使用の護身用拳銃",
+        "description": "アイリスの拳銃は未発射で、弾丸もすべて残っている。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-29",
+          "locationId": "scene-04",
+          "content": "アイリスの拳銃は未発射で、弾丸もすべて残っている。",
+          "investigationMethod": "scene-04で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "銃声の証言を殺害手段の証拠にしてはならない。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-iris-pistol",
+          "scene-04"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-30",
+        "name": "最終封筒の封印",
+        "description": "封筒は開封されておらず、原本を送る決断はまだ行われていない。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-30",
+          "locationId": "scene-08",
+          "content": "封筒は開封されておらず、原本を送る決断はまだ行われていない。",
+          "investigationMethod": "scene-08で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "最終的な公開判断はプレイヤーに委ねられる。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-final-envelope",
+          "scene-08"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-31",
+        "name": "ヴィクターの移動経路",
+        "description": "駅長室の床と地下通路の泥が同じ靴底模様を示す。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-31",
+          "locationId": "scene-05",
+          "content": "駅長室の床と地下通路の泥が同じ靴底模様を示す。",
+          "investigationMethod": "scene-05で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "ヴィクターは現場と地下通路を移動した。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-stone-dust",
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-32",
+        "name": "鍵の移動時刻",
+        "description": "鍵束の保管記録が23時前後に一度途切れている。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-32",
+          "locationId": "scene-05",
+          "content": "鍵束の保管記録が23時前後に一度途切れている。",
+          "investigationMethod": "scene-05で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "犯行前後に鍵が持ち出された。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-old-key-ring",
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-33",
+        "name": "血痕と足跡の順序",
+        "description": "血痕の飛散と足跡の重なりは、殴打後に遺体が少し移動したことを示す。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-33",
+          "locationId": "scene-03",
+          "content": "血痕の飛散と足跡の重なりは、殴打後に遺体が少し移動したことを示す。",
+          "investigationMethod": "scene-03で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "時計と遺体位置は犯行後に偽装された。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-bloody-glove",
+          "scene-03"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-34",
+        "name": "トーマスの最後の約束",
+        "description": "トーマスは「父の名だけでなく、名前を奪われた人々を残す」と記していた。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-34",
+          "locationId": "scene-06",
+          "content": "トーマスは「父の名だけでなく、名前を奪われた人々を残す」と記していた。",
+          "investigationMethod": "scene-06で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "真相の公表は一人の名誉回復だけでなく犠牲者の記録にも関わる。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-thomas-card",
+          "scene-06"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-35",
+        "name": "エドワードの無実を示す照合",
+        "description": "勤務簿、署名、電信記録は、エドワードが告発状を書いた時刻に別地点にいたという主張と整合する。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-35",
+          "locationId": "scene-06",
+          "content": "勤務簿、署名、電信記録は、エドワードが告発状を書いた時刻に別地点にいたという主張と整合する。",
+          "investigationMethod": "scene-06で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "エドワードが「リッパー」であったという公式結論は崩れる。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-edward-accusation",
+          "scene-06"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "evidence-36",
+        "name": "二つのリッパー像",
+        "description": "過去の記録、異なる手口、資金流用、現在の物証を総合すると、「リッパー」は複数の事件を束ねた呼称だった。",
+        "kind": "証拠",
+        "fields": {
+          "clueCode": "EVIDENCE-36",
+          "locationId": "scene-07",
+          "content": "過去の記録、異なる手口、資金流用、現在の物証を総合すると、「リッパー」は複数の事件を束ねた呼称だった。",
+          "investigationMethod": "scene-07で関連資料を確認する。",
+          "discoveryPhase": "investigation",
+          "interpretation": "過去の事件の一部は別々の犯人・事故・誤認であり、トーマス殺害はヴィクターの単独犯行。",
+          "canPublish": true,
+          "canDestroy": false,
+          "relatedQuestions": [
+            "character-victor-ashford",
+            "character-silas-bell",
+            "character-arthur-gray"
+          ]
+        },
+        "links": [
+          "item-black-leather-notebook",
+          "scene-07"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      }
+    ],
+    "items": [
+      {
+        "id": "item-red-envelope",
+        "name": "赤い封筒",
+        "description": "会合の招待状が入っていた封筒。筆跡はサイラスのものに似るが、封蝋には別人の指紋が残る。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "文書",
+          "usableAt": [
+            "scene-01"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-01"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-signed-threat",
+        "name": "署名のない脅迫状",
+        "description": "トーマスに「原本を送れば家族の名も消える」と警告している。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "文書",
+          "usableAt": [
+            "scene-01"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-01"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-stopped-watch",
+        "name": "止まった懐中時計",
+        "description": "23時47分を示す。破損は打撃によるものではなく、後から針を止めた痕跡がある。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "物証",
+          "usableAt": [
+            "scene-03"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-03"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-bloody-glove",
+        "name": "血のついた手袋",
+        "description": "血液と黒い繊維が付着している。サイズはヴィクターの手袋と一致するが、単独では決定打にならない。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "物証",
+          "usableAt": [
+            "scene-03"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-03"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-broken-telegraph-key",
+        "name": "折れた電信キー",
+        "description": "金属部が外側から折られており、自然故障ではない。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "機器",
+          "usableAt": [
+            "scene-02"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-02"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-transmission-fragment",
+        "name": "送信記録の断片",
+        "description": "送信先コードと時刻の一部が残っている。欠落部分は別紙の暗号票と照合できる。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "記録",
+          "usableAt": [
+            "scene-02"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-02"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-stationmaster-key",
+        "name": "駅長室の鍵",
+        "description": "鍵穴の新しい擦過痕。直近で複製鍵が使われた可能性がある。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "鍵",
+          "usableAt": [
+            "scene-03"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-03"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-station-logbook",
+        "name": "駅の運行記録簿",
+        "description": "記録された時刻と電信ログの時刻が数分ずれている。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "記録",
+          "usableAt": [
+            "scene-02"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-02"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-charred-newspaper",
+        "name": "焼け残った新聞",
+        "description": "1878年の告発記事の見出し部分だけが残る。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "文書",
+          "usableAt": [
+            "scene-05"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-iron-box",
+        "name": "鉄製の保管箱",
+        "description": "二重底の内側に薄い紙束を隠せる空間がある。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "容器",
+          "usableAt": [
+            "scene-06"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-06"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-old-key-ring",
+        "name": "古い鍵束",
+        "description": "慈善病院と旧電信局の刻印がある鍵が混ざっている。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "鍵",
+          "usableAt": [
+            "scene-05"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-engraved-tool",
+        "name": "黄銅製の整備工具",
+        "description": "先端に新しい血痕と、駅の機械室にある石粉が付着している。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "凶器候補",
+          "usableAt": [
+            "scene-03"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-03"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-power-lever",
+        "name": "電源切替レバー",
+        "description": "切替位置とログの記録が一致しない。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "機器",
+          "usableAt": [
+            "scene-02"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-02"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-wet-paper-fragment",
+        "name": "濡れた紙片",
+        "description": "地下排水路から見つかった紙。暗号票の一部と繊維が一致する。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "文書",
+          "usableAt": [
+            "scene-05"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-black-leather-notebook",
+        "name": "黒革の手帳",
+        "description": "複数の事件の時刻と犯行手口が別々の筆跡で記されている。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "記録",
+          "usableAt": [
+            "scene-05"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-emergency-exit-key",
+        "name": "非常口の鍵",
+        "description": "鍵の表面に新しい石粉が付いている。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "鍵",
+          "usableAt": [
+            "scene-05"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-unpublished-article",
+        "name": "未掲載記事の校正刷り",
+        "description": "新聞社がエドワードの告発状を掲載しないよう指示されたことを示す。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "文書",
+          "usableAt": [
+            "scene-05"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-charity-ledger",
+        "name": "慈善病院の会計台帳",
+        "description": "寄付金の一部がアシュフォード家関連の口座へ移されている。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "記録",
+          "usableAt": [
+            "scene-05"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-unregistered-police-record",
+        "name": "未登録の警察記録",
+        "description": "アーサーが保管していた、トーマスから預かった現場メモ。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "記録",
+          "usableAt": [
+            "scene-03"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-03"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-medical-record",
+        "name": "医療検案記録",
+        "description": "死亡時刻の訂正跡があり、当時の担当医の署名が残る。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "記録",
+          "usableAt": [
+            "scene-05"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-old-codebook",
+        "name": "旧電信暗号表",
+        "description": "送信記録の宛先を復元するための暗号表。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "記録",
+          "usableAt": [
+            "scene-02"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-02"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-victim-letter",
+        "name": "犠牲者の手紙",
+        "description": "アイリスの姉が残した手紙。「同じリッパーではない」と記される。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "手紙",
+          "usableAt": [
+            "scene-05"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-edward-accusation",
+        "name": "エドワードの原本告発状",
+        "description": "資金流用と検案記録の改ざんを告発した原本。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "重要文書",
+          "usableAt": [
+            "scene-06"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-06"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-thomas-card",
+        "name": "トーマスの名刺",
+        "description": "裏面に「23:28、駅長室。ヴィクターに原本を見せる」と走り書きがある。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "文書",
+          "usableAt": [
+            "scene-03"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-03"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-black-fibers",
+        "name": "黒い布繊維",
+        "description": "地下通路の釘と手袋から採取された繊維。ヴィクターのコートの裏地と一致する。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "物証",
+          "usableAt": [
+            "scene-05"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-stone-dust",
+        "name": "靴底の石粉",
+        "description": "機械室と地下通路にのみ多く見られる石粉。入口付近にいたという証言と矛盾する。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "物証",
+          "usableAt": [
+            "scene-05"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-05"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-spare-battery",
+        "name": "予備電池の交換記録",
+        "description": "ヴィクターが管理室の許可なしに電信室へ入った時刻が残る。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "記録",
+          "usableAt": [
+            "scene-02"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-02"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-encrypted-slip",
+        "name": "暗号化された送信票",
+        "description": "エドワードの原本を新聞社ではなく複数の公的機関へ送る予定だったことがわかる。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "文書",
+          "usableAt": [
+            "scene-06"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-06"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-iris-pistol",
+        "name": "アイリスの護身用拳銃",
+        "description": "弾倉は満杯で、発射痕もない。殺害に使われた銃ではない。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "所持品",
+          "usableAt": [
+            "scene-04"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-04"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "item-final-envelope",
+        "name": "最終告発用の封筒",
+        "description": "原本を送る宛先と、公開範囲を決めるための空欄がある。",
+        "kind": "アイテム",
+        "fields": {
+          "category": "文書",
+          "usableAt": [
+            "scene-08"
+          ],
+          "effect": "調査・証言照合に使用する。発見後は証拠一覧から再確認できる。"
+        },
+        "links": [
+          "scene-08"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      }
+    ],
+    "events": [
+      {
+        "id": "event-start",
+        "name": "会合開始",
+        "description": "六人が廃駅へ集まり、トーマスの遺体が発見される。",
+        "kind": "イベント",
+        "fields": {
+          "trigger": "game_start",
+          "effects": [
+            "全プレイヤーに公開プロフィールを提示する",
+            "scene-01を開始する"
+          ],
+          "text": "霧雨の廃駅。会合の目的は、1878年の記録を公開することだった。だが、トーマスはすでに死んでいた。"
+        },
+        "links": [
+          "scene-01"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "event-first-investigation",
+        "name": "第一調査の解放",
+        "description": "電信室、遺体、証言の三つの入口から調査を始める。",
+        "kind": "イベント",
+        "fields": {
+          "trigger": "scene_enter",
+          "sceneId": "scene-01",
+          "effects": [
+            "route_telegraph、route_body、route_testimonyの選択を許可する"
+          ],
+          "text": "どの調査から始めても、別ルートで主要な証拠に到達できる。"
+        },
+        "links": [
+          "scene-02",
+          "scene-03",
+          "scene-04"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "event-historical-reveal",
+        "name": "原本の照合",
+        "description": "告発状と複数記録がそろった場合、エドワードの冤罪に関する推理を提示する。",
+        "kind": "イベント",
+        "fields": {
+          "trigger": "scene_enter",
+          "sceneId": "scene-06",
+          "effects": [
+            "original_foundを記録する",
+            "過去の事件と現在の殺人を別々に扱う"
+          ],
+          "text": "原本は資金流用を告発していた。記録の矛盾は、エドワードを犯人にするための後付けだった。"
+        },
+        "links": [
+          "scene-06",
+          "incident-blackbell-case"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "event-final-choice",
+        "name": "最終判断",
+        "description": "プレイヤーが告発・公開・保留・復讐・沈黙のいずれかを選ぶ。",
+        "kind": "イベント",
+        "fields": {
+          "trigger": "scene_enter",
+          "sceneId": "scene-08",
+          "effects": [
+            "全10エンディングの選択肢を表示する"
+          ],
+          "text": "真実を知ることと、公表することは同じではない。誰の名を残すかを決める。"
+        },
+        "links": [
+          "scene-08"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule-investigation",
+        "name": "調査ルール",
+        "description": "各調査シーンで資料を確認し、発見した証拠を共有できる。",
+        "kind": "ルール",
+        "fields": {
+          "actionsPerInvestigationPhase": 2,
+          "locationSelection": "ブラックベル廃駅、地下通路と機械区画、旧市街の記録マップの18地点から調査場所を選択する。",
+          "duplicateDiscovery": "同じ証拠は重複取得せず、証拠一覧から再確認する。",
+          "privateDiscovery": "プレイヤーは発見した情報を共有してよい。"
+        },
+        "links": [],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "rule-two-mysteries",
+        "name": "二重推理ルール",
+        "description": "現在のトーマス殺害と1878年のリッパー事件を別々に推理する。",
+        "kind": "ルール",
+        "fields": {
+          "principle": "現在の犯人を特定しても過去の事件の全容が自動的に解決するわけではない。",
+          "requiredQuestions": [
+            "トーマスを殺害したのは誰か",
+            "どの物証が死亡時刻偽装を示すか",
+            "エドワードの告発状は何を証明するか",
+            "「リッパー」が単一犯ではない根拠は何か"
+          ],
+          "falseAccusation": "サイラスが会合を企画した事実だけでは殺人犯と断定できない。"
+        },
+        "links": [
+          "incident-thomas-murder",
+          "incident-blackbell-case"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      },
+      {
+        "id": "rule-ending",
+        "name": "エンディング判定",
+        "description": "最終シーンの選択肢は必ず固有のエンディングシーンへ遷移する。",
+        "kind": "ルール",
+        "fields": {
+          "endingSelection": "scene-08の10選択肢から一つを選び、同じIDの終端シーンへ遷移する。",
+          "terminalScenes": [
+            "ending-01",
+            "ending-02",
+            "ending-03",
+            "ending-04",
+            "ending-05",
+            "ending-06",
+            "ending-07",
+            "ending-08",
+            "ending-09",
+            "ending-10"
+          ],
+          "note": "条件式による自動判定ではなく、プレイヤーの最終選択による明示的な分岐として実装する。"
+        },
+        "links": [
+          "scene-08",
+          "ending-01",
+          "ending-02",
+          "ending-03",
+          "ending-04",
+          "ending-05",
+          "ending-06",
+          "ending-07",
+          "ending-08",
+          "ending-09",
+          "ending-10"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public"
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-record-01",
+        "name": "END01：最後の標的",
+        "description": "トーマス殺害犯ヴィクターを特定し、物証を添えて告発。エドワードの原本と被害者名簿も公開され、過去と現在の二つの事件が区別されて記録される。",
+        "kind": "エンディング",
+        "fields": {
+          "text": "トーマス殺害犯ヴィクターを特定し、物証を添えて告発。エドワードの原本と被害者名簿も公開され、過去と現在の二つの事件が区別されて記録される。",
+          "type": "true",
+          "conditionNote": "最終選択シーンscene-08で「ヴィクターの犯行を告発し、原本と被害者記録を公開する。」を選択すると到達する。",
+          "sceneId": "ending-01"
+        },
+        "links": [
+          "ending-01",
+          "scene-08"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 10,
+        "visibility": "public"
+      },
+      {
+        "id": "ending-record-02",
+        "name": "END02：霧の中の正義",
+        "description": "ヴィクターは警察に引き渡される。トーマス殺害は解決するが、過去の資料は一部しか公表されず、エドワードの冤罪は完全には晴れない。",
+        "kind": "エンディング",
+        "fields": {
+          "text": "ヴィクターは警察に引き渡される。トーマス殺害は解決するが、過去の資料は一部しか公表されず、エドワードの冤罪は完全には晴れない。",
+          "type": "good",
+          "conditionNote": "最終選択シーンscene-08で「ヴィクターを警察に引き渡すが、過去の原本は保留する。」を選択すると到達する。",
+          "sceneId": "ending-02"
+        },
+        "links": [
+          "ending-02",
+          "scene-08"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 10,
+        "visibility": "public"
+      },
+      {
+        "id": "ending-record-03",
+        "name": "END03：真実はまだ眠る",
+        "description": "犯人は特定されたが、告発状の公開は延期される。プレイヤーたちは証拠を安全な場所へ移し、世論と権力の動きを待つ。",
+        "kind": "エンディング",
+        "fields": {
+          "text": "犯人は特定されたが、告発状の公開は延期される。プレイヤーたちは証拠を安全な場所へ移し、世論と権力の動きを待つ。",
+          "type": "mixed",
+          "conditionNote": "最終選択シーンscene-08で「犯人の正体を明らかにしつつ、原本を非公開にする。」を選択すると到達する。",
+          "sceneId": "ending-03"
+        },
+        "links": [
+          "ending-03",
+          "scene-08"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 10,
+        "visibility": "public"
+      },
+      {
+        "id": "ending-record-04",
+        "name": "END04：戻された名前",
+        "description": "エドワード・ベルの告発状、病院台帳、検案記録の矛盾が公表される。彼はリッパーではなく、資金流用を告発した人物として記録し直される。",
+        "kind": "エンディング",
+        "fields": {
+          "text": "エドワード・ベルの告発状、病院台帳、検案記録の矛盾が公表される。彼はリッパーではなく、資金流用を告発した人物として記録し直される。",
+          "type": "truth",
+          "conditionNote": "最終選択シーンscene-08で「歴史的な証拠を公開し、エドワードの名誉回復を優先する。」を選択すると到達する。",
+          "sceneId": "ending-04"
+        },
+        "links": [
+          "ending-04",
+          "scene-08"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 10,
+        "visibility": "public"
+      },
+      {
+        "id": "ending-record-05",
+        "name": "END05：沈黙の証人",
+        "description": "エレノアは情報提供者を守るため、原本の全文ではなく検証済みの事実だけを記事にする。大きな隠蔽は揺らぐが、すべての関係者が裁かれるわけではない。",
+        "kind": "エンディング",
+        "fields": {
+          "text": "エレノアは情報提供者を守るため、原本の全文ではなく検証済みの事実だけを記事にする。大きな隠蔽は揺らぐが、すべての関係者が裁かれるわけではない。",
+          "type": "partial",
+          "conditionNote": "最終選択シーンscene-08で「情報源を保護し、確認できた範囲だけを公表する。」を選択すると到達する。",
+          "sceneId": "ending-05"
+        },
+        "links": [
+          "ending-05",
+          "scene-08"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 10,
+        "visibility": "public"
+      },
+      {
+        "id": "ending-record-06",
+        "name": "END06：復讐の代価",
+        "description": "アイリスは法廷を待たず、ヴィクターに復讐する道を選ぶ。彼女は姉の名を叫ぶが、証拠の連鎖は途切れ、事件の公式記録は再び歪められる。",
+        "kind": "エンディング",
+        "fields": {
+          "text": "アイリスは法廷を待たず、ヴィクターに復讐する道を選ぶ。彼女は姉の名を叫ぶが、証拠の連鎖は途切れ、事件の公式記録は再び歪められる。",
+          "type": "bad",
+          "conditionNote": "最終選択シーンscene-08で「復讐を選び、法的な告発を放棄する。」を選択すると到達する。",
+          "sceneId": "ending-06"
+        },
+        "links": [
+          "ending-06",
+          "scene-08"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 10,
+        "visibility": "public"
+      },
+      {
+        "id": "ending-record-07",
+        "name": "END07：警部の告白",
+        "description": "アーサーは未登録証拠を隠していた責任を告白する。自らの職を失う可能性を受け入れ、警察記録を訂正することで、今後の捜査の土台を作る。",
+        "kind": "エンディング",
+        "fields": {
+          "text": "アーサーは未登録証拠を隠していた責任を告白する。自らの職を失う可能性を受け入れ、警察記録を訂正することで、今後の捜査の土台を作る。",
+          "type": "confession",
+          "conditionNote": "最終選択シーンscene-08で「アーサーが未登録証拠と記録隠蔽を告白する。」を選択すると到達する。",
+          "sceneId": "ending-07"
+        },
+        "links": [
+          "ending-07",
+          "scene-08"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 10,
+        "visibility": "public"
+      },
+      {
+        "id": "ending-record-08",
+        "name": "END08：偽りのリッパー",
+        "description": "決定的な物証が無視され、サイラスが父の名誉回復を狙った黒幕として誤って告発される。ヴィクターは逃げおおせ、歴史は同じ嘘を繰り返す。",
+        "kind": "エンディング",
+        "fields": {
+          "text": "決定的な物証が無視され、サイラスが父の名誉回復を狙った黒幕として誤って告発される。ヴィクターは逃げおおせ、歴史は同じ嘘を繰り返す。",
+          "type": "false",
+          "conditionNote": "最終選択シーンscene-08で「サイラスを現在の殺人犯と誤認して告発する。」を選択すると到達する。",
+          "sceneId": "ending-08"
+        },
+        "links": [
+          "ending-08",
+          "scene-08"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 10,
+        "visibility": "public"
+      },
+      {
+        "id": "ending-record-09",
+        "name": "END09：LOCKED ON",
+        "description": "ヴィクターは証拠の破棄と鍵のすり替えに成功し、霧の中へ消える。事件は再び「リッパーの仕業」として片づけられ、真実を知る者たちは標的にされる。",
+        "kind": "エンディング",
+        "fields": {
+          "text": "ヴィクターは証拠の破棄と鍵のすり替えに成功し、霧の中へ消える。事件は再び「リッパーの仕業」として片づけられ、真実を知る者たちは標的にされる。",
+          "type": "bad",
+          "conditionNote": "最終選択シーンscene-08で「原本を破棄し、ヴィクターの逃亡を許す。」を選択すると到達する。",
+          "sceneId": "ending-09"
+        },
+        "links": [
+          "ending-09",
+          "scene-08"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 10,
+        "visibility": "public"
+      },
+      {
+        "id": "ending-record-10",
+        "name": "END10：もう誰の名も残らない",
+        "description": "誰も公表にも告発にも踏み切らず、証拠は封印される。トーマスの死は未解決事件となり、エドワードと過去の犠牲者の名前も記録の隙間に沈む。",
+        "kind": "エンディング",
+        "fields": {
+          "text": "誰も公表にも告発にも踏み切らず、証拠は封印される。トーマスの死は未解決事件となり、エドワードと過去の犠牲者の名前も記録の隙間に沈む。",
+          "type": "secret",
+          "conditionNote": "最終選択シーンscene-08で「全員が沈黙し、証拠を封印する。」を選択すると到達する。",
+          "sceneId": "ending-10"
+        },
+        "links": [
+          "ending-10",
+          "scene-08"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 10,
+        "visibility": "public"
+      }
+    ],
+    "maps": [
+      {
+        "id": "map-blackbell-station",
+        "name": "ブラックベル廃駅",
+        "floor": "地上階・駅舎",
+        "backgroundId": "",
+        "points": [
+          {
+            "id": "A01",
+            "name": "正面入口",
+            "description": "外套や靴の泥を比較できる。",
+            "kind": "調査場所",
+            "x": 12,
+            "y": 18,
+            "links": [
+              "item-red-envelope"
+            ],
+            "assetIds": [],
+            "actions": []
+          },
+          {
+            "id": "A02",
+            "name": "待合室",
+            "description": "証言が食い違った場所。",
+            "kind": "調査場所",
+            "x": 48,
+            "y": 18,
+            "links": [
+              "item-signed-threat"
+            ],
+            "assetIds": [],
+            "actions": []
+          },
+          {
+            "id": "A03",
+            "name": "電信室",
+            "description": "電信キーと送信記録が残る。",
+            "kind": "調査場所",
+            "x": 82,
+            "y": 18,
+            "links": [
+              "item-broken-telegraph-key",
+              "item-transmission-fragment",
+              "item-station-logbook"
+            ],
+            "assetIds": [],
+            "actions": []
+          },
+          {
+            "id": "A04",
+            "name": "駅長室",
+            "description": "鍵と運行記録の保管場所。",
+            "kind": "調査場所",
+            "x": 12,
+            "y": 72,
+            "links": [
+              "item-stationmaster-key",
+              "item-unregistered-police-record"
+            ],
+            "assetIds": [],
+            "actions": []
+          },
+          {
+            "id": "A05",
+            "name": "物置",
+            "description": "整備工具や古い鍵が保管される。",
+            "kind": "調査場所",
+            "x": 48,
+            "y": 72,
+            "links": [
+              "item-engraved-tool",
+              "item-old-key-ring"
+            ],
+            "assetIds": [],
+            "actions": []
+          },
+          {
+            "id": "A06",
+            "name": "線路脇の遺体発見地点",
+            "description": "トーマスが発見された場所。",
+            "kind": "調査場所",
+            "x": 82,
+            "y": 72,
+            "links": [
+              "item-stopped-watch",
+              "item-bloody-glove",
+              "item-thomas-card"
+            ],
+            "assetIds": [],
+            "actions": []
+          }
+        ],
+        "connections": [
+          {
+            "id": "map-blackbell-station-connection-01",
+            "source": "A01",
+            "target": "A02",
+            "label": "正面入口—待合室",
+            "bidirectional": true,
+            "actions": []
+          },
+          {
+            "id": "map-blackbell-station-connection-02",
+            "source": "A02",
+            "target": "A03",
+            "label": "待合室—電信室",
+            "bidirectional": true,
+            "actions": []
+          },
+          {
+            "id": "map-blackbell-station-connection-03",
+            "source": "A03",
+            "target": "A04",
+            "label": "電信室—駅長室",
+            "bidirectional": true,
+            "actions": []
+          },
+          {
+            "id": "map-blackbell-station-connection-04",
+            "source": "A04",
+            "target": "A05",
+            "label": "駅長室—物置",
+            "bidirectional": true,
+            "actions": []
+          },
+          {
+            "id": "map-blackbell-station-connection-05",
+            "source": "A05",
+            "target": "A06",
+            "label": "物置—線路脇の遺体発見地点",
+            "bidirectional": true,
+            "actions": []
+          },
+          {
+            "id": "map-blackbell-station-connection-06",
+            "source": "A01",
+            "target": "A04",
+            "label": "階段・通路で移動",
+            "bidirectional": true,
+            "actions": []
+          }
+        ]
+      },
+      {
+        "id": "map-underground",
+        "name": "地下通路と機械区画",
+        "floor": "地下階・排水路",
+        "backgroundId": "",
+        "points": [
+          {
+            "id": "B01",
+            "name": "地下階段",
+            "description": "駅舎から地下へ降りる。",
+            "kind": "調査場所",
+            "x": 12,
+            "y": 18,
+            "links": [
+              "item-stone-dust"
+            ],
+            "assetIds": [],
+            "actions": []
+          },
+          {
+            "id": "B02",
+            "name": "保守通路",
+            "description": "黒い繊維と靴跡が残る。",
+            "kind": "調査場所",
+            "x": 48,
+            "y": 18,
+            "links": [
+              "item-black-fibers"
+            ],
+            "assetIds": [],
+            "actions": []
+          },
+          {
+            "id": "B03",
+            "name": "機械室",
+            "description": "電源切替と工具の保管場所。",
+            "kind": "調査場所",
+            "x": 82,
+            "y": 18,
+            "links": [
+              "item-power-lever",
+              "item-engraved-tool"
+            ],
+            "assetIds": [],
+            "actions": []
+          },
+          {
+            "id": "B04",
+            "name": "排水路",
+            "description": "濡れた紙片が流れ着いている。",
+            "kind": "調査場所",
+            "x": 12,
+            "y": 72,
+            "links": [
+              "item-wet-paper-fragment"
+            ],
+            "assetIds": [],
+            "actions": []
+          },
+          {
+            "id": "B05",
+            "name": "隠し保管庫",
+            "description": "鉄箱と告発状が隠されていた。",
+            "kind": "調査場所",
+            "x": 48,
+            "y": 72,
+            "links": [
+              "item-iron-box",
+              "item-edward-accusation"
+            ],
+            "assetIds": [],
+            "actions": []
+          },
+          {
+            "id": "B06",
+            "name": "非常口",
+            "description": "地上へ抜ける鍵付き出口。",
+            "kind": "調査場所",
+            "x": 82,
+            "y": 72,
+            "links": [
+              "item-emergency-exit-key"
+            ],
+            "assetIds": [],
+            "actions": []
+          }
+        ],
+        "connections": [
+          {
+            "id": "map-underground-connection-01",
+            "source": "B01",
+            "target": "B02",
+            "label": "地下階段—保守通路",
+            "bidirectional": true,
+            "actions": []
+          },
+          {
+            "id": "map-underground-connection-02",
+            "source": "B02",
+            "target": "B03",
+            "label": "保守通路—機械室",
+            "bidirectional": true,
+            "actions": []
+          },
+          {
+            "id": "map-underground-connection-03",
+            "source": "B03",
+            "target": "B04",
+            "label": "機械室—排水路",
+            "bidirectional": true,
+            "actions": []
+          },
+          {
+            "id": "map-underground-connection-04",
+            "source": "B04",
+            "target": "B05",
+            "label": "排水路—隠し保管庫",
+            "bidirectional": true,
+            "actions": []
+          },
+          {
+            "id": "map-underground-connection-05",
+            "source": "B05",
+            "target": "B06",
+            "label": "隠し保管庫—非常口",
+            "bidirectional": true,
+            "actions": []
+          },
+          {
+            "id": "map-underground-connection-06",
+            "source": "B01",
+            "target": "B04",
+            "label": "階段・通路で移動",
+            "bidirectional": true,
+            "actions": []
+          }
+        ]
+      },
+      {
+        "id": "map-old-town-records",
+        "name": "旧市街の記録マップ",
+        "floor": "資料照合地点",
+        "backgroundId": "",
+        "points": [
+          {
+            "id": "C01",
+            "name": "新聞社資料庫",
+            "description": "未掲載記事と焼け残った新聞。",
+            "kind": "調査場所",
+            "x": 12,
+            "y": 18,
+            "links": [
+              "item-charred-newspaper",
+              "item-unpublished-article"
+            ],
+            "assetIds": [],
+            "actions": []
+          },
+          {
+            "id": "C02",
+            "name": "慈善病院の会計室",
+            "description": "資金移動と寄付台帳。",
+            "kind": "調査場所",
+            "x": 48,
+            "y": 18,
+            "links": [
+              "item-charity-ledger"
+            ],
+            "assetIds": [],
+            "actions": []
+          },
+          {
+            "id": "C03",
+            "name": "警察記録庫",
+            "description": "未登録記録と当時の捜査書類。",
+            "kind": "調査場所",
+            "x": 82,
+            "y": 18,
+            "links": [
+              "item-unregistered-police-record"
+            ],
+            "assetIds": [],
+            "actions": []
+          },
+          {
+            "id": "C04",
+            "name": "医療記録室",
+            "description": "検案書と死亡時刻の訂正。",
+            "kind": "調査場所",
+            "x": 12,
+            "y": 72,
+            "links": [
+              "item-medical-record"
+            ],
+            "assetIds": [],
+            "actions": []
+          },
+          {
+            "id": "C05",
+            "name": "旧電信局",
+            "description": "暗号表と送信票を照合する。",
+            "kind": "調査場所",
+            "x": 48,
+            "y": 72,
+            "links": [
+              "item-old-codebook",
+              "item-encrypted-slip"
+            ],
+            "assetIds": [],
+            "actions": []
+          },
+          {
+            "id": "C06",
+            "name": "モーガン家の旧宅",
+            "description": "アイリスの姉の手紙と遺品。",
+            "kind": "調査場所",
+            "x": 82,
+            "y": 72,
+            "links": [
+              "item-victim-letter"
+            ],
+            "assetIds": [],
+            "actions": []
+          }
+        ],
+        "connections": [
+          {
+            "id": "map-old-town-records-connection-01",
+            "source": "C01",
+            "target": "C02",
+            "label": "新聞社資料庫—慈善病院の会計室",
+            "bidirectional": true,
+            "actions": []
+          },
+          {
+            "id": "map-old-town-records-connection-02",
+            "source": "C02",
+            "target": "C03",
+            "label": "慈善病院の会計室—警察記録庫",
+            "bidirectional": true,
+            "actions": []
+          },
+          {
+            "id": "map-old-town-records-connection-03",
+            "source": "C03",
+            "target": "C04",
+            "label": "警察記録庫—医療記録室",
+            "bidirectional": true,
+            "actions": []
+          },
+          {
+            "id": "map-old-town-records-connection-04",
+            "source": "C04",
+            "target": "C05",
+            "label": "医療記録室—旧電信局",
+            "bidirectional": true,
+            "actions": []
+          },
+          {
+            "id": "map-old-town-records-connection-05",
+            "source": "C05",
+            "target": "C06",
+            "label": "旧電信局—モーガン家の旧宅",
+            "bidirectional": true,
+            "actions": []
+          },
+          {
+            "id": "map-old-town-records-connection-06",
+            "source": "C01",
+            "target": "C04",
+            "label": "階段・通路で移動",
+            "bidirectional": true,
+            "actions": []
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "id": "relationship-arthur-eleanor",
+        "name": "警察と報道",
+        "description": "捜査情報と報道倫理をめぐる緊張",
+        "kind": "関係",
+        "fields": {
+          "notes": "捜査情報と報道倫理をめぐる緊張"
+        },
+        "links": [
+          "character-arthur-gray",
+          "character-eleanor-reed"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public",
+        "source": "character-arthur-gray",
+        "target": "character-eleanor-reed",
+        "label": "捜査情報と報道倫理をめぐる緊張",
+        "bidirectional": true
+      },
+      {
+        "id": "relationship-arthur-henry",
+        "name": "捜査と検案",
+        "description": "現在の死亡時刻と過去の検案記録を照合する",
+        "kind": "関係",
+        "fields": {
+          "notes": "現在の死亡時刻と過去の検案記録を照合する"
+        },
+        "links": [
+          "character-arthur-gray",
+          "character-henry-blackwood"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public",
+        "source": "character-arthur-gray",
+        "target": "character-henry-blackwood",
+        "label": "現在の死亡時刻と過去の検案記録を照合する",
+        "bidirectional": true
+      },
+      {
+        "id": "relationship-eleanor-victor",
+        "name": "記者と後援者",
+        "description": "新聞社への資金提供をめぐる対立",
+        "kind": "関係",
+        "fields": {
+          "notes": "新聞社への資金提供をめぐる対立"
+        },
+        "links": [
+          "character-eleanor-reed",
+          "character-victor-ashford"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public",
+        "source": "character-eleanor-reed",
+        "target": "character-victor-ashford",
+        "label": "新聞社への資金提供をめぐる対立",
+        "bidirectional": false
+      },
+      {
+        "id": "relationship-henry-silas",
+        "name": "過去の記録",
+        "description": "エドワード事件の記録をめぐる共通の疑念",
+        "kind": "関係",
+        "fields": {
+          "notes": "エドワード事件の記録をめぐる共通の疑念"
+        },
+        "links": [
+          "character-henry-blackwood",
+          "character-silas-bell"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public",
+        "source": "character-henry-blackwood",
+        "target": "character-silas-bell",
+        "label": "エドワード事件の記録をめぐる共通の疑念",
+        "bidirectional": true
+      },
+      {
+        "id": "relationship-silas-iris",
+        "name": "遺族と遺族",
+        "description": "名誉回復を望むが復讐の方法は異なる",
+        "kind": "関係",
+        "fields": {
+          "notes": "名誉回復を望むが復讐の方法は異なる"
+        },
+        "links": [
+          "character-silas-bell",
+          "character-iris-morgan"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public",
+        "source": "character-silas-bell",
+        "target": "character-iris-morgan",
+        "label": "名誉回復を望むが復讐の方法は異なる",
+        "bidirectional": true
+      },
+      {
+        "id": "relationship-victor-silas",
+        "name": "告発者の息子と後援者",
+        "description": "原本公開を阻止したい者と公開したい者",
+        "kind": "関係",
+        "fields": {
+          "notes": "原本公開を阻止したい者と公開したい者"
+        },
+        "links": [
+          "character-victor-ashford",
+          "character-silas-bell"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public",
+        "source": "character-victor-ashford",
+        "target": "character-silas-bell",
+        "label": "原本公開を阻止したい者と公開したい者",
+        "bidirectional": false
+      },
+      {
+        "id": "relationship-victor-thomas",
+        "name": "加害者と被害者",
+        "description": "原本の公開をめぐる対立",
+        "kind": "関係",
+        "fields": {
+          "notes": "原本の公開をめぐる対立"
+        },
+        "links": [
+          "character-victor-ashford",
+          "character-thomas-gray"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public",
+        "source": "character-victor-ashford",
+        "target": "character-thomas-gray",
+        "label": "原本の公開をめぐる対立",
+        "bidirectional": false
+      },
+      {
+        "id": "relationship-arthur-thomas",
+        "name": "警部と情報提供者",
+        "description": "未登録証拠を託された関係",
+        "kind": "関係",
+        "fields": {
+          "notes": "未登録証拠を託された関係"
+        },
+        "links": [
+          "character-arthur-gray",
+          "character-thomas-gray"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public",
+        "source": "character-arthur-gray",
+        "target": "character-thomas-gray",
+        "label": "未登録証拠を託された関係",
+        "bidirectional": false
+      },
+      {
+        "id": "relationship-eleanor-thomas",
+        "name": "記者と情報提供者",
+        "description": "原本を公表する約束",
+        "kind": "関係",
+        "fields": {
+          "notes": "原本を公表する約束"
+        },
+        "links": [
+          "character-eleanor-reed",
+          "character-thomas-gray"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public",
+        "source": "character-eleanor-reed",
+        "target": "character-thomas-gray",
+        "label": "原本を公表する約束",
+        "bidirectional": true
+      },
+      {
+        "id": "relationship-iris-thomas",
+        "name": "遺族と調査協力者",
+        "description": "姉の記録を照合する約束",
+        "kind": "関係",
+        "fields": {
+          "notes": "姉の記録を照合する約束"
+        },
+        "links": [
+          "character-iris-morgan",
+          "character-thomas-gray"
+        ],
+        "assetIds": [],
+        "actions": [],
+        "choices": [],
+        "priority": 1,
+        "visibility": "public",
+        "source": "character-iris-morgan",
+        "target": "character-thomas-gray",
+        "label": "姉の記録を照合する約束",
+        "bidirectional": true
+      }
+    ],
+    "characterPositions": [
+      {
+        "characterId": "character-arthur-gray",
+        "x": 12,
+        "y": 18,
+        "id": "character-arthur-gray"
+      },
+      {
+        "characterId": "character-eleanor-reed",
+        "x": 30,
+        "y": 18,
+        "id": "character-eleanor-reed"
+      },
+      {
+        "characterId": "character-henry-blackwood",
+        "x": 48,
+        "y": 18,
+        "id": "character-henry-blackwood"
+      },
+      {
+        "characterId": "character-victor-ashford",
+        "x": 66,
+        "y": 42,
+        "id": "character-victor-ashford"
+      },
+      {
+        "characterId": "character-silas-bell",
+        "x": 84,
+        "y": 42,
+        "id": "character-silas-bell"
+      },
+      {
+        "characterId": "character-iris-morgan",
+        "x": 24,
+        "y": 66,
+        "id": "character-iris-morgan"
+      },
+      {
+        "characterId": "character-thomas-gray",
+        "x": 76,
+        "y": 66,
+        "id": "character-thomas-gray"
+      }
+    ],
+    "storyConnections": [
+      {
+        "id": "story-connection-01",
+        "source": "scene-01",
+        "target": "scene-02",
+        "label": "電信室へ",
+        "bidirectional": false,
+        "actions": []
+      },
+      {
+        "id": "story-connection-02",
+        "source": "scene-01",
+        "target": "scene-03",
+        "label": "遺体へ",
+        "bidirectional": false,
+        "actions": []
+      },
+      {
+        "id": "story-connection-03",
+        "source": "scene-01",
+        "target": "scene-04",
+        "label": "証言へ",
+        "bidirectional": false,
+        "actions": []
+      },
+      {
+        "id": "story-connection-04",
+        "source": "scene-02",
+        "target": "scene-03",
+        "label": "死亡時刻と照合",
+        "bidirectional": false,
+        "actions": []
+      },
+      {
+        "id": "story-connection-05",
+        "source": "scene-02",
+        "target": "scene-05",
+        "label": "記録を照合",
+        "bidirectional": false,
+        "actions": []
+      },
+      {
+        "id": "story-connection-06",
+        "source": "scene-03",
+        "target": "scene-04",
+        "label": "証言と照合",
+        "bidirectional": false,
+        "actions": []
+      },
+      {
+        "id": "story-connection-07",
+        "source": "scene-03",
+        "target": "scene-05",
+        "label": "医療記録へ",
+        "bidirectional": false,
+        "actions": []
+      },
+      {
+        "id": "story-connection-08",
+        "source": "scene-04",
+        "target": "scene-05",
+        "label": "電信記録を旧市街資料と照合",
+        "bidirectional": false,
+        "actions": []
+      },
+      {
+        "id": "story-connection-09",
+        "source": "scene-04",
+        "target": "scene-06",
+        "label": "原本へ",
+        "bidirectional": false,
+        "actions": []
+      },
+      {
+        "id": "story-connection-10",
+        "source": "scene-05",
+        "target": "scene-06",
+        "label": "告発状へ",
+        "bidirectional": false,
+        "actions": []
+      },
+      {
+        "id": "story-connection-11",
+        "source": "scene-05",
+        "target": "scene-07",
+        "label": "二つの事件を分ける",
+        "bidirectional": false,
+        "actions": []
+      },
+      {
+        "id": "story-connection-12",
+        "source": "scene-06",
+        "target": "scene-07",
+        "label": "推理を統合",
+        "bidirectional": false,
+        "actions": []
+      },
+      {
+        "id": "story-connection-13",
+        "source": "scene-07",
+        "target": "scene-08",
+        "label": "最終判断へ",
+        "bidirectional": false,
+        "actions": []
+      },
+      {
+        "id": "story-connection-14",
+        "source": "scene-08",
+        "target": "ending-01",
+        "label": "END01：最後の標的",
+        "bidirectional": false,
+        "actions": []
+      },
+      {
+        "id": "story-connection-15",
+        "source": "scene-08",
+        "target": "ending-02",
+        "label": "END02：霧の中の正義",
+        "bidirectional": false,
+        "actions": []
+      },
+      {
+        "id": "story-connection-16",
+        "source": "scene-08",
+        "target": "ending-03",
+        "label": "END03：真実はまだ眠る",
+        "bidirectional": false,
+        "actions": []
+      },
+      {
+        "id": "story-connection-17",
+        "source": "scene-08",
+        "target": "ending-04",
+        "label": "END04：戻された名前",
+        "bidirectional": false,
+        "actions": []
+      },
+      {
+        "id": "story-connection-18",
+        "source": "scene-08",
+        "target": "ending-05",
+        "label": "END05：沈黙の証人",
+        "bidirectional": false,
+        "actions": []
+      },
+      {
+        "id": "story-connection-19",
+        "source": "scene-08",
+        "target": "ending-06",
+        "label": "END06：復讐の代価",
+        "bidirectional": false,
+        "actions": []
+      },
+      {
+        "id": "story-connection-20",
+        "source": "scene-08",
+        "target": "ending-07",
+        "label": "END07：警部の告白",
+        "bidirectional": false,
+        "actions": []
+      },
+      {
+        "id": "story-connection-21",
+        "source": "scene-08",
+        "target": "ending-08",
+        "label": "END08：偽りのリッパー",
+        "bidirectional": false,
+        "actions": []
+      },
+      {
+        "id": "story-connection-22",
+        "source": "scene-08",
+        "target": "ending-09",
+        "label": "END09：LOCKED ON",
+        "bidirectional": false,
+        "actions": []
+      },
+      {
+        "id": "story-connection-23",
+        "source": "scene-08",
+        "target": "ending-10",
+        "label": "END10：もう誰の名も残らない",
+        "bidirectional": false,
+        "actions": []
+      }
+    ],
+    "storyPositions": [
+      {
+        "sceneId": "scene-01",
+        "x": 10,
+        "y": 10,
+        "id": "scene-01"
+      },
+      {
+        "sceneId": "scene-02",
+        "x": 30,
+        "y": 10,
+        "id": "scene-02"
+      },
+      {
+        "sceneId": "scene-03",
+        "x": 50,
+        "y": 10,
+        "id": "scene-03"
+      },
+      {
+        "sceneId": "scene-04",
+        "x": 70,
+        "y": 10,
+        "id": "scene-04"
+      },
+      {
+        "sceneId": "scene-05",
+        "x": 90,
+        "y": 10,
+        "id": "scene-05"
+      },
+      {
+        "sceneId": "scene-06",
+        "x": 10,
+        "y": 35,
+        "id": "scene-06"
+      },
+      {
+        "sceneId": "scene-07",
+        "x": 30,
+        "y": 35,
+        "id": "scene-07"
+      },
+      {
+        "sceneId": "scene-08",
+        "x": 50,
+        "y": 35,
+        "id": "scene-08"
+      },
+      {
+        "sceneId": "ending-01",
+        "x": 70,
+        "y": 35,
+        "id": "ending-01"
+      },
+      {
+        "sceneId": "ending-02",
+        "x": 90,
+        "y": 35,
+        "id": "ending-02"
+      },
+      {
+        "sceneId": "ending-03",
+        "x": 10,
+        "y": 60,
+        "id": "ending-03"
+      },
+      {
+        "sceneId": "ending-04",
+        "x": 30,
+        "y": 60,
+        "id": "ending-04"
+      },
+      {
+        "sceneId": "ending-05",
+        "x": 50,
+        "y": 60,
+        "id": "ending-05"
+      },
+      {
+        "sceneId": "ending-06",
+        "x": 70,
+        "y": 60,
+        "id": "ending-06"
+      },
+      {
+        "sceneId": "ending-07",
+        "x": 90,
+        "y": 60,
+        "id": "ending-07"
+      },
+      {
+        "sceneId": "ending-08",
+        "x": 10,
+        "y": 85,
+        "id": "ending-08"
+      },
+      {
+        "sceneId": "ending-09",
+        "x": 30,
+        "y": 85,
+        "id": "ending-09"
+      },
+      {
+        "sceneId": "ending-10",
+        "x": 50,
+        "y": 85,
+        "id": "ending-10"
+      }
+    ],
+    "variables": [
+      {
+        "id": "var-ending",
+        "name": "ending_selected",
+        "type": "string",
+        "initial": ""
+      },
+      {
+        "id": "var-culprit-identified",
+        "name": "culprit_identified",
+        "type": "boolean",
+        "initial": false
+      },
+      {
+        "id": "var-historical-public",
+        "name": "historical_truth_public",
+        "type": "boolean",
+        "initial": false
+      },
+      {
+        "id": "var-historical-held",
+        "name": "historical_truth_held",
+        "type": "boolean",
+        "initial": false
+      },
+      {
+        "id": "var-arthur-confessed",
+        "name": "arthur_confessed",
+        "type": "boolean",
+        "initial": false
+      },
+      {
+        "id": "var-revenge",
+        "name": "revenge_chosen",
+        "type": "boolean",
+        "initial": false
+      },
+      {
+        "id": "var-wrong-accusation",
+        "name": "wrong_accusation",
+        "type": "boolean",
+        "initial": false
+      },
+      {
+        "id": "var-evidence-destroyed",
+        "name": "evidence_destroyed",
+        "type": "boolean",
+        "initial": false
+      },
+      {
+        "id": "var-truth-suppressed",
+        "name": "truth_suppressed",
+        "type": "boolean",
+        "initial": false
+      },
+      {
+        "id": "var-limited-publication",
+        "name": "limited_publication",
+        "type": "boolean",
+        "initial": false
+      },
+      {
+        "id": "var-route-telegraph",
+        "name": "route_telegraph",
+        "type": "boolean",
+        "initial": false
+      },
+      {
+        "id": "var-route-body",
+        "name": "route_body",
+        "type": "boolean",
+        "initial": false
+      },
+      {
+        "id": "var-route-testimony",
+        "name": "route_testimony",
+        "type": "boolean",
+        "initial": false
+      },
+      {
+        "id": "var-original-found",
+        "name": "original_found",
+        "type": "boolean",
+        "initial": false
+      },
+      {
+        "id": "var-edward-evidence",
+        "name": "edward_evidence",
+        "type": "boolean",
+        "initial": false
+      },
+      {
+        "id": "var-deduction-complete",
+        "name": "deduction_phase_complete",
+        "type": "boolean",
+        "initial": false
+      },
+      {
+        "id": "var-telegraph-checked",
+        "name": "telegraph_checked",
+        "type": "boolean",
+        "initial": false
+      },
+      {
+        "id": "var-telegraph-record-route",
+        "name": "telegraph_record_route",
+        "type": "boolean",
+        "initial": false
+      },
+      {
+        "id": "var-death-record-route",
+        "name": "death_record_route",
+        "type": "boolean",
+        "initial": false
+      },
+      {
+        "id": "var-body-checked",
+        "name": "body_checked",
+        "type": "boolean",
+        "initial": false
+      },
+      {
+        "id": "var-testimony-crosscheck",
+        "name": "testimony_crosscheck",
+        "type": "boolean",
+        "initial": false
+      },
+      {
+        "id": "var-old-records-checked",
+        "name": "old_records_checked",
+        "type": "boolean",
+        "initial": false
+      },
+      {
+        "id": "var-past-case-separated",
+        "name": "past_case_separated",
+        "type": "boolean",
+        "initial": false
+      }
+    ],
+    "customFields": [
+      {
+        "id": "custom-version",
+        "name": "制作版",
+        "type": "text",
+        "value": "Scenario Studio 詳細版 1.0",
+        "options": []
+      },
+      {
+        "id": "custom-truth-note",
+        "name": "真相設計メモ（ネタバレ）",
+        "type": "textarea",
+        "value": "現在の殺人犯はヴィクター・アシュフォード。トーマスは23:31頃に黄銅製整備工具で殴打され、時計と電信ログは偽装された。サイラスは会合を企画したが殺人犯ではない。1878年の「リッパー」は複数事件を束ねた呼称で、エドワード・ベルは告発者である。",
+        "options": []
+      },
+      {
+        "id": "custom-difficulty",
+        "name": "難易度",
+        "type": "select",
+        "value": "上級者向け",
+        "options": [
+          "初心者向け",
+          "標準",
+          "上級者向け"
+        ]
+      },
+      {
+        "id": "custom-tone",
+        "name": "物語の方向性",
+        "type": "multiselect",
+        "value": [
+          "本格推理",
+          "ゴシック",
+          "社会派",
+          "歴史ミステリー"
+        ],
+        "options": [
+          "本格推理",
+          "感動",
+          "ホラー",
+          "SF",
+          "ゴシック",
+          "社会派",
+          "歴史ミステリー"
+        ]
+      },
+      {
+        "id": "custom-gm",
+        "name": "ゲームマスター",
+        "type": "boolean",
+        "value": false,
+        "options": []
+      },
+      {
+        "id": "custom-player-count",
+        "name": "プレイヤー人数",
+        "type": "number",
+        "value": 6,
+        "options": []
+      },
+      {
+        "id": "custom-estimated-duration",
+        "name": "想定プレイ時間（分）",
+        "type": "number",
+        "value": 150,
+        "options": []
+      },
+      {
+        "id": "custom-schema-note",
+        "name": "実装メモ",
+        "type": "textarea",
+        "value": "選択肢のactions、マップ接続のactions、人物相関のsource/target/label/bidirectional、characterPositionsのidを全件に設定。終端シーンは10件、各エンディング選択肢から一意に遷移する。アプリ独自の条件評価や自動配布機能は実機で要確認。",
+        "options": []
+      },
+      {
+        "id": "custom-route-design",
+        "name": "主要調査ルート8系統",
+        "type": "textarea",
+        "value": "A 電信の謎：scene-01→scene-02→scene-05→scene-06→scene-07→scene-08。電信キー、欠落ログ、暗号表から送信妨害を解く。\nB 遺体・死亡時刻：scene-01→scene-03→scene-05→scene-07→scene-08。時計、血痕、検案記録から死亡時刻偽装を解く。\nC 証言・アリバイ：scene-01→scene-04→scene-02またはscene-06→scene-07→scene-08。六人の証言を物証と照合する。\nD 旧市街記録：scene-01→scene-04→scene-05→scene-06→scene-07→scene-08。新聞、慈善病院、警察、医療記録を照合する。\nE 原本告発状：scene-01→scene-02またはscene-04→scene-06→scene-07→scene-08。原本、署名、送信先からエドワードの冤罪を解く。\nF 真実を公表：scene-08→ending-01またはending-04。犯人告発と歴史的記録の公開を選ぶ。\nG 隠蔽・保留：scene-08→ending-03、ending-05、ending-09、ending-10。公開延期、限定公開、証拠破棄、沈黙の帰結を選ぶ。\nH 最終対決：scene-07→scene-08→ending-02、ending-06、ending-07、ending-08など。警察への引き渡し、復讐、告白、誤認告発を選ぶ。主要な証拠は複数ルートから到達できるため、単一路線の取り逃しで推理が詰まらない。",
+        "options": []
+      }
+    ],
+    "assets": [],
+    "startSceneId": "scene-01",
+    "ui": {
+      "accent": "#5b6474",
+      "title": "lock-on the ripper",
+      "showInventory": true,
+      "showCharacters": true,
+      "showMap": true,
+      "timer": 0,
+      "backgroundId": ""
+    }
+  },
+  "files": {}
+}
