@@ -43,6 +43,7 @@ export default function MonsterMakerSection({ store, content }: { store: Project
       <label>差し色<input type="color" value={spec.pal.accent ?? "#e8c040"} onChange={e => setSpec({ ...spec, pal: { ...spec.pal, accent: e.target.value } })} /></label>
       <label>影の色<input type="color" value={spec.pal.dark ?? "#3a2a4a"} onChange={e => setSpec({ ...spec, pal: { ...spec.pal, dark: e.target.value } })} /></label>
       <label>目の色<input type="color" value={spec.pal.eye ?? "#1a1a24"} onChange={e => setSpec({ ...spec, pal: { ...spec.pal, eye: e.target.value } })} /></label>
+      <label>画風<select value={spec.look ?? "classic"} onChange={e => setSpec({ ...spec, look: e.target.value === "legacy" ? "legacy" : undefined })}><option value="classic">すっきり（標準）</option><option value="legacy">旧スタイル（ざらっとした陰影）</option></select></label>
       {extras.length > 0 && <label>飾り<select value={spec.extra ?? ""} onChange={e => setSpec({ ...spec, extra: e.target.value || undefined })}><option value="">なし</option>{extras.map(x => <option key={x} value={x}>{EXTRA_LABELS[x] ?? x}</option>)}</select></label>}
     </div>
     <div className="row">

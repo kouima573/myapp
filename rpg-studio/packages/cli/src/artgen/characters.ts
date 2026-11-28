@@ -4,7 +4,7 @@
  * stand, other step) × 4 rows (facing down, left, right, up) — the layout the runtime expects — painted at
  * 32×32 per frame and exported at 64×64.
  */
-import { Img, Mask, outline, parseHex, shade, shift, type Color } from "./core";
+import { Img, Mask, outline, parseHex, shade as shadeRaw, shift, type Color } from "./core";
 import { mask, P, R } from "./paint";
 
 export type Facing = "down" | "left" | "right" | "up";
@@ -32,6 +32,8 @@ export interface CharacterSpec {
   tail?: string;
   item?: Item;
   special?: "ghost" | "robot" | "skeleton";
+  /** 画風。省略時は "classic"。 */
+  look?: Look;
 }
 
 interface Geo { hx: number; hy: number; hrx: number; hry: number; ty: number; th: number; tw: number; ly: number }
@@ -41,12 +43,30 @@ const GEO: Record<BodyType, Geo> = {
   child: { hx: 16, hy: 13, hrx: 6.6, hry: 6, ty: 18, th: 6, tw: 9, ly: 24 },
   stout: { hx: 16, hy: 11.5, hrx: 7, hry: 6, ty: 17, th: 8, tw: 13, ly: 25 },
 };
+/** Classic look: bigger heads (about 2.2 heads tall), shorter bodies. */
+const GEO_CLASSIC: Record<BodyType, Geo> = {
+  adult: { hx: 16, hy: 10, hrx: 7.5, hry: 7, ty: 16.5, th: 7, tw: 10, ly: 23.5 },
+  slim: { hx: 16, hy: 10, hrx: 7.2, hry: 6.8, ty: 16.5, th: 7, tw: 9, ly: 23.5 },
+  child: { hx: 16, hy: 12.5, hrx: 7.2, hry: 6.6, ty: 18.5, th: 5.5, tw: 9, ly: 24 },
+  stout: { hx: 16, hy: 11, hrx: 7.6, hry: 6.8, ty: 17.5, th: 7, tw: 12, ly: 24.5 },
+};
 const FEET = 29; // shoes occupy rows 29..30
 
 const OUTLINE = parseHex("#231b26");
 const EYE = parseHex("#2a2034");
 
-type Layer = { m: Mask; colors: Color[]; opts?: Parameters<typeof shade>[3] };
+type Layer = { m: Mask; colors: Color[]; opts?: Parameters<typeof shadeRaw>[3] };
+
+/**
+ * 画風（look）: "classic"（標準。すっきりした2頭身強・ベタ塗りの陰影・色つきのふち・前髪・下寄りの目）と
+ * "legacy"（旧スタイル。ディザの陰影・黒いふち）。ジャンルで広く共通する描き方の約束ごとに合わせたもので、
+ * 特定の作品のキャラクターをまねたものではない。
+ */
+export type Look = "classic" | "legacy";
+export const LOOK_LABELS: Record<Look, string> = { classic: "すっきり（標準）", legacy: "旧スタイル（ざらっとした陰影）" };
+let CLASSIC = true;
+/** shade() with the current look: no dithering in the classic look (clean colour steps). */
+const shade = (img: Img, m: Mask, colors: Color[], opts: Parameters<typeof shadeRaw>[3] = {}) => shadeRaw(img, m, colors, CLASSIC ? { ...opts, dither: false } : opts);
 
 /** Draws one frame (32×32) of a character. */
 export function drawCharacterFrame(spec: CharacterSpec, facing: Facing, frame: number): Img {
@@ -54,7 +74,8 @@ export function drawCharacterFrame(spec: CharacterSpec, facing: Facing, frame: n
   const dir: "down" | "side" | "up" = facing === "down" ? "down" : facing === "up" ? "up" : "side";
   const img = new Img(32, 32);
   const body = spec.body ?? "adult";
-  const g = { ...GEO[body] };
+  CLASSIC = (spec.look ?? "classic") === "classic";
+  const g = { ...(CLASSIC ? GEO_CLASSIC : GEO)[body] };
   const step = frame === 1 ? 1 : frame === 3 ? -1 : 0;
   const ghost = spec.special === "ghost";
   const float = ghost ? [0, -1, -1, 0][frame]! : 0;
@@ -190,15 +211,21 @@ export function drawCharacterFrame(spec: CharacterSpec, facing: Facing, frame: n
 
   // face
   if (dir !== "up" && spec.special !== "robot") {
-    const ey = Math.round(hy + 1);
+    const ey = Math.round(hy + (CLASSIC ? 2 : 1));
     const eyeColor = spec.special === "skeleton" ? parseHex("#1a1418") : ghost ? parseHex("#3a3050") : EYE;
     if (dir === "down") {
       for (const ex of [cx - 3, cx + 2]) { img.set(ex, ey, eyeColor); img.set(ex, ey - 1, eyeColor); if (spec.special === "skeleton") img.set(ex + (ex < cx ? -1 : 1), ey, eyeColor); }
-      if (!ghost && spec.special !== "skeleton") { img.set(cx - 4, ey + 2, mixC(skin[2]!, 0xe07070, 0.35)); img.set(cx + 3, ey + 2, mixC(skin[2]!, 0xe07070, 0.35)); }
+      if (!ghost && spec.special !== "skeleton") {
+        const cheek = CLASSIC ? ey + 1 : ey + 2;
+        img.set(cx - 4, cheek, mixC(skin[2]!, 0xe07070, CLASSIC ? 0.45 : 0.35)); img.set(cx + 3, cheek, mixC(skin[2]!, 0xe07070, CLASSIC ? 0.45 : 0.35));
+        // A small mouth keeps the face from looking blank.
+        if (CLASSIC && !spec.beard) img.set(cx - 1, ey + 2, mixC(skin[1]!, 0xa04040, 0.35));
+      }
       if (spec.special === "skeleton") { img.set(cx - 1, ey + 3, eyeColor); img.set(cx + 1, ey + 3, eyeColor); img.set(cx, ey + 2, eyeColor); }
     } else {
       const ex = cx - 4;
       img.set(ex, ey, eyeColor); img.set(ex, ey - 1, eyeColor);
+      if (CLASSIC && !ghost && spec.special !== "skeleton") img.set(ex + 1, ey + 1, mixC(skin[2]!, 0xe07070, 0.45));
       if (spec.special === "skeleton") img.set(ex + 1, ey, eyeColor);
     }
   }
@@ -254,7 +281,7 @@ export function drawCharacterFrame(spec: CharacterSpec, facing: Facing, frame: n
   if (spec.item && spec.item !== "shield" && dir !== "up") drawItem(spec.item, (m, c, o) => shade(img, m, c, o), cx, ty, dir, step, false);
 
   if (ghost) for (let i = 3; i < img.data.length; i += 4) if (img.data[i]! > 0) img.data[i] = 215;
-  outline(img, { fixed: ghost ? parseHex("#3a3a5a") : OUTLINE });
+  outline(img, ghost ? { fixed: parseHex("#3a3a5a") } : CLASSIC ? { amount: 0.45 } : { fixed: OUTLINE });
   return flip ? mirror(img) : img;
 }
 
@@ -270,14 +297,14 @@ function paintHair(img: Img, style: HairStyle, c: Color[], dir: "down" | "side" 
   } else if (dir === "down") {
     m.ellipse(cx, hy - 1.2, hrx + 0.8, hry - 0.2);
     for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
-      const fringe = hy - 2 + ((x * 5 + 1) % 4 === 0 ? 1 : 0);
+      const fringe = hy - (CLASSIC ? 1 : 2) + ((x * 5 + 1) % 4 === 0 ? 1 : 0);
       if (y > fringe && Math.abs(x + 0.5 - cx) < hrx - 1.2) m.off(x, y);
     }
     const sideLen = style === "long" ? 9 : style === "bob" ? 6 : style === "short" || style === "spiky" || style === "messy" ? 3 : 4;
     m.rect(Math.round(cx - hrx - 0.8), Math.round(hy - 2), 2, sideLen).rect(Math.round(cx + hrx - 1.2), Math.round(hy - 2), 2, sideLen);
   } else {
     m.ellipse(cx + 0.5, hy - 1, hrx + 0.8, hry - 0.1);
-    for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) if (y > hy - 2 + (x % 3 === 0 ? 1 : 0) && x < cx - 1) m.off(x, y);
+    for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) if (y > hy - (CLASSIC ? 1 : 2) + (x % 3 === 0 ? 1 : 0) && x < cx - 1) m.off(x, y);
     if (style === "long") m.rrect(Math.round(cx - 1), Math.round(hy - 1), Math.round(hrx + 1.5), 10, 2);
     if (style === "bob") m.rect(Math.round(cx - 1), Math.round(hy - 1), Math.round(hrx + 1.5), 5);
     if (style !== "long" && style !== "bob") m.rect(Math.round(cx), Math.round(hy - 1), Math.round(hrx + 0.5), 4);

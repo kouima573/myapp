@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "generator": {
     "tool": "rpg art generate",
-    "version": 1
+    "version": 2
   },
   "license": "MIT（rpg-studio リポジトリのライセンス。内蔵ジェネレーターによるオリジナル生成物）",
   "origin": "generated",
@@ -2154,7 +2154,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3705
+      "bytes": 3645
     },
     {
       "id": "chr-hero-heroine",
@@ -2176,7 +2176,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3496
+      "bytes": 3197
     },
     {
       "id": "chr-knight",
@@ -2200,7 +2200,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3692
+      "bytes": 3377
     },
     {
       "id": "chr-knight-dark",
@@ -2223,7 +2223,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3729
+      "bytes": 3542
     },
     {
       "id": "chr-guard",
@@ -2246,7 +2246,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3649
+      "bytes": 3285
     },
     {
       "id": "chr-mage",
@@ -2269,7 +2269,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3625
+      "bytes": 3417
     },
     {
       "id": "chr-mage-red",
@@ -2292,7 +2292,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3561
+      "bytes": 3471
     },
     {
       "id": "chr-witch",
@@ -2315,7 +2315,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3319
+      "bytes": 3087
     },
     {
       "id": "chr-priest",
@@ -2339,7 +2339,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3038
+      "bytes": 3007
     },
     {
       "id": "chr-nun",
@@ -2363,7 +2363,7 @@
         3
       ],
       "loop": true,
-      "bytes": 2927
+      "bytes": 2697
     },
     {
       "id": "chr-thief",
@@ -2386,7 +2386,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3483
+      "bytes": 3317
     },
     {
       "id": "chr-hunter",
@@ -2409,7 +2409,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3673
+      "bytes": 3258
     },
     {
       "id": "chr-merchant",
@@ -2433,7 +2433,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3228
+      "bytes": 3294
     },
     {
       "id": "chr-shopkeeper",
@@ -2457,7 +2457,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3153
+      "bytes": 3046
     },
     {
       "id": "chr-innkeeper",
@@ -2480,7 +2480,7 @@
         3
       ],
       "loop": true,
-      "bytes": 2537
+      "bytes": 2698
     },
     {
       "id": "chr-elder",
@@ -2503,7 +2503,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3509
+      "bytes": 3323
     },
     {
       "id": "chr-old-woman",
@@ -2526,7 +2526,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3153
+      "bytes": 3046
     },
     {
       "id": "chr-villager-man",
@@ -2549,7 +2549,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3111
+      "bytes": 2880
     },
     {
       "id": "chr-villager-woman",
@@ -2572,7 +2572,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3149
+      "bytes": 2893
     },
     {
       "id": "chr-farmer",
@@ -2595,7 +2595,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3536
+      "bytes": 3447
     },
     {
       "id": "chr-child-boy",
@@ -2618,7 +2618,7 @@
         3
       ],
       "loop": true,
-      "bytes": 2929
+      "bytes": 2895
     },
     {
       "id": "chr-child-girl",
@@ -2641,7 +2641,7 @@
         3
       ],
       "loop": true,
-      "bytes": 2964
+      "bytes": 2743
     },
     {
       "id": "chr-noble",
@@ -2664,7 +2664,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3282
+      "bytes": 3080
     },
     {
       "id": "chr-princess",
@@ -2688,7 +2688,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3101
+      "bytes": 2976
     },
     {
       "id": "chr-king",
@@ -2712,7 +2712,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3277
+      "bytes": 3091
     },
     {
       "id": "chr-elf-archer",
@@ -2735,7 +2735,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3571
+      "bytes": 3259
     },
     {
       "id": "chr-elf-sage",
@@ -2758,7 +2758,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3361
+      "bytes": 3365
     },
     {
       "id": "chr-dwarf",
@@ -2781,7 +2781,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3422
+      "bytes": 3432
     },
     {
       "id": "chr-miner",
@@ -2804,7 +2804,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3568
+      "bytes": 3356
     },
     {
       "id": "chr-catfolk",
@@ -2827,7 +2827,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3455
+      "bytes": 3297
     },
     {
       "id": "chr-wolffolk",
@@ -2851,7 +2851,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3854
+      "bytes": 3658
     },
     {
       "id": "chr-rabbitfolk",
@@ -2874,7 +2874,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3053
+      "bytes": 2881
     },
     {
       "id": "chr-dogfolk",
@@ -2897,7 +2897,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3553
+      "bytes": 3407
     },
     {
       "id": "chr-oni",
@@ -2920,7 +2920,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3236
+      "bytes": 3123
     },
     {
       "id": "chr-demon",
@@ -2943,7 +2943,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3489
+      "bytes": 3259
     },
     {
       "id": "chr-ninja",
@@ -2966,7 +2966,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3395
+      "bytes": 3172
     },
     {
       "id": "chr-samurai",
@@ -2989,7 +2989,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3296
+      "bytes": 3330
     },
     {
       "id": "chr-sailor",
@@ -3012,7 +3012,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3270
+      "bytes": 2981
     },
     {
       "id": "chr-pirate",
@@ -3036,7 +3036,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3548
+      "bytes": 3383
     },
     {
       "id": "chr-bard",
@@ -3059,7 +3059,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3216
+      "bytes": 3035
     },
     {
       "id": "chr-scholar",
@@ -3082,7 +3082,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3165
+      "bytes": 2978
     },
     {
       "id": "chr-dancer",
@@ -3105,7 +3105,7 @@
         3
       ],
       "loop": true,
-      "bytes": 2990
+      "bytes": 2809
     },
     {
       "id": "chr-monk",
@@ -3128,7 +3128,7 @@
         3
       ],
       "loop": true,
-      "bytes": 2529
+      "bytes": 2478
     },
     {
       "id": "chr-traveler",
@@ -3151,7 +3151,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3570
+      "bytes": 3257
     },
     {
       "id": "chr-robot",
@@ -3174,7 +3174,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3290
+      "bytes": 2956
     },
     {
       "id": "chr-ghost",
@@ -3197,7 +3197,7 @@
         3
       ],
       "loop": true,
-      "bytes": 2162
+      "bytes": 1671
     },
     {
       "id": "chr-skeleton-npc",
@@ -3220,7 +3220,7 @@
         3
       ],
       "loop": true,
-      "bytes": 2649
+      "bytes": 2540
     },
     {
       "id": "chr-doctor",
@@ -3244,7 +3244,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3256
+      "bytes": 3111
     },
     {
       "id": "chr-chef",
@@ -3267,7 +3267,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3047
+      "bytes": 3011
     },
     {
       "id": "chr-fairy-kid",
@@ -3290,7 +3290,7 @@
         3
       ],
       "loop": true,
-      "bytes": 2762
+      "bytes": 2733
     },
     {
       "id": "chr-blue-haired-mage",
@@ -3313,7 +3313,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3238
+      "bytes": 3025
     },
     {
       "id": "chr-pink-healer",
@@ -3336,7 +3336,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3724
+      "bytes": 3504
     },
     {
       "id": "chr-soldier",
@@ -3359,7 +3359,7 @@
         3
       ],
       "loop": true,
-      "bytes": 3504
+      "bytes": 3238
     },
     {
       "id": "mon-slime-green",
@@ -3376,7 +3376,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1654
+      "bytes": 1096
     },
     {
       "id": "mon-slime-blue",
@@ -3393,7 +3393,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1654
+      "bytes": 1096
     },
     {
       "id": "mon-slime-red",
@@ -3410,12 +3410,12 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1654
+      "bytes": 1096
     },
     {
       "id": "mon-slime-metal",
       "kind": "enemy",
-      "title": "はがねスライム",
+      "title": "すいしょうスライム",
       "path": "enemies/mon-slime-metal.png",
       "tags": [
         "slime",
@@ -3427,7 +3427,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1654
+      "bytes": 1096
     },
     {
       "id": "mon-slime-gold",
@@ -3444,7 +3444,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1654
+      "bytes": 1096
     },
     {
       "id": "mon-slime-poison",
@@ -3461,12 +3461,12 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1654
+      "bytes": 1096
     },
     {
       "id": "mon-slime-king",
       "kind": "enemy",
-      "title": "スライムの王",
+      "title": "ぬしスライム",
       "path": "enemies/mon-slime-king.png",
       "tags": [
         "slime",
@@ -3478,7 +3478,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1812
+      "bytes": 1283
     },
     {
       "id": "mon-bat",
@@ -3496,7 +3496,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1598
+      "bytes": 1542
     },
     {
       "id": "mon-bat-vampire",
@@ -3514,7 +3514,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1598
+      "bytes": 1571
     },
     {
       "id": "mon-bat-ice",
@@ -3532,7 +3532,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1598
+      "bytes": 1571
     },
     {
       "id": "mon-wolf",
@@ -3550,7 +3550,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1625
+      "bytes": 1329
     },
     {
       "id": "mon-wolf-fire",
@@ -3568,7 +3568,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1686
+      "bytes": 1352
     },
     {
       "id": "mon-wolf-snow",
@@ -3586,7 +3586,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1625
+      "bytes": 1329
     },
     {
       "id": "mon-wolf-shadow",
@@ -3604,7 +3604,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1686
+      "bytes": 1352
     },
     {
       "id": "mon-boar",
@@ -3622,7 +3622,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1662
+      "bytes": 1271
     },
     {
       "id": "mon-bird-blue",
@@ -3639,7 +3639,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 2073
+      "bytes": 1829
     },
     {
       "id": "mon-bird-fire",
@@ -3657,7 +3657,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 2073
+      "bytes": 1829
     },
     {
       "id": "mon-crow",
@@ -3675,7 +3675,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 2073
+      "bytes": 1823
     },
     {
       "id": "mon-golem-stone",
@@ -3692,7 +3692,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1589
+      "bytes": 980
     },
     {
       "id": "mon-golem-iron",
@@ -3709,7 +3709,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1676
+      "bytes": 1056
     },
     {
       "id": "mon-golem-crystal",
@@ -3727,7 +3727,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1676
+      "bytes": 1057
     },
     {
       "id": "mon-golem-mud",
@@ -3744,7 +3744,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1589
+      "bytes": 980
     },
     {
       "id": "mon-skeleton",
@@ -3761,7 +3761,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1546
+      "bytes": 1256
     },
     {
       "id": "mon-skeleton-guard",
@@ -3778,7 +3778,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1604
+      "bytes": 1378
     },
     {
       "id": "mon-lich",
@@ -3797,7 +3797,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1491
+      "bytes": 1140
     },
     {
       "id": "mon-ghost",
@@ -3814,7 +3814,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1592
+      "bytes": 1256
     },
     {
       "id": "mon-ghost-purple",
@@ -3832,7 +3832,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1592
+      "bytes": 1256
     },
     {
       "id": "mon-ghost-lantern",
@@ -3849,7 +3849,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1663
+      "bytes": 1395
     },
     {
       "id": "mon-maneater",
@@ -3866,7 +3866,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 2285
+      "bytes": 1987
     },
     {
       "id": "mon-maneater-blue",
@@ -3883,7 +3883,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 2285
+      "bytes": 1987
     },
     {
       "id": "mon-vine",
@@ -3900,7 +3900,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 2442
+      "bytes": 2181
     },
     {
       "id": "mon-mandrake",
@@ -3917,7 +3917,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1345
+      "bytes": 1291
     },
     {
       "id": "mon-beetle",
@@ -3935,7 +3935,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1283
+      "bytes": 1252
     },
     {
       "id": "mon-beetle-gold",
@@ -3953,7 +3953,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1306
+      "bytes": 1271
     },
     {
       "id": "mon-bee",
@@ -3971,7 +3971,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1634
+      "bytes": 1584
     },
     {
       "id": "mon-spider",
@@ -3989,7 +3989,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1629
+      "bytes": 1618
     },
     {
       "id": "mon-spider-ice",
@@ -4007,7 +4007,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1628
+      "bytes": 1612
     },
     {
       "id": "mon-eye",
@@ -4024,7 +4024,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 2076
+      "bytes": 1858
     },
     {
       "id": "mon-eye-blue",
@@ -4041,7 +4041,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 2076
+      "bytes": 1858
     },
     {
       "id": "mon-eye-bat",
@@ -4059,7 +4059,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1848
+      "bytes": 1598
     },
     {
       "id": "mon-dragon-green",
@@ -4076,7 +4076,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 2447
+      "bytes": 2191
     },
     {
       "id": "mon-dragon-red",
@@ -4094,7 +4094,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 2447
+      "bytes": 2191
     },
     {
       "id": "mon-dragon-blue",
@@ -4112,7 +4112,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 2447
+      "bytes": 2191
     },
     {
       "id": "mon-mushroom",
@@ -4129,7 +4129,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1965
+      "bytes": 1629
     },
     {
       "id": "mon-mushroom-blue",
@@ -4146,7 +4146,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1965
+      "bytes": 1629
     },
     {
       "id": "mon-mushroom-purple",
@@ -4163,7 +4163,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1965
+      "bytes": 1629
     },
     {
       "id": "mon-elemental-fire",
@@ -4180,7 +4180,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1608
+      "bytes": 1362
     },
     {
       "id": "mon-elemental-water",
@@ -4197,7 +4197,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1639
+      "bytes": 1207
     },
     {
       "id": "mon-elemental-wind",
@@ -4214,7 +4214,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 2325
+      "bytes": 2434
     },
     {
       "id": "mon-elemental-thunder",
@@ -4231,7 +4231,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1741
+      "bytes": 1454
     },
     {
       "id": "mon-elemental-earth",
@@ -4248,7 +4248,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1313
+      "bytes": 1070
     },
     {
       "id": "mon-snake",
@@ -4265,7 +4265,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1362
+      "bytes": 1214
     },
     {
       "id": "mon-snake-purple",
@@ -4282,7 +4282,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1362
+      "bytes": 1214
     },
     {
       "id": "mon-goblin",
@@ -4299,7 +4299,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 1832
+      "bytes": 1510
     },
     {
       "id": "mon-goblin-chief",
@@ -4317,7 +4317,7 @@
       "rows": 1,
       "frameDurationMs": 220,
       "loop": true,
-      "bytes": 2031
+      "bytes": 1578
     },
     {
       "id": "bg-field",

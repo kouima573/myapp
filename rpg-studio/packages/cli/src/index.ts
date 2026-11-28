@@ -58,9 +58,9 @@ const USAGE = `RPG Studio CLI
   rpg asset    catalog <check|verify> --project <dir>                              取得元カタログの見直し（サイトには接続しない・確認日は人が読んだときだけ）
   rpg art      portrait --project <dir> --id <id> [--character chr-xxx | --from <見本ID>]   顔グラフィック（表情5つ）を作る
   rpg art      background --project <dir> --id <id> --name <名前> [--preset meadow] [--spec '<JSON>']   戦闘背景を作る
-  rpg art      monster --project <dir> --id <id> --name <名前> [--from <見本ID> | --family slime | --random <シード>] [--body #色 --extra crown]   敵を作る
+  rpg art      monster --project <dir> --id <id> --name <名前> [--from <見本ID> | --family slime | --random <シード>] [--body #色 --extra big] [--look legacy]   敵を作る
   rpg art      tiles --project <dir> --id <id> --name <名前> --tiles "lib-tiles-field/grass,lib-tiles-field/water:hue=40" [--style retro] [--list]   タイル集を作る
-  rpg art      character --project <dir> --id <id> --name <名前> [--from <見本ID> | --random <シード>] [--spec '<JSON>']   部品を選んで歩くキャラクターを作る（自作として売れる）
+  rpg art      character --project <dir> --id <id> --name <名前> [--from <見本ID> | --random <シード>] [--spec '<JSON>'] [--look legacy]   部品を選んで歩くキャラクターを作る（自作として売れる。--look legacy で旧スタイル）
   rpg art      generate [--out library] [--style standard|retro|pastel|dusk|mono] [--only tiles,characters,monsters,backgrounds] [--no-previews]   内蔵ジェネレーターで共有素材ライブラリを（再）生成
   rpg library  <list|add|preview> [<id...>] [--kind …] [--query …] --project <dir>  共有素材ライブラリを探す・番号つき見本画像・取り込む（タイル定義も追加）
   rpg packs    <list|add|files|use|remove>                                     買った・DLした素材パックをこのPCの台帳でまとめて管理（パスワードは保存しない）

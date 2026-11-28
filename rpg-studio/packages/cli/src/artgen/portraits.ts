@@ -3,7 +3,7 @@
  * 1コマ 96×96（48×48 を2倍）、表情は 普通・笑顔・怒り・悲しみ・驚き の5コマ（会話の face 0〜4）。
  * 内蔵ジェネレーターのオリジナル生成（MIT）。
  */
-import { Img, Mask, outline, parseHex, shade, shift, type Color } from "./core";
+import { Img, Mask, mix, outline, parseHex, shade as shadeRaw, shift, type Color } from "./core";
 import { P, R } from "./paint";
 import type { CharacterSpec } from "./characters";
 
@@ -15,12 +15,19 @@ const S = 48;
 const m = () => new Mask(S, S);
 const OUTLINE = parseHex("#231b26");
 const dark = (h: string, k = -0.25) => `#${shift(parseHex(h), k).toString(16).padStart(6, "0")}`;
+let CLASSIC = true;
+/** Classic look: clean colour steps (no dithering). */
+const shade = (img: Img, mask: Mask, colors: Color[], opts: Parameters<typeof shadeRaw>[3] = {}) => shadeRaw(img, mask, colors, CLASSIC ? { ...opts, dither: false } : opts);
 
 export function drawPortrait(spec: CharacterSpec, expression: Expression = "normal"): Img {
   const img = new Img(S, S);
+  CLASSIC = (spec.look ?? "classic") === "classic";
   const cx = 24;
   const child = spec.body === "child";
-  const hy = child ? 22 : 20, hrx = child ? 10.5 : 9.5, hry = child ? 10.5 : 11;
+  // Classic: a bigger head that fills the frame (face graphics are mostly face).
+  const hy = CLASSIC ? (child ? 23 : 21) : child ? 22 : 20;
+  const hrx = CLASSIC ? (child ? 11.5 : 11) : child ? 10.5 : 9.5;
+  const hry = CLASSIC ? (child ? 11.5 : 12) : child ? 10.5 : 11;
   const skinHex = spec.special === "skeleton" ? P.bone : spec.special === "robot" ? P.iron : spec.skin ?? P.skin1;
   const skin = R(skinHex, 5, 0.55);
   const hairHex = spec.hair?.color;
@@ -63,7 +70,8 @@ export function drawPortrait(spec: CharacterSpec, expression: Expression = "norm
   shade(img, collar, outfit.type === "armor" ? R(P.iron, 6) : acc, { bevel: 2, gloss: outfit.type === "armor" });
 
   /* ---- head ---- */
-  const head = m().ellipse(cx, hy, hrx, hry);
+  // Classic: a rounder face with a softer chin.
+  const head = CLASSIC ? m().ellipse(cx, hy - 1, hrx + 0.4, hry - 1).poly([[cx - hrx + 1, hy + 2], [cx - 3, hy + hry - 0.5], [cx + 3, hy + hry - 0.5], [cx + hrx - 1, hy + 2]]) : m().ellipse(cx, hy, hrx, hry);
   if (spec.ears === "elf") for (const side of [-1, 1]) head.poly([[cx + side * (hrx - 1), hy - 2], [cx + side * (hrx + 5), hy - 6], [cx + side * (hrx - 1), hy + 3]]);
   shade(img, head, skin, { bevel: 4, round: 0.4, alpha: spec.special === "ghost" ? 200 : 255 });
 
@@ -73,7 +81,8 @@ export function drawPortrait(spec: CharacterSpec, expression: Expression = "norm
   const ey = hy + 1, exs = [cx - 4, cx + 4];
   const browY = expression === "surprised" ? ey - 5 : ey - 4;
   const browC = hairHex ? parseHex(dark(hairHex, -0.3)) : parseHex("#5a3e32"); // no hair: a neutral dark brown
-  if (spec.special === "skeleton") {
+  if (CLASSIC && spec.special !== "skeleton" && spec.special !== "robot") classicFace(img, { cx, hy, expression, skinHex, hairHex, ghost: spec.special === "ghost", beard: Boolean(spec.beard) });
+  else if (spec.special === "skeleton") {
     for (const x of exs) shade(img, m().ellipse(x, ey, 2.4, 2.6), R("#1a1418", 4), { bevel: 1 });
     for (let x = cx - 3; x <= cx + 3; x += 2) img.set(x, hy + 7, parseHex("#f0ead8"));
     img.set(cx, hy + 4, parseHex("#3a3030"));
@@ -104,11 +113,15 @@ export function drawPortrait(spec: CharacterSpec, expression: Expression = "norm
     front.subtract(m().rect(0, hy - 2, S, S));
     if (style === "spiky") for (let k = -2; k <= 2; k++) front.poly([[cx + k * 4 - 3, top + 4], [cx + k * 4, top - 5 + Math.abs(k)], [cx + k * 4 + 3, top + 4]]);
     if (style === "messy") for (const [dx, dy] of [[-7, -1], [-2, -3], [4, -2], [8, 0]] as const) front.ellipse(cx + dx, top + 2 + dy, 3, 2.5);
-    // bangs over the forehead
-    for (let k = -2; k <= 2; k++) front.poly([[cx + k * 4 - 3, hy - 4], [cx + k * 4 - 1, hy - 1 + (k % 2 ? 0 : 1)], [cx + k * 4 + 2, hy - 4]]);
+    // bangs over the forehead (classic: separate pointed strands, longer at the sides)
+    if (CLASSIC) {
+      for (let k = -3; k <= 3; k++) { const bx = cx + k * 3.3; front.poly([[bx - 2.2, hy - 6], [bx + (k < 0 ? -0.8 : k > 0 ? 0.8 : 0), hy - 1 + (Math.abs(k) % 2 ? -1 : 0) + (Math.abs(k) === 3 ? 2 : 0)], [bx + 2.2, hy - 6]]); }
+      for (const side of [-1, 1]) front.poly([[cx + side * (hrx - 3), hy - 6], [cx + side * (hrx + 0.5), hy - 4], [cx + side * (hrx - 0.5), hy + 4]]);
+    } else for (let k = -2; k <= 2; k++) front.poly([[cx + k * 4 - 3, hy - 4], [cx + k * 4 - 1, hy - 1 + (k % 2 ? 0 : 1)], [cx + k * 4 + 2, hy - 4]]);
     if (style === "long" || style === "bob" || style === "twintails" || style === "ponytail") for (const side of [-1, 1]) front.rect(side < 0 ? cx - hrx - 1 : cx + hrx - 2, hy - 3, 3, style === "long" ? 14 : 8);
     shade(img, front, hair, { bevel: 3, gloss: true });
   }
+  if (CLASSIC && spec.special !== "skeleton" && spec.special !== "robot") classicBrows(img, { cx, hy, expression, hairHex });
 
   /* ---- headgear ---- */
   if (spec.headgear) {
@@ -125,8 +138,68 @@ export function drawPortrait(spec: CharacterSpec, expression: Expression = "norm
       case "veil": shade(img, m().ellipse(cx, hy - 1, hrx + 2, hry + 1).rect(cx - hrx - 2, hy - 1, hrx * 2 + 4, 16).subtract(m().ellipse(cx, hy + 1, hrx - 1.5, hry - 1.6)).subtract(m().rect(cx - hrx + 1, hy + 1, hrx * 2 - 2, 20)), c, { bevel: 2, round: 0.4 }); break;
     }
   }
-  outline(img, { fixed: OUTLINE });
+  outline(img, CLASSIC ? { amount: 0.45 } : { fixed: OUTLINE });
   return img.scale(2);
+}
+
+/** Classic brows, drawn over the bangs (so the expression still reads). */
+function classicBrows(img: Img, o: { cx: number; hy: number; expression: Expression; hairHex?: string }) {
+  const browC = o.hairHex ? parseHex(dark(o.hairHex, -0.35)) : parseHex("#5a3e32");
+  const ey = o.hy + 2;
+  for (const side of [-1, 1] as const) {
+    const x = o.cx + side * 5, outer = x + side * 2, inner = x - side * 1;
+    const tilt = o.expression === "angry" ? 1 : o.expression === "sad" ? -1 : 0;
+    const by = o.expression === "surprised" ? ey - 6 : ey - 4;
+    for (let k = 0; k <= 3; k++) { const bx = Math.round(inner + (outer - inner) * (k / 3)); img.set(bx, by + Math.round(tilt * (1 - k / 3) * 1.2), browC); }
+  }
+}
+
+/**
+ * The classic face: eyes a little lower and larger (lash line, coloured iris, white catch-light), thin brows,
+ * a small nose shadow, a small mouth and soft cheeks. Expressions change the eyes, brows and mouth.
+ */
+function classicFace(img: Img, o: { cx: number; hy: number; expression: Expression; skinHex: string; hairHex?: string; ghost: boolean; beard: boolean }) {
+  const { cx, hy, expression } = o;
+  const ink = parseHex("#2a1e2c");
+  const white = parseHex("#fbf8f2");
+  const irisBase = o.hairHex ? mix(parseHex(o.hairHex), parseHex("#2c3060"), 0.45) : parseHex("#3c3a6a");
+  const iris = shift(irisBase, -0.15), irisLight = shift(irisBase, 0.2);
+  const skinShadow = parseHex(dark(o.skinHex, -0.22));
+  const cheek = mix(parseHex(o.skinHex), parseHex("#f07890"), 0.4);
+  const ey = hy + 2;
+  for (const side of [-1, 1] as const) {
+    const x = cx + side * 5; // eye centre column
+    if (expression === "smile") {
+      // happy closed eyes: an arch
+      img.set(x - 1, ey, ink); img.set(x, ey - 1, ink); img.set(x + 1, ey, ink); img.set(x + side * 2, ey + 1, ink);
+    } else {
+      const topRow = expression === "angry" || expression === "sad" ? ey - 1 : ey - 2;
+      const bottom = ey + 1;
+      // iris
+      for (let y = topRow + 1; y <= bottom; y++) for (let dx = -1; dx <= 1; dx++) img.set(x + dx, y, y === bottom ? irisLight : iris);
+      if (expression === "surprised") { for (let y = topRow + 1; y <= bottom; y++) for (let dx = -1; dx <= 1; dx++) img.set(x + dx, y, white); img.set(x, ey, ink); }
+      else img.set(x, ey, ink); // pupil
+      // lash line (slanted for angry / sad)
+      for (let dx = -1; dx <= 2; dx++) {
+        const px = x + (side < 0 ? -dx : dx);
+        const slope = expression === "angry" ? (side * (px - x) < 0 ? 1 : 0) : expression === "sad" ? (side * (px - x) > 0 ? 1 : 0) : 0;
+        img.set(px, topRow + slope, ink);
+      }
+      if (expression !== "surprised") img.set(x - 1, topRow + 1, white); // catch-light
+    }
+    // cheeks
+    if (!o.ghost) { img.set(x - 1 + (side < 0 ? 0 : 1), ey + 3, cheek); img.set(x + (side < 0 ? 0 : 1), ey + 3, cheek); }
+  }
+  // nose
+  img.set(cx, ey + 3, skinShadow);
+  if (o.beard) return;
+  const my = ey + 6;
+  const mouth = parseHex("#8a3a48");
+  if (expression === "smile") { img.set(cx - 2, my - 1, ink); for (let dx = -1; dx <= 1; dx++) img.set(cx + dx, my, mouth); img.set(cx + 2, my - 1, ink); }
+  else if (expression === "surprised") { img.set(cx, my - 1, ink); img.set(cx - 1, my, ink); img.set(cx + 1, my, ink); img.set(cx, my, mouth); img.set(cx, my + 1, ink); }
+  else if (expression === "sad") { img.set(cx - 1, my, ink); img.set(cx, my - 1, ink); img.set(cx + 1, my, ink); img.set(cx - 5, ey + 2, parseHex("#7ac0f0")); }
+  else if (expression === "angry") { for (let dx = -2; dx <= 2; dx++) img.set(cx + dx, my + (Math.abs(dx) === 2 ? 1 : 0), ink); }
+  else { img.set(cx - 1, my, skinShadow); img.set(cx, my, mouth); img.set(cx + 1, my, skinShadow); }
 }
 
 /** 5 expressions side by side: 480×96 (columns 5, rows 1; face 0 = 普通 … 4 = 驚き). */

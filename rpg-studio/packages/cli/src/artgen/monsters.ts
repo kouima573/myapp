@@ -2,17 +2,19 @@
  * Monster sprites: 64×64 cells, 4 idle frames in one row (the layout drawEnemyPortrait cycles through).
  * Families are built from shaded masks; palette variants make the rest. Painted at native 64px.
  */
-import { Img, Mask, outline, parseHex, shade, shift, type Color } from "./core";
+import { Img, Mask, mix, outline, parseHex, shade, shift, type Color } from "./core";
 import { P, R } from "./paint";
 
 const N = 64;
 const OUT = parseHex("#1f1822");
 const m = () => new Mask(N, N);
 type Pal = { body: string; dark?: string; accent?: string; eye?: string };
-export interface MonsterSpec { id: string; name: string; tags: string[]; family: string; pal: Pal; extra?: string }
+export interface MonsterSpec { id: string; name: string; tags: string[]; family: string; pal: Pal; extra?: string; /** 画風。省略時は "classic"（ベタ塗りの陰影） */ look?: "classic" | "legacy" }
 
+/** Clean colour steps (no dithering) unless the legacy look is asked for. */
+let CLASSIC = true;
 function sh(img: Img, mask: Mask, base: string | Color[], opts: Parameters<typeof shade>[3] = {}) {
-  shade(img, mask, typeof base === "string" ? R(base, 6) : base, { bevel: 6, round: 0.7, ...opts });
+  shade(img, mask, typeof base === "string" ? R(base, 6) : base, { bevel: 6, round: 0.7, ...opts, ...(CLASSIC ? { dither: false } : {}) });
 }
 function eye(img: Img, x: number, y: number, r: number, iris: string = "#2a2034", white = true) {
   if (white) sh(img, m().ellipse(x, y, r, r * 1.1), R("#f4f0f0", 4, 0.4), { bevel: 2, rim: false });
@@ -26,26 +28,33 @@ function shadow(img: Img, cx: number, cy: number, rx: number, ry = 3) {
     if (d <= 1 && !img.alpha(x, y)) img.set(x, y, 0x101018, 80);
   }
 }
-const finish = (img: Img) => { outline(img, { fixed: OUT }); return img; };
+const finish = (img: Img) => { outline(img, CLASSIC ? { amount: 0.5 } : { fixed: OUT }); return img; };
 const bobOf = (f: number) => [0, -1, -2, -1][f]!;
 const flapOf = (f: number) => [0, 1, 2, 1][f]!;
 
 const FAMILIES: Record<string, (f: number, p: Pal, extra?: string) => Img> = {
   slime(f, p, extra) {
     const img = new Img(N, N);
+    // A wide, soft jelly dome with a rippled base (no pointed tip). "big" = the larger boss version.
+    const big = extra === "big" ? 5 : 0;
     const squash = [0, 1, 2, 1][f]!;
-    const w = 20 + squash, h = 17 - squash;
+    const w = 22 + big + squash, h = 13 + big - squash;
     const base = 56;
-    const body = m().ellipse(32, base - h, w, h + 2);
+    const body = m().ellipse(32, base - h + 1, w, h + 3);
     for (let y = base; y < N; y++) for (let x = 0; x < N; x++) body.off(x, y);
-    body.poly([[32 - 3, base - h * 2 - 1], [32 + 4, base - h * 2 - 6 + squash], [32 + 5, base - h * 2 + 2]]);
+    for (let x = 32 - w; x <= 32 + w; x += 6) body.ellipse(x + 1, base - 1, 3, 2); // drips along the base
     sh(img, body, p.body, { bevel: 9, round: 0.9, gloss: true });
-    // inner glossy highlight
-    for (const [dx, dy] of [[-10, -9], [-9, -10], [-8, -10], [-11, -8], [-11, -7]] as const) img.set(32 + dx, base - h + dy + 2, 0xffffff, 220);
-    eye(img, 25, base - h + 2, 3.2, p.eye ?? "#1a1420"); eye(img, 39, base - h + 2, 3.2, p.eye ?? "#1a1420");
-    const mouth = R(p.dark ?? shiftHex(p.body, -0.6), 4);
-    for (let x = 28; x <= 36; x++) img.set(x, base - h + 8 + (x === 28 || x === 36 ? -1 : 0), mouth[0]!);
-    if (extra === "crown") { const c = m().rect(25, base - h * 2 - 4, 14, 5); for (const dx of [25, 30, 35]) c.poly([[dx, base - h * 2 - 4], [dx + 2, base - h * 2 - 9], [dx + 4, base - h * 2 - 4]]); sh(img, c, P.gold, { bevel: 2, gloss: true }); }
+    // soft highlight on the upper left
+    for (const [dx, dy] of [[-12, -8], [-11, -9], [-10, -9], [-9, -9], [-13, -7], [-13, -6]] as const) img.set(32 + dx - Math.round(big / 2), base - h + dy + 2, 0xffffff, 200);
+    // face: small dark oval eyes with a shine, a tiny mouth, soft cheeks
+    const ey = base - h + 4, ink = parseHex(p.eye ?? "#1a1420");
+    for (const ex of [26, 38]) {
+      sh(img, m().ellipse(ex, ey, 2.2, 3.1), R(p.eye ?? "#1a1420", 3), { bevel: 1, rim: false });
+      img.set(ex - 1, ey - 2, 0xffffff); img.set(ex - 1, ey - 1, 0xffffff);
+    }
+    const cheek = mixHex(p.body, "#ff8aa0", 0.45);
+    for (const cx2 of [22, 42]) { img.set(cx2, ey + 3, cheek); img.set(cx2 + 1, ey + 3, cheek); }
+    img.set(31, ey + 3, ink); img.set(33, ey + 3, ink); img.set(32, ey + 4, ink);
     shadow(img, 32, base + 2, w + 2);
     return finish(img);
   },
@@ -287,11 +296,13 @@ const FAMILIES: Record<string, (f: number, p: Pal, extra?: string) => Img> = {
       return finish(img);
     }
     if (extra === "water") {
-      const y0 = 8 + bobOf(f);
-      const drop = m().ellipse(32, y0 + 32, 16, 17).poly([[19, y0 + 26], [32, y0], [45, y0 + 26]]);
-      sh(img, drop, c, { bevel: 8, gloss: true, alpha: 225 });
-      for (let k = 0; k < 6; k++) img.set(23 + k, y0 + 24 - k * 2, 0xffffff, 200);
-      eye(img, 26, y0 + 32, 2.8, "#1a2a4a"); eye(img, 38, y0 + 32, 2.8, "#1a2a4a");
+      // A curling wave spirit (not a drop): a round base with a crest that curls over to the left, foam on top.
+      const y0 = 8 + bobOf(f), sway = [0, 1, 2, 1][f]!;
+      const wave = m().ellipse(32, y0 + 38, 16, 11)
+        .poly([[17, y0 + 38], [16, y0 + 22], [22 + sway, y0 + 10], [34 + sway, y0 + 5], [45 + sway, y0 + 10], [47, y0 + 18], [41 + sway, y0 + 17], [35 + sway, y0 + 15], [31, y0 + 21], [34, y0 + 28], [47, y0 + 34], [47, y0 + 40]]);
+      sh(img, wave, c, { bevel: 7, gloss: true, alpha: 225 });
+      for (const [x, y] of [[23, 11], [27, 8], [31, 6], [35, 6], [39, 7], [43, 10], [45, 13]] as const) { img.set(x + sway, y0 + y, 0xffffff, 230); img.set(x + 1 + sway, y0 + y, 0xffffff, 230); }
+      for (const ex of [26, 37]) { sh(img, m().ellipse(ex, y0 + 36, 2, 2.8), R("#1a2a4a", 3), { bevel: 1, rim: false }); img.set(ex - 1, y0 + 34, 0xffffff); }
       shadow(img, 32, 59, 14, 2);
       return finish(img);
     }
@@ -360,15 +371,16 @@ const FAMILIES: Record<string, (f: number, p: Pal, extra?: string) => Img> = {
 };
 
 const shiftHex = (h: string, k: number) => `#${shift(parseHex(h), k).toString(16).padStart(6, "0")}`;
+const mixHex = (a: string, b: string, t: number) => mix(parseHex(a), parseHex(b), t);
 
 export const MONSTERS: MonsterSpec[] = [
   { id: "slime-green", name: "スライム", tags: ["slime", "weak"], family: "slime", pal: { body: "#5cc85c" } },
   { id: "slime-blue", name: "アオスライム", tags: ["slime", "water"], family: "slime", pal: { body: "#4a8ae8" } },
   { id: "slime-red", name: "ヒノスライム", tags: ["slime", "fire"], family: "slime", pal: { body: "#e8503a", eye: "#3a1010" } },
-  { id: "slime-metal", name: "はがねスライム", tags: ["slime", "rare"], family: "slime", pal: { body: "#b8c0cc" } },
+  { id: "slime-metal", name: "すいしょうスライム", tags: ["slime", "rare"], family: "slime", pal: { body: "#9ad8e0" } }, // id kept for existing projects
   { id: "slime-gold", name: "コガネスライム", tags: ["slime", "rare"], family: "slime", pal: { body: "#e8c040" } },
   { id: "slime-poison", name: "ドクスライム", tags: ["slime", "poison"], family: "slime", pal: { body: "#9a5ac8" } },
-  { id: "slime-king", name: "スライムの王", tags: ["slime", "boss"], family: "slime", pal: { body: "#40b0a0" }, extra: "crown" },
+  { id: "slime-king", name: "ぬしスライム", tags: ["slime", "boss"], family: "slime", pal: { body: "#3a9a78" }, extra: "big" }, // id kept for existing projects
   { id: "bat", name: "コウモリ", tags: ["bat", "cave", "flying"], family: "bat", pal: { body: "#6a4a8a" } },
   { id: "bat-vampire", name: "吸血コウモリ", tags: ["bat", "night", "flying"], family: "bat", pal: { body: "#8a2a3a", eye: "#f0e040" } },
   { id: "bat-ice", name: "氷のコウモリ", tags: ["bat", "ice", "flying"], family: "bat", pal: { body: "#6aa8d8", eye: "#2a4aa8" } },
@@ -423,6 +435,7 @@ export const MONSTERS: MonsterSpec[] = [
 export function renderMonsterSheet(spec: MonsterSpec): Img {
   const family = FAMILIES[spec.family];
   if (!family) throw new Error(`unknown monster family ${spec.family}`);
+  CLASSIC = (spec.look ?? "classic") === "classic";
   const sheet = new Img(N * 4, N);
   for (let f = 0; f < 4; f++) sheet.draw(family(f, spec.pal, spec.extra), f * N, 0);
   return sheet;

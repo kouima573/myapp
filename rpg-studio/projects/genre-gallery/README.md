@@ -31,7 +31,7 @@
 | 吟遊詩人の譜面台 | 作曲 | `composer.compose` |
 | ゴーレムの命令台 | プログラミング | `program.run` |
 | 鍛冶工房 | 工場・自動化 | `factory.line` |
-| 太鼓の精・石塊ゴーレム・なぞかけ狐・スライム王 | 戦闘モード（リズム・パズル・問答・アクション） | 敵の `battle.mode` |
+| 太鼓の精・石塊ゴーレム・なぞかけ狐・ぬしスライム | 戦闘モード（リズム・パズル・問答・アクション） | 敵の `battle.mode` |
 
 すべての遊び方と、ほかのジャンル（111）の作り方は `docs/genre-modules.md` と `docs/genre-atlas.md`（`pnpm rpg genres --query <言葉>`）にあります。自動プレイテスト: `tests/gallery.scenario.json`。
 

@@ -235,6 +235,39 @@
       }
     },
     {
+      "id": "tinymusic",
+      "name": "TinyMusic（AI作曲。ゲーム・動画向けをうたう）",
+      "categories": [
+        "bgm"
+      ],
+      "origin": "generated",
+      "summary": "言葉や雰囲気・テンポを指定して曲を作るAI作曲サービス。紹介サイトでは「ゲームにも使える商用ライセンス」とされる一方、別の紹介サイトの料金表では有料の各プランも「商用利用は含まれない」とあり、情報が食い違う。公式サイトと利用規約を工房では確認できていない（紹介サイトの情報。規約の原文は未確認）",
+      "checklist": [
+        "公式サイトの利用規約で、作った曲をゲームに入れて販売できるか確かめた",
+        "生成したときのプランと日付を素材の notes に記録した",
+        "曲だけを素材として配ったり売ったりしない"
+      ],
+      "creditRequired": "unknown",
+      "redistribution": "unknown",
+      "commercial": "unknown",
+      "automatedDownload": "manual",
+      "verifiedAt": null,
+      "defaultEnabled": false,
+      "integration": "link",
+      "research": {
+        "method": "secondary",
+        "checkedAt": "2026-11-28",
+        "urls": [
+          "https://www.producthunt.com/products/tinymusic",
+          "https://www.toolify.ai/tool/tiny-music",
+          "https://toolspedia.io/ai-tool/tinymusic/"
+        ]
+      },
+      "cautions": [
+        "公式の規約を確認できるまで、売るゲームには使わない"
+      ]
+    },
+    {
       "id": "kenney",
       "name": "Kenney",
       "url": "https://kenney.nl/assets",

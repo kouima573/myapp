@@ -30,6 +30,7 @@ export async function cmdArtCharacter(root: string, flags: Flags): Promise<numbe
   } catch (error) { console.log(`ERROR --spec を JSON として読めません: ${error instanceof Error ? error.message : String(error)}`); return 2; }
   let full: CharacterSpec;
   try { full = characterSpec({ id, name, from: str(flags, "from"), random: str(flags, "random"), spec }); } catch (error) { console.log(`ERROR ${error instanceof Error ? error.message : String(error)}`); return 1; }
+  if (str(flags, "look") === "legacy") full.look = "legacy";
   const assetId = `chr-${id}`;
   const file = path.join(root, ".rpg-studio", `${assetId}.png`);
   await fs.mkdir(path.dirname(file), { recursive: true });
@@ -59,6 +60,7 @@ export async function cmdArtMonster(root: string, flags: Flags): Promise<number>
     spec = str(flags, "random") && !str(flags, "from") && !str(flags, "family") ? { ...randomMonster(str(flags, "random")!, id, name) }
       : monsterSpec({ id, name, from: str(flags, "from"), family: str(flags, "family"), pal, extra: str(flags, "extra") === "none" ? null : str(flags, "extra") });
   } catch (error) { console.log(`ERROR ${error instanceof Error ? error.message : String(error)}`); return 1; }
+  if (str(flags, "look") === "legacy") spec = { ...spec, look: "legacy" as const };
   const assetId = `mon-${id}`;
   const file = path.join(root, ".rpg-studio", `${assetId}.png`);
   await fs.mkdir(path.dirname(file), { recursive: true });

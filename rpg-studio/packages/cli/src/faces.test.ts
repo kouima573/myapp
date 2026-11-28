@@ -27,6 +27,22 @@ describe("顔グラフィック・戦闘背景", () => {
     expect(renderPortraitSheet(spec).data).toEqual(renderPortraitSheet(spec).data); // 同じ部品なら同じ絵
   });
 
+  it("画風: 標準（すっきり）と旧スタイルを選べる。標準は陰影にディザを使わない", async () => {
+    const { drawCharacterFrame } = await import("./artgen/characters");
+    const spec = CHARACTERS[0]!;
+    const classic = drawCharacterFrame(spec, "down", 0), legacy = drawCharacterFrame({ ...spec, look: "legacy" }, "down", 0);
+    expect(classic.data).not.toEqual(legacy.data);
+    // Dithering shows up as checkerboard pairs: a pixel whose right and lower neighbours share a colour that differs from it.
+    const checker = (img: { w: number; h: number; data: Uint8ClampedArray }) => {
+      let n = 0;
+      const px = (x: number, y: number) => { const i = (y * img.w + x) * 4; return img.data[i + 3] ? (img.data[i]! << 16) | (img.data[i + 1]! << 8) | img.data[i + 2]! : -1; };
+      for (let y = 0; y < img.h - 1; y++) for (let x = 0; x < img.w - 1; x++) { const c = px(x, y), r = px(x + 1, y), d = px(x, y + 1), rd = px(x + 1, y + 1); if (c >= 0 && r >= 0 && c !== r && r === d && c === rd) n++; }
+      return n;
+    };
+    expect(checker(classic)).toBeLessThan(checker(legacy));
+    expect(drawPortrait({ ...spec, look: "legacy" }, "normal").data).not.toEqual(drawPortrait(spec, "normal").data);
+  });
+
   it("戦闘背景: 見本ごとに 640×448 の不透明な絵。シードで木や雲の位置が変わる", () => {
     const pics = BACKGROUND_PRESETS.map(p => renderBackgroundDesign(p));
     for (const img of pics) {

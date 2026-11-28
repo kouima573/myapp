@@ -14,7 +14,7 @@ import { BACKGROUNDS, renderBackground } from "./backgrounds";
 import { applyStyle, ART_STYLE_LABELS, type ArtStyle } from "./style";
 
 /** Bump when the drawing code changes in a way that alters output. */
-export const ARTGEN_VERSION = 1;
+export const ARTGEN_VERSION = 2;
 export const LIBRARY_FORMAT_VERSION = 1;
 export const SHEET_COLUMNS = 8;
 

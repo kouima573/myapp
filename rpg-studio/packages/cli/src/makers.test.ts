@@ -5,14 +5,15 @@ import { parseTileList } from "./characterCmd";
 
 describe("素材作り（敵・タイル）", () => {
   it("敵: 見本・種類・色・飾りから作る。種類に合わない飾りは断る", () => {
-    const moon = monsterSpec({ id: "moon", name: "月", family: "slime", pal: { body: "#8a7ae8" }, extra: "crown" });
-    expect(moon).toMatchObject({ family: "slime", extra: "crown", pal: { body: "#8a7ae8" } });
+    const moon = monsterSpec({ id: "moon", name: "月", family: "slime", pal: { body: "#8a7ae8" }, extra: "big" });
+    expect(moon).toMatchObject({ family: "slime", extra: "big", pal: { body: "#8a7ae8" } });
+    expect(() => monsterSpec({ id: "x", name: "x", family: "slime", extra: "crown" })).toThrow(/飾り/); // 王冠のスライムは作らない（既存作品を連想させるため）
     expect(() => monsterSpec({ id: "x", name: "x", family: "slime", extra: "wings" })).toThrow(/飾り/);
     expect(() => monsterSpec({ id: "x", name: "x", family: "no-such" })).toThrow();
     const sheet = renderMonsterSheet(moon);
     expect([sheet.w, sheet.h]).toEqual([256, 64]);
     expect(randomMonster(3)).toEqual(randomMonster(3));
-    expect(MONSTER_EXTRAS.slime).toContain("crown");
+    expect(MONSTER_EXTRAS.slime).toEqual(["big"]);
   });
 
   it("タイル: 模様・色・明るさを変え、動くタイルはコマごと、つながる床は9つの部品ごと入る", () => {

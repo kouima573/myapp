@@ -19,7 +19,7 @@ export const FAMILY_LABELS: Record<string, string> = {
   mushroom: "キノコ", plant: "植物", skeleton: "骸骨", slime: "スライム", snake: "ヘビ", spider: "クモ", wolf: "獣",
 };
 export const EXTRA_LABELS: Record<string, string> = {
-  crown: "王冠", tusks: "牙", sword: "剣", shield: "盾", robe: "ローブ", lantern: "灯火", vine: "つる", mandrake: "根っこ", wings: "翼",
+  crown: "王冠", big: "大きい（ぬし）", tusks: "牙", sword: "剣", shield: "盾", robe: "ローブ", lantern: "灯火", vine: "つる", mandrake: "根っこ", wings: "翼",
   fire: "炎", water: "水", wind: "風", thunder: "雷", earth: "岩", helmet: "かぶと",
 };
 

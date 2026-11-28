@@ -18,7 +18,7 @@ const WAYS: Array<{ id: Way; label: string; hint: string }> = [
   { id: "score", label: "楽譜で作曲（くわしく）", hint: "音を1つずつ置いて作る・おまかせの曲を直す" },
 ];
 
-const AI_IDS = ["soundraw", "suno", "aiva", "stable-audio"];
+const AI_IDS = ["soundraw", "suno", "aiva", "stable-audio", "tinymusic"];
 const STYLES = [
   { id: "chip", ja: "8ビット風（昔のゲーム機のような音）", en: "8-bit chiptune" },
   { id: "orch", ja: "オーケストラ", en: "orchestral" },
@@ -203,7 +203,8 @@ function AiSection({ onImport }: { onImport: () => void }) {
     <div className="prompt-box"><code>{en}</code><button className="button" onClick={() => copy(en)}>コピー（英語）</button></div>
     <p className="small"><b>大事なこと</b>: 無料プランで作った曲は、たいてい<b>売るゲームには使えません</b>。有料プランに入っている間に作った曲だけが商用に使える、というサービスが多く、あとから有料にしても前の曲は商用にならないことがあります。既存の曲名・歌手名・作曲家名を注文に入れないでください。</p>
     <ul className="way-list">{services.map(s => <li key={s.id}>
-      <a href={s.url} target="_blank" rel="noopener noreferrer"><b>{s.name}</b> <ExternalLink size={11} /></a>
+      {s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer"><b>{s.name}</b> <ExternalLink size={11} /></a>
+        : <span><b>{s.name}</b> <span className="small text-amber">公式サイトを確認できていません</span>{(s as { research?: { urls?: string[] } }).research?.urls?.[0] && <> ・ <a href={(s as { research?: { urls?: string[] } }).research!.urls![0]} target="_blank" rel="noopener noreferrer">紹介ページ <ExternalLink size={11} /></a></>}</span>}
       <span className="small">{s.summary}</span>
       {(s as { cautions?: string[] }).cautions?.map(c => <span key={c} className="small text-amber">注意: {c}</span>)}
     </li>)}</ul>

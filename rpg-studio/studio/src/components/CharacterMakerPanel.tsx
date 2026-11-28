@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Dices, Download, Plus } from "lucide-react";
 import type { AssetEntry, GameContent } from "@rpg/schema";
 import {
-  BODY_TYPES, CHARACTERS, drawCharacterFrame, EARS, FACINGS, HAIR_STYLES, HEADGEARS, ITEMS, OUTFITS, PART_LABELS, randomCharacter, renderCharacterSheet, SPECIALS,
-  type CharacterSpec,
+  BODY_TYPES, CHARACTERS, drawCharacterFrame, EARS, FACINGS, HAIR_STYLES, HEADGEARS, ITEMS, LOOK_LABELS, OUTFITS, PART_LABELS, randomCharacter, renderCharacterSheet, SPECIALS,
+  type CharacterSpec, type Look,
 } from "../../../packages/cli/src/artgen/characters";
 import { download } from "../lib/browserExport";
 import { EXPRESSIONS, EXPRESSION_LABELS, renderPortraitSheet } from "../../../packages/cli/src/artgen/portraits";
@@ -102,6 +102,7 @@ export default function CharacterMakerPanel({ store, content }: { store: Project
     <canvas ref={canvas} className="character-preview" width={512} height={128} aria-label="歩くキャラクターの見本（下・左・右・上）" />
     <div className="face-preview"><canvas ref={faceCanvas} width={480} height={96} aria-label="顔グラフィック（表情5つ）" /><div className="face-labels">{EXPRESSIONS.map((e, i) => <span key={e}>{i}: {EXPRESSION_LABELS[e]}</span>)}</div></div>
     <div className="character-parts">
+      <label>画風<select value={spec.look ?? "classic"} onChange={e => set(s => { s.look = e.target.value === "legacy" ? "legacy" : undefined; })}>{(Object.keys(LOOK_LABELS) as Look[]).map(l => <option key={l} value={l}>{LOOK_LABELS[l]}</option>)}</select></label>
       <label>体型{select(spec.body ?? "adult", BODY_TYPES, v => set(s => { s.body = v; }))}</label>
       <label>肌{color(spec.skin, v => set(s => { s.skin = v; }), "#f2d0b0")}</label>
       <label>髪型{select(spec.hair?.style, HAIR_STYLES, v => set(s => { s.hair = v ? { style: v, color: s.hair?.color ?? "#7a4a2a" } : undefined; }), "なし（帽子など）")}{spec.hair && color(spec.hair.color, v => set(s => { s.hair!.color = v; }))}</label>

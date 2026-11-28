@@ -429,7 +429,7 @@
       "path": "assets/characters/chr-hero-swordsman.png",
       "kind": "character",
       "mimeType": "image/png",
-      "bytes": 3705,
+      "bytes": 3645,
       "source": "内蔵ドット絵ジェネレーター（rpg art generate ／ library/）",
       "license": "MIT（rpg-studio リポジトリのライセンス。内蔵ジェネレーターによるオリジナル生成物）",
       "origin": "generated",
@@ -439,7 +439,7 @@
       "notes": "共有素材ライブラリ（library/）の「剣士の若者」。内蔵ジェネレーターによるオリジナル生成物。",
       "generator": {
         "tool": "rpg art generate",
-        "version": 1,
+        "version": 2,
         "libraryId": "chr-hero-swordsman"
       },
       "tileWidth": 64,
@@ -460,7 +460,7 @@
       "path": "assets/characters/chr-knight.png",
       "kind": "character",
       "mimeType": "image/png",
-      "bytes": 3692,
+      "bytes": 3377,
       "source": "内蔵ドット絵ジェネレーター（rpg art generate ／ library/）",
       "license": "MIT（rpg-studio リポジトリのライセンス。内蔵ジェネレーターによるオリジナル生成物）",
       "origin": "generated",
@@ -470,7 +470,7 @@
       "notes": "共有素材ライブラリ（library/）の「騎士」。内蔵ジェネレーターによるオリジナル生成物。",
       "generator": {
         "tool": "rpg art generate",
-        "version": 1,
+        "version": 2,
         "libraryId": "chr-knight"
       },
       "tileWidth": 64,
@@ -491,7 +491,7 @@
       "path": "assets/characters/chr-mage.png",
       "kind": "character",
       "mimeType": "image/png",
-      "bytes": 3625,
+      "bytes": 3417,
       "source": "内蔵ドット絵ジェネレーター（rpg art generate ／ library/）",
       "license": "MIT（rpg-studio リポジトリのライセンス。内蔵ジェネレーターによるオリジナル生成物）",
       "origin": "generated",
@@ -501,7 +501,7 @@
       "notes": "共有素材ライブラリ（library/）の「魔法使い」。内蔵ジェネレーターによるオリジナル生成物。",
       "generator": {
         "tool": "rpg art generate",
-        "version": 1,
+        "version": 2,
         "libraryId": "chr-mage"
       },
       "tileWidth": 64,
@@ -522,7 +522,7 @@
       "path": "assets/characters/chr-priest.png",
       "kind": "character",
       "mimeType": "image/png",
-      "bytes": 3038,
+      "bytes": 3007,
       "source": "内蔵ドット絵ジェネレーター（rpg art generate ／ library/）",
       "license": "MIT（rpg-studio リポジトリのライセンス。内蔵ジェネレーターによるオリジナル生成物）",
       "origin": "generated",
@@ -532,7 +532,7 @@
       "notes": "共有素材ライブラリ（library/）の「司祭」。内蔵ジェネレーターによるオリジナル生成物。",
       "generator": {
         "tool": "rpg art generate",
-        "version": 1,
+        "version": 2,
         "libraryId": "chr-priest"
       },
       "tileWidth": 64,
@@ -553,7 +553,7 @@
       "path": "assets/characters/chr-merchant.png",
       "kind": "character",
       "mimeType": "image/png",
-      "bytes": 3228,
+      "bytes": 3294,
       "source": "内蔵ドット絵ジェネレーター（rpg art generate ／ library/）",
       "license": "MIT（rpg-studio リポジトリのライセンス。内蔵ジェネレーターによるオリジナル生成物）",
       "origin": "generated",
@@ -563,7 +563,7 @@
       "notes": "共有素材ライブラリ（library/）の「商人」。内蔵ジェネレーターによるオリジナル生成物。",
       "generator": {
         "tool": "rpg art generate",
-        "version": 1,
+        "version": 2,
         "libraryId": "chr-merchant"
       },
       "tileWidth": 64,
@@ -584,7 +584,7 @@
       "path": "assets/characters/chr-elder.png",
       "kind": "character",
       "mimeType": "image/png",
-      "bytes": 3509,
+      "bytes": 3323,
       "source": "内蔵ドット絵ジェネレーター（rpg art generate ／ library/）",
       "license": "MIT（rpg-studio リポジトリのライセンス。内蔵ジェネレーターによるオリジナル生成物）",
       "origin": "generated",
@@ -594,7 +594,7 @@
       "notes": "共有素材ライブラリ（library/）の「長老」。内蔵ジェネレーターによるオリジナル生成物。",
       "generator": {
         "tool": "rpg art generate",
-        "version": 1,
+        "version": 2,
         "libraryId": "chr-elder"
       },
       "tileWidth": 64,
@@ -615,7 +615,7 @@
       "path": "assets/characters/chr-villager-woman.png",
       "kind": "character",
       "mimeType": "image/png",
-      "bytes": 3149,
+      "bytes": 2893,
       "source": "内蔵ドット絵ジェネレーター（rpg art generate ／ library/）",
       "license": "MIT（rpg-studio リポジトリのライセンス。内蔵ジェネレーターによるオリジナル生成物）",
       "origin": "generated",
@@ -625,7 +625,7 @@
       "notes": "共有素材ライブラリ（library/）の「村の女」。内蔵ジェネレーターによるオリジナル生成物。",
       "generator": {
         "tool": "rpg art generate",
-        "version": 1,
+        "version": 2,
         "libraryId": "chr-villager-woman"
       },
       "tileWidth": 64,
@@ -646,7 +646,7 @@
       "path": "assets/characters/chr-child-girl.png",
       "kind": "character",
       "mimeType": "image/png",
-      "bytes": 2964,
+      "bytes": 2743,
       "source": "内蔵ドット絵ジェネレーター（rpg art generate ／ library/）",
       "license": "MIT（rpg-studio リポジトリのライセンス。内蔵ジェネレーターによるオリジナル生成物）",
       "origin": "generated",
@@ -656,7 +656,7 @@
       "notes": "共有素材ライブラリ（library/）の「女の子」。内蔵ジェネレーターによるオリジナル生成物。",
       "generator": {
         "tool": "rpg art generate",
-        "version": 1,
+        "version": 2,
         "libraryId": "chr-child-girl"
       },
       "tileWidth": 64,
@@ -677,7 +677,7 @@
       "path": "assets/characters/chr-catfolk.png",
       "kind": "character",
       "mimeType": "image/png",
-      "bytes": 3455,
+      "bytes": 3297,
       "source": "内蔵ドット絵ジェネレーター（rpg art generate ／ library/）",
       "license": "MIT（rpg-studio リポジトリのライセンス。内蔵ジェネレーターによるオリジナル生成物）",
       "origin": "generated",
@@ -687,7 +687,7 @@
       "notes": "共有素材ライブラリ（library/）の「猫の獣人」。内蔵ジェネレーターによるオリジナル生成物。",
       "generator": {
         "tool": "rpg art generate",
-        "version": 1,
+        "version": 2,
         "libraryId": "chr-catfolk"
       },
       "tileWidth": 64,
@@ -708,7 +708,7 @@
       "path": "assets/characters/chr-dwarf.png",
       "kind": "character",
       "mimeType": "image/png",
-      "bytes": 3422,
+      "bytes": 3432,
       "source": "内蔵ドット絵ジェネレーター（rpg art generate ／ library/）",
       "license": "MIT（rpg-studio リポジトリのライセンス。内蔵ジェネレーターによるオリジナル生成物）",
       "origin": "generated",
@@ -718,7 +718,7 @@
       "notes": "共有素材ライブラリ（library/）の「ドワーフの鍛冶師」。内蔵ジェネレーターによるオリジナル生成物。",
       "generator": {
         "tool": "rpg art generate",
-        "version": 1,
+        "version": 2,
         "libraryId": "chr-dwarf"
       },
       "tileWidth": 64,
@@ -739,7 +739,7 @@
       "path": "assets/characters/chr-guard.png",
       "kind": "character",
       "mimeType": "image/png",
-      "bytes": 3649,
+      "bytes": 3285,
       "source": "内蔵ドット絵ジェネレーター（rpg art generate ／ library/）",
       "license": "MIT（rpg-studio リポジトリのライセンス。内蔵ジェネレーターによるオリジナル生成物）",
       "origin": "generated",
@@ -749,7 +749,7 @@
       "notes": "共有素材ライブラリ（library/）の「門番」。内蔵ジェネレーターによるオリジナル生成物。",
       "generator": {
         "tool": "rpg art generate",
-        "version": 1,
+        "version": 2,
         "libraryId": "chr-guard"
       },
       "tileWidth": 64,
@@ -770,7 +770,7 @@
       "path": "assets/characters/chr-ghost.png",
       "kind": "character",
       "mimeType": "image/png",
-      "bytes": 2162,
+      "bytes": 1671,
       "source": "内蔵ドット絵ジェネレーター（rpg art generate ／ library/）",
       "license": "MIT（rpg-studio リポジトリのライセンス。内蔵ジェネレーターによるオリジナル生成物）",
       "origin": "generated",
@@ -780,7 +780,7 @@
       "notes": "共有素材ライブラリ（library/）の「幽霊」。内蔵ジェネレーターによるオリジナル生成物。",
       "generator": {
         "tool": "rpg art generate",
-        "version": 1,
+        "version": 2,
         "libraryId": "chr-ghost"
       },
       "tileWidth": 64,
@@ -801,7 +801,7 @@
       "path": "assets/enemies/mon-slime-green.png",
       "kind": "enemy",
       "mimeType": "image/png",
-      "bytes": 1654,
+      "bytes": 1096,
       "source": "内蔵ドット絵ジェネレーター（rpg art generate ／ library/）",
       "license": "MIT（rpg-studio リポジトリのライセンス。内蔵ジェネレーターによるオリジナル生成物）",
       "origin": "generated",
@@ -811,7 +811,7 @@
       "notes": "共有素材ライブラリ（library/）の「スライム」。内蔵ジェネレーターによるオリジナル生成物。",
       "generator": {
         "tool": "rpg art generate",
-        "version": 1,
+        "version": 2,
         "libraryId": "mon-slime-green"
       },
       "tileWidth": 64,
@@ -826,17 +826,17 @@
       "path": "assets/enemies/mon-slime-king.png",
       "kind": "enemy",
       "mimeType": "image/png",
-      "bytes": 1812,
+      "bytes": 1283,
       "source": "内蔵ドット絵ジェネレーター（rpg art generate ／ library/）",
       "license": "MIT（rpg-studio リポジトリのライセンス。内蔵ジェネレーターによるオリジナル生成物）",
       "origin": "generated",
       "sourceId": "builtin-art",
       "creditRequired": false,
       "redistributable": true,
-      "notes": "共有素材ライブラリ（library/）の「スライムの王」。内蔵ジェネレーターによるオリジナル生成物。",
+      "notes": "共有素材ライブラリ（library/）の「ぬしスライム」。内蔵ジェネレーターによるオリジナル生成物。",
       "generator": {
         "tool": "rpg art generate",
-        "version": 1,
+        "version": 2,
         "libraryId": "mon-slime-king"
       },
       "tileWidth": 64,
@@ -851,7 +851,7 @@
       "path": "assets/enemies/mon-golem-crystal.png",
       "kind": "enemy",
       "mimeType": "image/png",
-      "bytes": 1676,
+      "bytes": 1057,
       "source": "内蔵ドット絵ジェネレーター（rpg art generate ／ library/）",
       "license": "MIT（rpg-studio リポジトリのライセンス。内蔵ジェネレーターによるオリジナル生成物）",
       "origin": "generated",
@@ -861,7 +861,7 @@
       "notes": "共有素材ライブラリ（library/）の「水晶の巨人」。内蔵ジェネレーターによるオリジナル生成物。",
       "generator": {
         "tool": "rpg art generate",
-        "version": 1,
+        "version": 2,
         "libraryId": "mon-golem-crystal"
       },
       "tileWidth": 64,
@@ -876,7 +876,7 @@
       "path": "assets/enemies/mon-eye.png",
       "kind": "enemy",
       "mimeType": "image/png",
-      "bytes": 2076,
+      "bytes": 1858,
       "source": "内蔵ドット絵ジェネレーター（rpg art generate ／ library/）",
       "license": "MIT（rpg-studio リポジトリのライセンス。内蔵ジェネレーターによるオリジナル生成物）",
       "origin": "generated",
@@ -886,7 +886,7 @@
       "notes": "共有素材ライブラリ（library/）の「浮遊眼」。内蔵ジェネレーターによるオリジナル生成物。",
       "generator": {
         "tool": "rpg art generate",
-        "version": 1,
+        "version": 2,
         "libraryId": "mon-eye"
       },
       "tileWidth": 64,
@@ -901,7 +901,7 @@
       "path": "assets/enemies/mon-bat.png",
       "kind": "enemy",
       "mimeType": "image/png",
-      "bytes": 1598,
+      "bytes": 1542,
       "source": "内蔵ドット絵ジェネレーター（rpg art generate ／ library/）",
       "license": "MIT（rpg-studio リポジトリのライセンス。内蔵ジェネレーターによるオリジナル生成物）",
       "origin": "generated",
@@ -911,7 +911,7 @@
       "notes": "共有素材ライブラリ（library/）の「コウモリ」。内蔵ジェネレーターによるオリジナル生成物。",
       "generator": {
         "tool": "rpg art generate",
-        "version": 1,
+        "version": 2,
         "libraryId": "mon-bat"
       },
       "tileWidth": 64,
@@ -926,7 +926,7 @@
       "path": "assets/enemies/mon-wolf.png",
       "kind": "enemy",
       "mimeType": "image/png",
-      "bytes": 1625,
+      "bytes": 1329,
       "source": "内蔵ドット絵ジェネレーター（rpg art generate ／ library/）",
       "license": "MIT（rpg-studio リポジトリのライセンス。内蔵ジェネレーターによるオリジナル生成物）",
       "origin": "generated",
@@ -936,7 +936,7 @@
       "notes": "共有素材ライブラリ（library/）の「灰色狼」。内蔵ジェネレーターによるオリジナル生成物。",
       "generator": {
         "tool": "rpg art generate",
-        "version": 1,
+        "version": 2,
         "libraryId": "mon-wolf"
       },
       "tileWidth": 64,
@@ -951,7 +951,7 @@
       "path": "assets/enemies/mon-elemental-fire.png",
       "kind": "enemy",
       "mimeType": "image/png",
-      "bytes": 1608,
+      "bytes": 1362,
       "source": "内蔵ドット絵ジェネレーター（rpg art generate ／ library/）",
       "license": "MIT（rpg-studio リポジトリのライセンス。内蔵ジェネレーターによるオリジナル生成物）",
       "origin": "generated",
@@ -961,7 +961,7 @@
       "notes": "共有素材ライブラリ（library/）の「火の精」。内蔵ジェネレーターによるオリジナル生成物。",
       "generator": {
         "tool": "rpg art generate",
-        "version": 1,
+        "version": 2,
         "libraryId": "mon-elemental-fire"
       },
       "tileWidth": 64,
@@ -976,7 +976,7 @@
       "path": "assets/enemies/mon-skeleton.png",
       "kind": "enemy",
       "mimeType": "image/png",
-      "bytes": 1546,
+      "bytes": 1256,
       "source": "内蔵ドット絵ジェネレーター（rpg art generate ／ library/）",
       "license": "MIT（rpg-studio リポジトリのライセンス。内蔵ジェネレーターによるオリジナル生成物）",
       "origin": "generated",
@@ -986,7 +986,7 @@
       "notes": "共有素材ライブラリ（library/）の「骸骨兵」。内蔵ジェネレーターによるオリジナル生成物。",
       "generator": {
         "tool": "rpg art generate",
-        "version": 1,
+        "version": 2,
         "libraryId": "mon-skeleton"
       },
       "tileWidth": 64,
@@ -1093,7 +1093,7 @@
       "path": "assets/enemies/mon-bee.png",
       "kind": "enemy",
       "mimeType": "image/png",
-      "bytes": 1634,
+      "bytes": 1584,
       "source": "内蔵ドット絵ジェネレーター（rpg art generate ／ library/）",
       "license": "MIT（rpg-studio リポジトリのライセンス。内蔵ジェネレーターによるオリジナル生成物）",
       "origin": "generated",
@@ -1103,7 +1103,7 @@
       "notes": "共有素材ライブラリ（library/）の「大蜂」。内蔵ジェネレーターによるオリジナル生成物。",
       "generator": {
         "tool": "rpg art generate",
-        "version": 1,
+        "version": 2,
         "libraryId": "mon-bee"
       },
       "tileWidth": 64,
