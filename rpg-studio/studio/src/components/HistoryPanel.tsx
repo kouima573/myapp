@@ -2,7 +2,9 @@ import { useCallback, useEffect, useState } from "react";
 import { History as HistoryIcon, RefreshCw, RotateCcw } from "lucide-react";
 import type { HistoryEntryView } from "../../../packages/local-server/src/protocol";
 import { summarizeChange } from "../../../packages/local-server/src/summary";
-import type { ProjectSource } from "../lib/source";
+import type { PreviewSource, ProjectSource } from "../lib/source";
+import { deleteSnapshot, listSnapshots, SNAPSHOT_LIMIT, type BrowserSnapshot } from "../lib/browserProjects";
+import { snapshotNow } from "../lib/backup";
 import { fileWord, type ProjectStore } from "../lib/useProject";
 
 const SOURCE_LABEL: Record<HistoryEntryView["source"], string> = { studio: "工房で保存", outside: "外部（AI・エディター）", restore: "履歴から復元" };
@@ -23,8 +25,9 @@ export default function HistoryPanel({ store, source }: { store: ProjectStore; s
 
   if (!source.history) return <div className="panel-page history-panel"><h2><HistoryIcon size={18} /> 保存履歴</h2>
     <SessionSteps store={store} />
-    <p className="muted">ブラウザ版は、このブラウザに最新の状態を自動で保存します。上の「この工房での操作」は、ページを開き直すと消えます（手元の工房 <code>pnpm studio</code> では、ファイルごとの保存履歴が残ります）。</p>
-    <p className="muted">節目ごとに、左の欄の下にある「ZIPに書き出す」で残しておくと、いつでもその時点に戻せます。</p></div>;
+    <BrowserSnapshots store={store} source={source as PreviewSource} />
+    <p className="muted">「この工房での操作」は、ページを開き直すと消えます。「自動の控え」は、AIの返事を取り込む前と1日1回、このブラウザに残します（作品ごとに新しい{SNAPSHOT_LIMIT}件）。</p>
+    <p className="muted">どちらもこのブラウザの中だけにあります。節目ごとに、左の欄の下にある「ZIPに書き出す」で手元に残してください（手元の工房 <code>pnpm studio</code> では、ファイルごとの保存履歴も残ります）。</p></div>;
 
   const restore = async (entry: HistoryEntryView) => {
     if (!source.restoreHistory) return;
@@ -90,5 +93,45 @@ function SessionSteps({ store }: { store: ProjectStore }) {
         </li>;
       })}
     </ol>
+  </section>;
+}
+
+/** 自動の控え（ブラウザ版）: copies kept before AI imports and once a day; going back to one is itself one undo step. */
+function BrowserSnapshots({ store, source }: { store: ProjectStore; source: PreviewSource }) {
+  const [list, setList] = useState<BrowserSnapshot[] | null>(null);
+  const projectId = source.project?.id;
+  const refresh = useCallback(() => { if (projectId) listSnapshots(projectId).then(setList, () => setList([])); else setList([]); }, [projectId]);
+  useEffect(refresh, [refresh]);
+  if (!projectId) return null;
+  const differs = (snap: BrowserSnapshot) => Object.keys(snap.texts).filter(f => store.texts[f] !== snap.texts[f]);
+  const restore = async (snap: BrowserSnapshot) => {
+    const files = differs(snap);
+    if (!files.length) { store.log("info", "この控えと今の内容は同じです"); return; }
+    const when = new Date(snap.at).toLocaleString();
+    if (!window.confirm(`${when} の控え（${snap.label}）に戻します。\n変わるもの: ${files.map(f => fileWord(f, store.texts)).join("・")}\n戻す前の内容も控えに残し、上の「元に戻す」でも取り消せます。`)) return;
+    await snapshotNow(store, "控えに戻す前");
+    store.beginGroup(`${when} の控えに戻す`);
+    for (const f of files) store.setFileText(f, snap.texts[f]!);
+    store.endGroup();
+    const added = Object.keys(store.texts).filter(f => snap.texts[f] === undefined);
+    store.log("ok", `${when} の控えに戻しました（${files.map(f => fileWord(f, store.texts)).join("・")}）${added.length ? `。そのあとに作ったファイル（${added.join(", ")}）は残しています` : ""}`);
+    refresh();
+  };
+  return <section className="timeline">
+    <h3>自動の控え（このブラウザ）</h3>
+    {list === null ? <p className="muted small">読み込み中…</p> : !list.length ? <p className="muted small">まだありません（AIの返事を取り込む前と、1日1回作られます）。</p> :
+      <ol className="history-list">
+        {list.map(snap => {
+          const files = differs(snap);
+          return <li key={snap.id} className="history-entry">
+            <div className="history-head"><time>{new Date(snap.at).toLocaleString()}</time><b>{snap.label}</b></div>
+            <div className="muted small">{files.length ? `今と違うもの: ${files.map(f => fileWord(f, store.texts)).join("・")}` : "今の内容と同じです"}</div>
+            <div className="row">
+              <button disabled={!files.length} onClick={() => void restore(snap)}><RotateCcw size={13} /> この控えに戻す</button>
+              <button className="icon-button" title="この控えを消す" onClick={() => { if (window.confirm("この控えを消しますか？")) void deleteSnapshot(snap.id).then(refresh); }}>消す</button>
+            </div>
+          </li>;
+        })}
+      </ol>}
   </section>;
 }

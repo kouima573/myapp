@@ -3,6 +3,7 @@ import { runScenario, ScenarioSchema } from "../../../packages/engine/src/scenar
 import { withModules } from "../../../packages/modules/src/index";
 import { summarizeChange } from "../../../packages/local-server/src/summary";
 import { fileWord, type ProjectStore } from "./useProject";
+import { snapshotNow } from "./backup";
 
 export interface CheckedProposal { set?: ChangeSet; next: Record<string, string>; changed: string[]; notes: string[]; summary: string[]; problems: string[]; outside: string[] }
 
@@ -35,6 +36,8 @@ export function checkProposal(store: ProjectStore, answer: string, inside?: (tar
 
 /** Saves a checked proposal as one undo step. */
 export function takeProposal(store: ProjectStore, checked: CheckedProposal, from = "AIの変更案") {
+  // the browser version keeps a copy first (undo is lost when the page is closed; this copy is not)
+  void snapshotNow(store, `${from}を取り込む前`);
   store.beginGroup(`${from}を取り込む`);
   for (const file of checked.changed) if (checked.next[file] !== undefined) store.setFileText(file, checked.next[file]!);
   store.endGroup();

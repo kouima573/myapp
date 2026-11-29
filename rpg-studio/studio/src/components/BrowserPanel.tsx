@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ClipboardCopy, Download, ExternalLink, FileText, FolderOpen, FolderPlus, Gamepad2, Trash2, Upload, HardDrive, Code2 } from "lucide-react";
 import { deleteProject, listProjects, putProject, setCurrentProjectId, freeId, askPersistent, type BrowserProject } from "../lib/browserProjects";
-import { download, playableZip, projectZip } from "../lib/browserExport";
+import { download, playableZip } from "../lib/browserExport";
+import { daysWords, exportProjectZip } from "../lib/backup";
 import { IMPORT_ACCEPTS, importGameZip } from "../lib/importGame";
 import { blankProject } from "../lib/blank";
 import { blankExperience } from "../lib/blankExperience";
@@ -122,10 +123,8 @@ export default function BrowserPanel({ store, source }: { store: ProjectStore; s
     open(id);
   });
   const exportProject = () => run("プロジェクトの書き出し", async () => {
-    const id = source.project?.id ?? "sample";
-    const { bytes, missing } = await projectZip(id, store.texts, source.project);
-    download(`${id}.zip`, bytes);
-    store.log(missing.length ? "warn" : "ok", missing.length ? `書き出しました。見つからない素材: ${missing.join(", ")}` : `${id}.zip を書き出しました（手元の工房・Codex・Claude Code でそのまま開けます）`);
+    const { name, missing } = await exportProjectZip(store);
+    store.log(missing.length ? "warn" : "ok", missing.length ? `書き出しました。見つからない素材: ${missing.join(", ")}` : `${name} を書き出しました（手元の工房・Codex・Claude Code でそのまま開けます）`);
   });
   const exportPlayable = () => run("遊べる形での書き出し", async () => {
     const { bytes, name, files, totalBytes } = await playableZip(store.texts, source.project, source.codeIsSample());
@@ -189,7 +188,7 @@ export default function BrowserPanel({ store, source }: { store: ProjectStore; s
 
     <section id="bp-current">
       <h3>いま開いている作品</h3>
-      <p><b>{current ? current.title : "見本（まだ保存していません）"}</b>{current ? <span className="muted small">　ID: {current.id}・最終保存 {new Date(current.updatedAt).toLocaleString()}</span> : <span className="muted small">　編集すると、自動でこのブラウザにコピーが保存されます</span>}</p>
+      <p><b>{current ? current.title : "見本（まだ保存していません）"}</b>{current ? <span className="muted small">　ID: {current.id}・最終保存 {new Date(current.updatedAt).toLocaleString()}・ZIPに書き出したのは{current.exportedAt ? daysWords(current.exportedAt) : "まだ"}</span> : <span className="muted small">　編集すると、自動でこのブラウザにコピーが保存されます</span>}</p>
       <div className="row">
         <button disabled={!!busy} onClick={() => void exportProject()}><Download size={13} /> プロジェクトをZIPで書き出す</button>
         {busy && <span className="muted small">{busy}中…</span>}

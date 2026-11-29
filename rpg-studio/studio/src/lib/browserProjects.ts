@@ -12,25 +12,35 @@ export interface BrowserProject {
   files: Record<string, Blob>;
   createdAt: string;
   updatedAt: string;
+  /** When this project was last saved as a project ZIP (the only copy outside this browser). */
+  exportedAt?: string;
 }
 
-const DB = "rpg-studio-browser", STORE = "projects", CURRENT_KEY = "rpg-studio-browser-current";
+/** 自動の控え: the project's texts at one moment (before an AI import, once a day…), kept in this browser. */
+export interface BrowserSnapshot { id: string; projectId: string; at: string; label: string; texts: Record<string, string> }
+
+const DB = "rpg-studio-browser", STORE = "projects", SNAPSHOTS = "snapshots", CURRENT_KEY = "rpg-studio-browser-current";
+/** How many automatic copies each project keeps (the oldest are dropped). */
+export const SNAPSHOT_LIMIT = 20;
 
 function open(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     if (typeof indexedDB === "undefined") { reject(new Error("このブラウザでは保存領域（IndexedDB）が使えません")); return; }
-    const req = indexedDB.open(DB, 1);
-    req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(STORE)) req.result.createObjectStore(STORE, { keyPath: "id" }); };
+    const req = indexedDB.open(DB, 2);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains(STORE)) req.result.createObjectStore(STORE, { keyPath: "id" });
+      if (!req.result.objectStoreNames.contains(SNAPSHOTS)) req.result.createObjectStore(SNAPSHOTS, { keyPath: "id" }).createIndex("projectId", "projectId");
+    };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error ?? new Error("保存領域を開けません"));
   });
 }
-async function tx<T>(mode: IDBTransactionMode, run: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> {
+async function tx<T>(mode: IDBTransactionMode, run: (store: IDBObjectStore) => IDBRequest<T>, storeName = STORE): Promise<T> {
   const db = await open();
   try {
     return await new Promise<T>((resolve, reject) => {
-      const t = db.transaction(STORE, mode);
-      const req = run(t.objectStore(STORE));
+      const t = db.transaction(storeName, mode);
+      const req = run(t.objectStore(storeName));
       t.oncomplete = () => resolve(req.result);
       t.onerror = () => reject(t.error ?? new Error("保存に失敗しました"));
       t.onabort = () => reject(t.error ?? new Error("保存が中断されました（空き容量が足りない可能性があります）"));
@@ -40,8 +50,35 @@ async function tx<T>(mode: IDBTransactionMode, run: (store: IDBObjectStore) => I
 
 export const listProjects = async (): Promise<BrowserProject[]> => ((await tx("readonly", s => s.getAll())) as BrowserProject[]).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 export const getProject = async (id: string): Promise<BrowserProject | undefined> => (await tx("readonly", s => s.get(id))) as BrowserProject | undefined;
-export const putProject = async (p: BrowserProject): Promise<void> => { await tx("readwrite", s => s.put({ ...p, updatedAt: new Date().toISOString() })); };
-export const deleteProject = async (id: string): Promise<void> => { await tx("readwrite", s => s.delete(id)); };
+/** Saves a project. `touch: false` keeps its updatedAt (for bookkeeping like exportedAt, not edits). */
+export const putProject = async (p: BrowserProject, opts: { touch?: boolean } = {}): Promise<void> => { await tx("readwrite", s => s.put(opts.touch === false ? { ...p } : { ...p, updatedAt: new Date().toISOString() })); };
+export const deleteProject = async (id: string): Promise<void> => {
+  await tx("readwrite", s => s.delete(id));
+  for (const snap of await listSnapshots(id).catch(() => [])) await tx("readwrite", s => s.delete(snap.id), SNAPSHOTS);
+};
+
+/* ---------------------------------------------------------- automatic copies (自動の控え) */
+/** Newest first. */
+export async function listSnapshots(projectId: string): Promise<BrowserSnapshot[]> {
+  const all = (await tx("readonly", s => s.index("projectId").getAll(projectId), SNAPSHOTS)) as BrowserSnapshot[];
+  return all.sort((a, b) => b.at.localeCompare(a.at));
+}
+/** Keeps a copy of the texts; the oldest copies beyond SNAPSHOT_LIMIT are removed. */
+export async function putSnapshot(projectId: string, label: string, texts: Record<string, string>): Promise<BrowserSnapshot> {
+  const at = new Date().toISOString();
+  const snap: BrowserSnapshot = { id: `${projectId}@${at}`, projectId, at, label, texts: { ...texts } };
+  await tx("readwrite", s => s.put(snap), SNAPSHOTS);
+  const old = (await listSnapshots(projectId)).slice(SNAPSHOT_LIMIT);
+  for (const o of old) await tx("readwrite", s => s.delete(o.id), SNAPSHOTS);
+  return snap;
+}
+export const deleteSnapshot = async (id: string): Promise<void> => { await tx("readwrite", s => s.delete(id), SNAPSHOTS); };
+
+/** Days since the project was last exported (or created, if never), and whether it changed since. */
+export function exportAge(p: Pick<BrowserProject, "exportedAt" | "createdAt" | "updatedAt">, now = Date.now()): { days: number; changedSince: boolean; never: boolean } {
+  const base = p.exportedAt ?? p.createdAt;
+  return { days: Math.floor((now - Date.parse(base)) / 86_400_000), changedSince: !p.exportedAt || p.updatedAt > p.exportedAt, never: !p.exportedAt };
+}
 
 export function currentProjectId(): string | null { try { return localStorage.getItem(CURRENT_KEY); } catch { return null; } }
 export function setCurrentProjectId(id: string | null) { try { if (id) localStorage.setItem(CURRENT_KEY, id); else localStorage.removeItem(CURRENT_KEY); } catch { /* private mode */ } }

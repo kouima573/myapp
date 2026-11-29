@@ -261,6 +261,7 @@ export class PreviewSource implements ProjectSource {
     this.onSaved?.("saving");
     this.saveTimer = window.setTimeout(() => {
       if (!this.project) return;
+      this.project.updatedAt = new Date().toISOString();
       putProject(this.project).then(() => this.onSaved?.("saved"), error => this.onSaved?.("error", error instanceof Error ? error.message : String(error)));
     }, 400);
   }

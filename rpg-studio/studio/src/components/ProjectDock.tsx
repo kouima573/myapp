@@ -1,7 +1,7 @@
-import { useRef, useState, type DragEvent } from "react";
-import { Download, FolderOpen, Loader2, Upload } from "lucide-react";
-import { download, projectZip } from "../lib/browserExport";
-import { setCurrentProjectId } from "../lib/browserProjects";
+import { useEffect, useRef, useState, type DragEvent } from "react";
+import { AlertTriangle, Download, FolderOpen, Loader2, Upload } from "lucide-react";
+import { exportAge, setCurrentProjectId } from "../lib/browserProjects";
+import { dailySnapshot, daysWords, EXPORT_REMIND_DAYS, exportProjectZip } from "../lib/backup";
 import { IMPORT_ACCEPTS, importGameZip } from "../lib/importGame";
 import type { PreviewSource } from "../lib/source";
 import type { ProjectStore } from "../lib/useProject";
@@ -14,6 +14,15 @@ export default function ProjectDock({ store, source, onList }: { store: ProjectS
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState<"" | "import" | "export">("");
   const [over, setOver] = useState(false);
+  const [exportedAt, setExportedAt] = useState(source.project?.exportedAt);
+  const project = source.project;
+  const age = project ? exportAge({ ...project, exportedAt }) : null;
+  // remind when there are changes that exist only in this browser for a while
+  const overdue = Boolean(age && age.changedSince && age.days >= (age.never ? 1 : EXPORT_REMIND_DAYS));
+  useEffect(() => {
+    void dailySnapshot(store);
+    if (overdue && project) store.log("warn", `「${project.title}」は${age!.never ? "まだ一度も" : `${age!.days}日間`}ZIPに書き出していません。このブラウザのデータが消えると戻せないので、左下の「ZIPに書き出す」で手元に残してください`);
+  }, [project?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const importFile = async (file: File) => {
     setBusy("import");
@@ -31,10 +40,9 @@ export default function ProjectDock({ store, source, onList }: { store: ProjectS
   const exportZip = async () => {
     setBusy("export");
     try {
-      const id = source.project?.id ?? "sample";
-      const { bytes, missing } = await projectZip(id, store.texts, source.project);
-      download(`${id}.zip`, bytes);
-      store.log(missing.length ? "warn" : "ok", missing.length ? `${id}.zip を書き出しました。見つからない素材: ${missing.join(", ")}` : `${id}.zip を書き出しました（ほかのブラウザ・PCでは「作ったゲームを取り込む」で開けます）`);
+      const { name, missing } = await exportProjectZip(store);
+      setExportedAt(source.project?.exportedAt);
+      store.log(missing.length ? "warn" : "ok", missing.length ? `${name} を書き出しました。見つからない素材: ${missing.join(", ")}` : `${name} を書き出しました（ほかのブラウザ・PCでは「作ったゲームを取り込む」で開けます）`);
     } catch (error) {
       store.log("error", `書き出せませんでした: ${error instanceof Error ? error.message : String(error)}`);
     } finally { setBusy(""); }
@@ -56,6 +64,9 @@ export default function ProjectDock({ store, source, onList }: { store: ProjectS
       </button>
       <button className="button tiny" onClick={onList} title="このブラウザに保存した作品の一覧・切り替え・新しく作る・公開準備"><FolderOpen size={12} /> 作品の一覧</button>
     </div>
+    {project && <p className={`project-dock-note ${overdue ? "is-overdue" : "muted"}`} title="作品はこのブラウザの中に自動で保存されます。ブラウザのデータを消すと失われるので、ときどきZIPに書き出して手元に残してください">
+      {overdue && <AlertTriangle size={11} />}{exportedAt ? `ZIPに書き出したのは${daysWords(exportedAt)}` : "まだZIPに書き出していません"}{age?.changedSince && exportedAt ? "（そのあと変更あり）" : ""}
+    </p>}
     <p className="project-dock-note muted">このブラウザに自動で保存。ZIPはここに落としても取り込めます</p>
   </div>;
 }
