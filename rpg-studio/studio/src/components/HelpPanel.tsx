@@ -7,6 +7,7 @@ import { unreachableMaps } from "../lib/world";
 import { GLOSSARY } from "../lib/glossary";
 import type { ProjectStore } from "../lib/useProject";
 import SaveInfo from "./SaveInfo";
+import InstallCard from "./InstallCard";
 
 /** ヘルプ: 用語集 (010)・完成までのチェックリスト (011)・よくある失敗 (014)・スマホで作る／遊ぶ (017)・保存について・見本を元に戻す (020). */
 type Tab = "check" | "faq" | "words" | "save" | "mobile";
@@ -77,6 +78,7 @@ export default function HelpPanel({ store, content }: { store: ProjectStore; con
       <dl className="glossary">{GLOSSARY.map(g => <div key={g.term}><dt>{g.term}{g.also ? <span className="muted small">（{g.also.join("・")}）</span> : null}</dt><dd>{g.text}</dd></div>)}</dl>
     </>}
     {tab === "save" && <>
+      <InstallCard />
       <h2>作ったものの保存について</h2>
       <SaveInfo />
     </>}

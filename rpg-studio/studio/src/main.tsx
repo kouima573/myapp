@@ -9,9 +9,14 @@ import "./styles.css";
 import { setCurrentProjectId } from "./lib/browserProjects";
 import { openShowcaseProject, SHOWCASE_HASH } from "./lib/importGame";
 import { OPEN_SECTION_KEY } from "./components/StartScreen";
+import { startPwa } from "./lib/pwa";
+
+const localStudio = Boolean(document.querySelector(`meta[name="${LOCAL_TOKEN_META}"]`)?.getAttribute("content"));
+// 工房をこの端末に入れる（公開サイトの工房だけ。sw.js は build-site が作る）
+startPwa({ register: import.meta.env.PROD && !localStudio });
 
 // 公開サイトの「工房で中を見る」(studio/#showcase): 見本作をこのブラウザに入れて開く。
-if (location.hash === SHOWCASE_HASH && !document.querySelector(`meta[name="${LOCAL_TOKEN_META}"]`)?.getAttribute("content")) {
+if (location.hash === SHOWCASE_HASH && !localStudio) {
   history.replaceState(null, "", location.pathname + location.search);
   openShowcaseProject().then(id => { try { sessionStorage.setItem(OPEN_SECTION_KEY, "map"); } catch { /* private mode */ } setCurrentProjectId(id); location.reload(); }, (error: unknown) => {
     window.alert(`見本作を開けませんでした:\n${error instanceof Error ? error.message : String(error)}`);

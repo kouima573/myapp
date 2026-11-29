@@ -6,6 +6,7 @@ import { blankProject } from "../lib/blank";
 import { blankExperience } from "../lib/blankExperience";
 import { sampleProjectTexts } from "../lib/source";
 import SaveInfo from "./SaveInfo";
+import InstallCard from "./InstallCard";
 
 /** Session flag: the person chose to look at the bundled sample (so the start screen is not shown again in this tab). */
 export const SAMPLE_CHOSEN_KEY = "rpg-studio:sample-chosen";
@@ -75,6 +76,8 @@ export default function StartScreen({ onSample }: { onSample: () => void }) {
       <img src="./favicon.svg" alt="" width={40} height={40} />
       <div><h1>RPGシステム工房</h1><p className="muted">思いついたものを、ゲームにする。作ったものは、このブラウザに自動で保存されます。</p></div>
     </header>
+
+    <InstallCard compact />
 
     <section className="start-card primary start-idea">
       <h2><Lightbulb size={18} /> どんなゲームを作りたい？</h2>

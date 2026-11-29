@@ -24,11 +24,14 @@ const WHEN_LOST: Array<[string, string]> = [
   ["シークレット（プライベート）モードで作った", "ウィンドウを閉じると消えます"],
   ["別のブラウザ・別のパソコンやスマホで開いた", "見えません（元のブラウザには残っています）。ZIPで持っていけば続きができます"],
   ["端末の空き容量がほとんどない", "ブラウザが古いデータを消すことがあります"],
-  ["iPhone・iPad で、しばらく（目安7日）この工房を開かなかった", "Safari の決まりで、消えることがあります"],
+  ["iPhone・iPad の Safari で、しばらく（目安7日）この工房を開かなかった", "Safari の決まりで、消えることがあります（ホーム画面に入れた工房なら、消えない見込みだと Apple は説明しています）"],
 ];
 
 export function IosNote() {
-  return <p className="save-info-ios"><AlertTriangle size={14} /> <span><b>iPhone・iPad をお使いの方へ</b>: Safari の決まりで、この工房をしばらく（目安7日）開かないと、作ったものが消えることがあります。区切りのいい所で「ZIPに書き出す」で残してください。</span></p>;
+  const home = (navigator as Navigator & { standalone?: boolean }).standalone === true;
+  return home
+    ? <p className="save-info-ios is-ok"><span><b>ホーム画面に入れた工房で使っています。</b>Safari で開くより消えにくい保存場所です。それでも、区切りのいい所で「ZIPに書き出す」で残しておくと安心です。</span></p>
+    : <p className="save-info-ios"><AlertTriangle size={14} /> <span><b>iPhone・iPad をお使いの方へ</b>: Safari で開いて使うと、この工房をしばらく（目安7日）開かないうちに、作ったものが消えることがあります。<b>ホーム画面に追加して使う</b>のがおすすめです。区切りのいい所で「ZIPに書き出す」で残してください。</span></p>;
 }
 
 export default function SaveInfo({ compact = false }: { compact?: boolean }) {
@@ -42,7 +45,8 @@ export default function SaveInfo({ compact = false }: { compact?: boolean }) {
     {apple && <IosNote />}
     <ul>
       <li><b>保存ボタンはありません。</b>変えるたびに、すぐ自動で保存されます（画面の上に「保存済み」と出ます）。</li>
-      <li><b>保存先は、このブラウザの中</b>です。パソコンやスマホのフォルダには書きません。</li>
+      <li><b>保存先は、この端末のブラウザの中</b>です。パソコンやスマホのフォルダには書かず、どこにも送られません。</li>
+      <li><b>工房をこの端末に入れる（インストール）と</b>、次からはネットにつながなくても開けます。</li>
       <li><b>閉じても、電源を切っても大丈夫。</b>次に同じブラウザで開くと、最後の作品の続きから始まります。</li>
       <li><b>ブラウザの外に残すのは「ZIPに書き出す」だけ</b>です。区切りのいい所で書き出しておくと安心です。そのZIPは「作ったゲームを取り込む」で、ほかのブラウザ・パソコン・スマホでも開けます。</li>
       <li><b>スマホでも作れます。</b>画面が狭いので、マップを塗るような細かい作業はパソコンが向いています。スマホとパソコンの間はZIPで行き来します。</li>

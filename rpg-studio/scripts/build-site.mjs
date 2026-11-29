@@ -19,11 +19,58 @@ await copy("dist/game/genre-gallery", "gallery");
 await copy("dist/game/lock-on-the-ripper", "lockon");
 await copy("dist/samples", "samples");
 await copy("dist/runtime", "runtime");
+
+// 工房をこの端末に入れる（PWA）: 工房と、書き出しに使うゲームエンジン（runtime）の全ファイルを端末に保存する sw.js。
+// 端末の保存分を先に使う（ネットにつながなくても開ける）。新しい版は裏で保存し、工房をすべて閉じて開き直すと切り替わる。
+{
+  const { createHash } = await import("node:crypto");
+  const list = async (dir, prefix) => {
+    const outFiles = [];
+    const walkDir = async d => { for (const e of await fs.readdir(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) await walkDir(p); else outFiles.push(p); } };
+    await walkDir(dir);
+    return outFiles.sort().map(p => ({ file: p, url: prefix + path.relative(dir, p).split(path.sep).join("/") }));
+  };
+  const files = [...await list(path.join(out, "studio"), "./"), ...await list(path.join(out, "runtime"), "../runtime/")].filter(f => f.url !== "./sw.js");
+  const hash = createHash("sha256");
+  for (const f of files) { hash.update(f.url); hash.update(await fs.readFile(f.file)); }
+  const urls = files.map(f => f.url).map(u => (u === "./index.html" ? "./" : u));
+  if (!urls.includes("./index.html")) urls.push("./index.html");
+  await fs.writeFile(path.join(out, "studio", "sw.js"), `// 自動生成（scripts/build-site.mjs）。工房をこの端末に入れて、ネットにつながなくても使えるようにする。
+// 端末に保存した分を先に使う。新しい版は裏で保存し、工房をすべて閉じて開き直すと（または「いま切り替える」で）切り替わる。
+const CACHE = "studio-${hash.digest("hex").slice(0, 12)}";
+const FILES = ${JSON.stringify(urls)};
+self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" }))))); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("studio-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("message", e => { if (e.data === "skipWaiting") self.skipWaiting(); });
+self.addEventListener("fetch", e => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+  e.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    // the studio's own pages always open from the device
+    if (req.mode === "navigate" && url.pathname.startsWith(new URL("./", self.registration.scope).pathname)) {
+      const page = await cache.match(new URL("./index.html", self.registration.scope).href);
+      if (page) return page;
+    }
+    const hit = await cache.match(req, { ignoreSearch: true });
+    if (hit) return hit;
+    try {
+      const res = await fetch(req);
+      // keep what the studio fetched later too (the showcase ZIP…), so it also opens offline next time
+      if (res.ok && res.type === "basic") cache.put(req, res.clone());
+      return res;
+    } catch { return Response.error(); }
+  })());
+});
+`);
+}
 await fs.copyFile(path.join(root, "studio", "public", "favicon.svg"), path.join(out, "favicon.svg")).catch(() => {});
 
 // 共有したとき（note・X など）に出る絵と説明。og:image は絶対URLが要るので、公開先のURLを SITE_URL で渡す（既定は Cloudflare Pages の名前）。
 const siteUrl = (process.env.SITE_URL || "https://rpg-studio.pages.dev").replace(/\/+$/, "");
-const SITE_DESC = "思いついたゲームを、ブラウザだけで形にする工房。インストール不要・無料。発想を書くと使える部品が見つかり、ChatGPT・Claude などに頼む文も作れます。作ったものはこのブラウザに保存され、遊べる形で書き出せます。";
+const SITE_DESC = "思いついたゲームを、ブラウザだけで形にする工房。無料。パソコンやスマホに入れれば、ネットにつながなくても使えます。発想を書くと使える部品が見つかり、ChatGPT・Claude などに頼む文も作れます。作ったものは端末の中に保存され、遊べる形で書き出せます。";
 const LOCKON_DESC = "1888年、霧雨の廃駅で起きた殺人を、夜明けまでに解く推理ゲーム。証拠を集め、証言を崩し、真実を誰に渡すかを選ぶ（10の結末）。ブラウザでそのまま遊べます。RPGシステム工房だけで作った見本作です。";
 const ogTags = (title, pagePath, desc = SITE_DESC, image = "og.jpg") => `<meta name="description" content="${desc}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="RPGシステム工房"><meta property="og:title" content="${title}">
@@ -64,8 +111,9 @@ ${ogTags("RPGシステム工房 — 思いついたゲームを、ブラウザ�
 <style>${pageStyle}</style></head><body><main>
 <div class="brand"><img src="favicon.svg" alt=""><h1>RPGシステム工房</h1></div>
 <p class="lead">思いついたゲームを、ブラウザだけで形にする工房。</p>
-<p>インストール不要・無料。マップを塗って人を置き、会話や戦闘、育成のしかけまで作れます。ChatGPT・Claude などのAIに頼む文も工房が作り、返事は工房が確かめてから取り込みます。作ったものはこのブラウザの中に保存され、遊べる形で書き出せます。</p>
+<p>無料。マップを塗って人を置き、会話や戦闘、育成のしかけまで作れます。ChatGPT・Claude などのAIに頼む文も工房が作り、返事は工房が確かめてから取り込みます。作ったものは端末の中に保存され、遊べる形で書き出せます。</p>
 <div class="cta"><a class="go" href="./studio/">工房を開く</a><a class="sub" href="./lockon/">見本作を遊ぶ</a></div>
+<div class="note"><p><b>パソコンやスマホに入れて使えます。</b>工房を開いて「この端末に入れる」を押すと（iPhone・iPad は共有ボタン →「ホーム画面に追加」）、アプリのように入ります。次からはネットにつながなくても開けます。<a href="#install">入れ方</a></p></div>
 
 <section class="showcase">
 <h2>見本作: lock-on the ripper</h2>
@@ -96,9 +144,18 @@ ${ogTags("RPGシステム工房 — 思いついたゲームを、ブラウザ�
 <figure><img class="shot" src="shot-ai.jpg" alt="スキルボードの画面で、AIの返事を確かめた結果が出ている" width="1440" height="900" loading="lazy"><figcaption>AIの返事を貼ると、工房が確かめてから取り込みます。1回の「元に戻す」で、取り込む前に戻れます。</figcaption></figure>
 <div class="note"><p>工房の中でAIは動きません。依頼文を自分で ChatGPT・Claude などに貼って使います。工房から外のサービスには何も送りません。</p></div>
 
+<h2 id="install">この端末に入れて使う</h2>
+<p>工房は、パソコンやスマホにアプリのように入れられます。入れるときに一度だけネットにつなげば、<b>次からはネットにつながなくても開けます</b>。作ったものも端末の中に保存されます。</p>
+<table class="facts"><thead><tr><th>端末</th><th>入れ方</th></tr></thead><tbody>
+<tr><td>パソコン（Chrome・Edge）</td><td>工房を開き、上の「この端末に入れる」を押す（アドレスバーの右のインストールのしるしからも入れられます）</td></tr>
+<tr><td>Android（Chrome）</td><td>工房を開き、「この端末に入れる」を押す（メニュー →「アプリをインストール」からも）</td></tr>
+<tr><td>iPhone・iPad（Safari）</td><td>工房を開き、共有ボタン →「ホーム画面に追加」→「追加」</td></tr>
+</tbody></table>
+<p>入れたあとは、デスクトップやアプリの一覧、ホーム画面の「RPG工房」から開きます。新しい版が出たときは、ネットにつながったときに裏で受け取り、次に開いたときに切り替わります。</p>
+
 <h2>はじめ方</h2>
 <ol class="steps">
-<li>「<a href="./studio/">工房を開く</a>」を押す（パソコンのブラウザがおすすめです）</li>
+<li>「<a href="./studio/">工房を開く</a>」を押す（パソコンのブラウザがおすすめです）。続けて使うなら「この端末に入れる」を押しておく</li>
 <li>作りたいゲームをひとことで書いて「この発想で作りはじめる」を押す</li>
 <li>「はじめての5分」の手順どおりに進めると、話しかけられる人がいる1場面が遊べます</li>
 </ol>
@@ -114,7 +171,8 @@ ${ogTags("RPGシステム工房 — 思いついたゲームを、ブラウザ�
 <h2>作ったものの保存について</h2>
 <ul>
 <li><b>保存ボタンはありません。</b>変えるたびに、すぐ自動で保存されます。</li>
-<li><b>保存先は、使っているブラウザの中</b>です。パソコンやスマホのフォルダには書かず、工房の運営側にも送られません。</li>
+<li><b>保存先は、その端末のブラウザの中</b>です。パソコンやスマホのフォルダには書かず、工房の運営側にも送られません。</li>
+<li><b>工房をこの端末に入れると</b>、次からはネットにつながなくても開けます。</li>
 <li><b>閉じても、電源を切っても大丈夫。</b>次に同じブラウザで開くと、続きから始まります。</li>
 <li><b>ブラウザの外に残すのは「ZIPに書き出す」だけ</b>です。区切りのいい所で書き出しておくと安心です。ZIPは、ほかのブラウザ・パソコン・スマホで「作ったゲームを取り込む」から開けます。</li>
 <li><b>スマホでも作れます。</b>画面が狭いので、細かい作業はパソコンが向いています。</li>
@@ -125,7 +183,7 @@ ${ogTags("RPGシステム工房 — 思いついたゲームを、ブラウザ�
 <tr><td>シークレット（プライベート）モードで作った</td><td>ウィンドウを閉じると消えます</td></tr>
 <tr><td>別のブラウザ・別のパソコンやスマホで開いた</td><td>見えません（元のブラウザには残っています）。ZIPで持っていけば続きができます</td></tr>
 <tr><td>端末の空き容量がほとんどない</td><td>ブラウザが古いデータを消すことがあります</td></tr>
-<tr><td>iPhone・iPad で、しばらく（目安7日）工房を開かなかった</td><td>Safari の決まりで、消えることがあります</td></tr>
+<tr><td>iPhone・iPad の Safari で、しばらく（目安7日）工房を開かなかった</td><td>Safari の決まりで、消えることがあります（ホーム画面に入れた工房なら、消えない見込みだと Apple は説明しています）</td></tr>
 </tbody></table>
 <p>詳しくは「<a href="./about.html">使い方の約束</a>」（データの扱い・AI・作ったものの権利・推奨環境）をご覧ください。</p>
 <footer><a href="./about.html">使い方の約束</a><a href="./studio/">工房を開く</a><span id="site-version">版: ${siteVersion || "（不明）"}　ビルド: ${builtAt}（日本時間）</span></footer>
@@ -144,12 +202,14 @@ ${ogTags("使い方の約束 — RPGシステム工房", "/about.html")}
 <h2>データの扱い</h2>
 <ul>
 <li>作ったゲームのデータ（文章・絵・音）は、使っているブラウザの保存領域（IndexedDB）に保存されます。工房の運営側のサーバーへ送る仕組みはありません。</li>
+<li>工房は、パソコンやスマホにアプリのように入れられます（工房の「この端末に入れる」、iPhone・iPad は共有ボタン →「ホーム画面に追加」）。入れると工房のファイル一式が端末に保存され、次からはネットにつながなくても開けます。新しい版は、ネットにつながったときに受け取ります。</li>
+<li>iPhone・iPad では、ホーム画面に入れた工房と Safari で開いた工房は、保存場所が別です。Safari で作った作品は、ZIPに書き出してから、ホーム画面の工房で取り込んでください。</li>
 <li>工房のページは、外部のサービスに接続しません。素材サイトや音楽AIなどのリンクを自分で開いたときだけ、そのサイトに移ります。</li>
 <li>工房のページにアクセス解析の仕組みは入れていません。配信元（Cloudflare Pages）には、一般的なアクセスの記録が残ります。</li>
 <li>保存はこの端末・このブラウザだけです。ほかのブラウザやパソコンで続けるときは「ZIPに書き出す」で持っていき、「作ったゲームを取り込む」で開きます。ブラウザのデータを消すと作品も消えるので、大事な作品はZIPで手元に残してください。</li>
 <li>保存ボタンはありません。変えるたびに自動で保存され、閉じても電源を切っても、次に同じブラウザで開けば続きから始まります。</li>
 <li>パソコンやスマホのフォルダには書きません。ブラウザの外に残す方法は「ZIPに書き出す」だけです。</li>
-<li>作ったものが消えるのは、ブラウザの「閲覧履歴・サイトデータを消去」をしたとき、シークレット（プライベート）モードのウィンドウを閉じたとき、端末の空き容量がほとんどなくブラウザが消したときです。iPhone・iPad では、Safari の決まりで、しばらく（目安7日）工房を開かないと消えることがあります。</li>
+<li>作ったものが消えるのは、ブラウザの「閲覧履歴・サイトデータを消去」をしたとき、シークレット（プライベート）モードのウィンドウを閉じたとき、端末の空き容量がほとんどなくブラウザが消したときです。iPhone・iPad の Safari では、Safari の決まりで、しばらく（目安7日）工房を開かないと消えることがあります（ホーム画面に入れた工房なら、消えない見込みだと Apple は説明しています）。</li>
 <li>工房は1日1回と、AIの返事を取り込む前に、自動で控えを残します。ただし控えも同じブラウザの中にあるので、ブラウザのデータごと消えると一緒に消えます。</li>
 <li>遊ぶ側のゲームのセーブも、遊んだブラウザの中に保存されます。</li>
 </ul>
