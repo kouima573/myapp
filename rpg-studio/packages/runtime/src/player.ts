@@ -367,13 +367,19 @@ export function mountGame(host: HTMLElement, options: MountOptions): GameHandle 
   fsBtn.type = "button";
   fsBtn.title = "全画面表示の切り替え";
   fsBtn.setAttribute("aria-label", "全画面表示の切り替え");
-  fsBtn.style.cssText = "position:absolute;top:8px;left:50%;transform:translateX(-50%);opacity:.75;z-index:12;background:rgba(13,17,14,.68);color:#e9e2cb;border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:3px 8px;font-size:13px;cursor:pointer;line-height:1.2";
+  // top-right corner, outside the HUD (the HUD keeps clear of it), so it never covers the map name or the gauges
   fsBtn.addEventListener("click", event => {
     event.stopPropagation();
     if (document.fullscreenElement) void document.exitFullscreen?.();
     else void root.requestFullscreen?.();
   });
-  screen.append(canvas, pictureLayer, hud, fade, windowLayer, fsBtn);
+  /** The map's name, shown for a moment when you arrive (not kept on screen: the HUD stays small, the map visible). */
+  const mapBanner = el("div", "rpg-map-banner");
+  mapBanner.setAttribute("aria-hidden", "true");
+  let bannerMapId = "";
+  /** Steps walked since the page opened: the key hint goes away once you have moved around a little. */
+  let stepsWalked = 0;
+  screen.append(canvas, pictureLayer, hud, mapBanner, fade, windowLayer, fsBtn);
   if (fpsMeter) screen.append(fpsMeter);
   screen.append(live);
   const touch = el("div", "rpg-touch");
@@ -420,6 +426,7 @@ export function mountGame(host: HTMLElement, options: MountOptions): GameHandle 
     state = result.state;
     for (const cue of result.cues) {
       if (cue.kind === "moved") {
+        stepsWalked++;
         animator.enqueue({ x: state.player.x, y: state.player.y });
         trail = [{ ...cue.from, facing: state.player.facing, mapId: state.mapId }, ...trail.filter(t => t.mapId === state.mapId)].slice(0, 8);
         // The tile stepped on: its footstep sound and little effect (water splash, snow footprints…).
@@ -907,7 +914,14 @@ export function mountGame(host: HTMLElement, options: MountOptions): GameHandle 
     // HUD
     hud.replaceChildren();
     const left = el("div", "rpg-hud-left");
-    left.append(el("div", "rpg-hud-title", map?.title ?? state.mapId));
+    // the map's name: a banner when you arrive somewhere (also after a load), not a box that stays
+    if (state.mapId !== bannerMapId && !(menuOpen && atTitle)) {
+      bannerMapId = state.mapId;
+      mapBanner.textContent = map?.title ?? state.mapId;
+      mapBanner.classList.remove("is-on");
+      void mapBanner.offsetWidth; // restart the animation
+      mapBanner.classList.add("is-on");
+    }
     const hudVars = Object.entries(content.project.variables).filter(([, decl]) => decl.hud);
     if (hudVars.length) {
       const vars = el("div", "rpg-hud-vars");
@@ -934,7 +948,8 @@ export function mountGame(host: HTMLElement, options: MountOptions): GameHandle 
     }
     const objective = uiPrefs.showObjective && state.scene.kind === "field" ? currentObjectiveText() : "";
     if (objective) left.append(el("div", "rpg-hud-objective", `目標: ${objective}`));
-    if (uiPrefs.showControls && state.scene.kind === "field") left.append(el("div", "rpg-hud-vars", "操作: 矢印 / WASDで移動 · Enter / Zで決定 · Esc / Xでメニュー"));
+    // key hint: keyboards only (touch screens have their buttons), and only until you have walked a few steps
+    if (uiPrefs.showControls && state.scene.kind === "field" && stepsWalked < 6) left.append(el("div", "rpg-hud-vars rpg-hud-controls", "操作: 矢印 / WASDで移動 · Enter / Zで決定 · Esc / Xでメニュー"));
     const verbs = state.scene.kind === "field" ? availableVerbs() : [];
     if (verbs.length) {
       const bar = el("div", "rpg-verbs");
@@ -1522,7 +1537,8 @@ export function mountGame(host: HTMLElement, options: MountOptions): GameHandle 
     const stats = el("div", "rpg-menu-stats");
     const s = engine.stats(state);
     const lv = engine.levelInfo(state);
-    stats.textContent = content.project.hud?.hp === false ? heroName() : `${heroName()}${lv ? `　Lv${lv.level}` : ""}　HP ${state.player.hp}/${s.maxHp}${(s.maxMp ?? 0) > 0 ? `　MP ${state.player.mp ?? 0}/${s.maxMp}` : ""}${(s.maxSp ?? 0) > 0 ? `　SP ${state.player.sp ?? 0}/${s.maxSp}` : ""}　攻撃 ${s.attack}　防御 ${s.defense}${lv ? `　経験値 ${lv.exp}${lv.next === null ? "（最大）" : `／次まで ${lv.next - lv.exp}`}` : ""}`;
+    const here = content.maps[state.mapId]?.title;
+    stats.textContent = (here ? `いる場所: ${here}　` : "") + (content.project.hud?.hp === false ? heroName() : `${heroName()}${lv ? `　Lv${lv.level}` : ""}　HP ${state.player.hp}/${s.maxHp}${(s.maxMp ?? 0) > 0 ? `　MP ${state.player.mp ?? 0}/${s.maxMp}` : ""}${(s.maxSp ?? 0) > 0 ? `　SP ${state.player.sp ?? 0}/${s.maxSp}` : ""}　攻撃 ${s.attack}　防御 ${s.defense}${lv ? `　経験値 ${lv.exp}${lv.next === null ? "（最大）" : `／次まで ${lv.next - lv.exp}`}` : ""}`);
     menu.appendChild(stats);
     // Sections can be reordered, renamed, hidden or shown on a condition (project.menu).
     const section = (title: string, key: string) => { const h = el("div", "rpg-menu-section", content.project.menu?.labels?.[key] ?? title); h.dataset.key = key; return menu.appendChild(h); };
@@ -1684,7 +1700,7 @@ export function mountGame(host: HTMLElement, options: MountOptions): GameHandle 
       navButton(`文字サイズ: ${uiPrefs.largeText ? "大" : "標準"}`, () => { uiPrefs.largeText = !uiPrefs.largeText; savePrefs(audio.settings); }),
       navButton(`動きの軽減: ${uiPrefs.reducedMotion ? "あり" : "なし"}`, () => { uiPrefs.reducedMotion = !uiPrefs.reducedMotion; savePrefs(audio.settings); }),
       ...(hasFights ? [navButton(`色覚補助: ${uiPrefs.colorAssist ? "あり" : "なし"}`, () => { uiPrefs.colorAssist = !uiPrefs.colorAssist; savePrefs(audio.settings); }, { hint: "HPゲージに模様を追加" })] : []),
-      navButton(`操作説明: ${uiPrefs.showControls ? "表示" : "非表示"}`, () => { uiPrefs.showControls = !uiPrefs.showControls; savePrefs(audio.settings); }),
+      navButton(`操作説明: ${uiPrefs.showControls ? "表示" : "非表示"}`, () => { uiPrefs.showControls = !uiPrefs.showControls; stepsWalked = 0; savePrefs(audio.settings); }, { hint: "キーボードの操作を画面の左上に出す（少し歩くと消える。スマホでは出さない）" }),
       ...(Object.keys(content.project.quests).length ? [navButton(`現在の目標: ${uiPrefs.showObjective ? "表示" : "非表示"}`, () => { uiPrefs.showObjective = !uiPrefs.showObjective; savePrefs(audio.settings); }, { hint: "進行中の依頼の次の目標を画面に表示" })] : []),
       navButton(`クリック移動: ${uiPrefs.clickMove ? "あり" : "なし"}`, () => { uiPrefs.clickMove = !uiPrefs.clickMove; savePrefs(audio.settings); }, { hint: "マップをクリックして歩く" }),
       navButton(`画面揺れ: ${uiPrefs.shake ? "あり" : "なし"}`, () => { uiPrefs.shake = !uiPrefs.shake; savePrefs(audio.settings); }),
