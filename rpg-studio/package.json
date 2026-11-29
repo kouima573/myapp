@@ -20,6 +20,7 @@
     "rpg:test": "vitest run packages projects",
     "build:game": "tsx packages/cli/src/index.ts build",
     "dev:game": "tsx packages/cli/src/index.ts dev",
+    "build:file": "tsx packages/cli/src/index.ts runtime --out dist/runtime && tsx packages/cli/src/index.ts build --project projects/sample-rpg && tsx scripts/pack-sample.ts projects/lock-on-the-ripper dist/samples/lock-on-the-ripper.zip && vite build --mode file && tsx scripts/build-file.ts",
     "build:site": "vite build && tsx packages/cli/src/index.ts runtime --out dist/runtime && tsx packages/cli/src/index.ts build --project projects/sample-rpg && tsx packages/cli/src/index.ts build --project projects/genre-gallery && tsx packages/cli/src/index.ts build --project projects/lock-on-the-ripper && tsx scripts/pack-sample.ts projects/lock-on-the-ripper dist/samples/lock-on-the-ripper.zip && node scripts/build-site.mjs",
     "deploy:site": "pnpm build:site && npx --yes wrangler@4 pages deploy dist/site --project-name rpg-studio --branch main"
   },

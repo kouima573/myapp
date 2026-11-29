@@ -10,10 +10,11 @@ import { setCurrentProjectId } from "./lib/browserProjects";
 import { openShowcaseProject, SHOWCASE_HASH } from "./lib/importGame";
 import { OPEN_SECTION_KEY } from "./components/StartScreen";
 import { startPwa } from "./lib/pwa";
+import { FILE_MODE } from "virtual:file-bundle";
 
 const localStudio = Boolean(document.querySelector(`meta[name="${LOCAL_TOKEN_META}"]`)?.getAttribute("content"));
 // 工房をこの端末に入れる（公開サイトの工房だけ。sw.js は build-site が作る）
-startPwa({ register: import.meta.env.PROD && !localStudio });
+startPwa({ register: import.meta.env.PROD && !localStudio && !FILE_MODE });
 
 // 公開サイトの「工房で中を見る」(studio/#showcase): 見本作をこのブラウザに入れて開く。
 if (location.hash === SHOWCASE_HASH && !localStudio) {

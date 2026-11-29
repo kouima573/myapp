@@ -5,6 +5,7 @@
  *  - 遊べる形で書き出す（公開サイトの共通ゲームエンジン ../runtime/ と、検証済みデータ・素材を1つのZIPに）
  */
 import { demoContent, ExperienceProjectSchema, loadProjectContent, normalizedDataFiles, ProjectManifestSchema, type GameContent } from "@rpg/schema";
+import { bundled } from "virtual:file-bundle";
 import { creditsMarkdown } from "../../../packages/runtime/src/credits";
 import { freeId, type BrowserProject } from "./browserProjects";
 import { sampleAssetUrl, sampleProjectTexts } from "./source";
@@ -148,6 +149,9 @@ export async function playableZip(texts: Record<string, string>, project: { file
   } else throw new Error("独自のコード（systems・scripts）を書き換えたゲームは、ブラウザでは書き出せません。「プロジェクトをZIPで書き出す」で保存し、手元の工房で pnpm rpg build を使ってください");
 
   const get = async (file: string) => {
+    // ファイル版: エンジンは工房の中に入っている（ネットから読まない）
+    const inside = bundled?.engines[base]?.[file];
+    if (inside !== undefined) return new Response(inside);
     const response = await fetch(new URL(base + file, location.href), { cache: "no-store" });
     if (!response.ok) throw new Error(`共通のゲームエンジン（${base}${file}）を取得できません。公開サイトの工房から書き出してください（pnpm dev では使えません）`);
     return response;

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { LOGO_URL } from "./lib/logo";
 import { Image as ImageIcon, CheckCircle2, ChevronDown, ChevronUp, Database, FlaskConical, Gamepad2, Lightbulb, Loader2, Map as MapIcon, MessageSquare, Plus, ScrollText, Swords, Code2, Palette, Library, XCircle, AlertTriangle, Save, History as HistoryIcon, Globe2, Search, GraduationCap, Music, Hexagon, LifeBuoy, Undo2, Redo2, MessagesSquare, HardDrive, UserRound } from "lucide-react";
 import { GameMapSchema, TilesetSchema, type AssetNav, type GameContent, type GameMap, type GameState } from "@rpg/schema";
 import { loadImages, type ImageMap } from "../../packages/runtime/src/render";
@@ -245,7 +246,7 @@ export default function App({ source }: { source: ProjectSource }) {
   return <main className={`studio section-${section} ${findingCode ? "is-finding-code" : ""}`}>
     <CodeFinder active={findingCode} onExit={() => setFindingCode(false)} repoRoot={store.projectInfo.repoRoot} projectDir={store.projectInfo.projectDir} />
     <header className="topbar">
-      <div className="brand"><img src="./favicon.svg" alt="" width={26} height={26} /><div><b>RPGシステム工房</b><span>発想をゲームにする工房</span></div></div>
+      <div className="brand"><img src={LOGO_URL} alt="" width={26} height={26} /><div><b>RPGシステム工房</b><span>発想をゲームにする工房</span></div></div>
       <div className="project-pill" title={isExperience ? "experience.json" : store.texts["project.json"] ? "project.json" : ""}>
         <span>{playContent?.project.title ?? experienceInfo?.title ?? "（検証エラー）"}</span><code>{playContent?.project.id ?? experienceInfo?.id}</code>
       </div>

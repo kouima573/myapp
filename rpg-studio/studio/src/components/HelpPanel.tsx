@@ -8,6 +8,7 @@ import { GLOSSARY } from "../lib/glossary";
 import type { ProjectStore } from "../lib/useProject";
 import SaveInfo from "./SaveInfo";
 import InstallCard from "./InstallCard";
+import { FILE_MODE } from "virtual:file-bundle";
 
 /** ヘルプ: 用語集 (010)・完成までのチェックリスト (011)・よくある失敗 (014)・スマホで作る／遊ぶ (017)・保存について・見本を元に戻す (020). */
 type Tab = "check" | "faq" | "words" | "save" | "mobile";
@@ -56,7 +57,7 @@ export default function HelpPanel({ store, content }: { store: ProjectStore; con
 
   return <div className="panel-page help-panel">
     <div className="row">
-      {([["check", CheckCircle2, "完成までのチェック"], ["faq", Wrench, "よくある失敗"], ["words", BookOpen, "用語集"], ["save", HardDrive, "保存について"], ["mobile", Smartphone, "スマホで作る・遊ぶ"]] as const).map(([id, Icon, label]) =>
+      {([["check", CheckCircle2, "完成までのチェック"], ["faq", Wrench, "よくある失敗"], ["words", BookOpen, "用語集"], ["save", HardDrive, "保存について"], ...(FILE_MODE ? [] : [["mobile", Smartphone, "スマホで作る・遊ぶ"]] as const)] as const).map(([id, Icon, label]) =>
         <button key={id} className={`chip ${tab === id ? "is-on" : ""}`} onClick={() => setTab(id)}><Icon size={13} /> {label}</button>)}
     </div>
     {tab === "check" && <>

@@ -6,6 +6,7 @@ import { IMPORT_ACCEPTS, importGameZip } from "../lib/importGame";
 import type { PreviewSource } from "../lib/source";
 import type { ProjectStore } from "../lib/useProject";
 import { isAppleMobile, SaveInfoDialog } from "./SaveInfo";
+import { FILE_MODE } from "virtual:file-bundle";
 
 /**
  * 作品の欄（ブラウザ版・サイドバーのいちばん下に常に出す）: 作ったゲームを取り込む／いまの作品をZIPに書き出す／作品の一覧。
@@ -71,7 +72,7 @@ export default function ProjectDock({ store, source, onList }: { store: ProjectS
     </p>}
     {project && isAppleMobile() && (age?.never || age?.changedSince) && <p className="project-dock-ios"><AlertTriangle size={11} /> iPhone・iPad では、しばらく開かないと消えることがあります。区切りでZIPに書き出してください</p>}
     <p className="project-dock-note muted">このブラウザに自動で保存（保存ボタンは不要）。ZIPはここに落としても取り込めます</p>
-    <button className="link-button small project-dock-save" onClick={() => setInfo(true)}><HardDrive size={11} /> 保存について（中断・再開・スマホ）</button>
+    <button className="link-button small project-dock-save" onClick={() => setInfo(true)}><HardDrive size={11} /> {FILE_MODE ? "保存について（中断・再開）" : "保存について（中断・再開・スマホ）"}</button>
     {info && <SaveInfoDialog onClose={() => setInfo(false)} />}
   </div>;
 }

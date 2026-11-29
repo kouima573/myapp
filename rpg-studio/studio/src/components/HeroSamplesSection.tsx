@@ -3,11 +3,14 @@ import { Plus } from "lucide-react";
 import type { GameContent } from "@rpg/schema";
 import { prepareForAiPictures, registerAiPicture } from "../lib/registerGenerated";
 import type { ProjectStore } from "../lib/useProject";
+import { bundled } from "virtual:file-bundle";
 
 interface HeroSet { id: string; label: string; feature: string; mood: string; suits: string; walk: string; face: string; attack: string }
 interface HeroManifest { title: string; note: string; provenance: { source: string; tool: string }; sets: HeroSet[] }
 
 const base = () => new URL("samples/heroes/", document.baseURI).href;
+/** A sample picture: from inside the studio (file version) or next to it (site). */
+const heroUrl = (file: string) => bundled?.heroes.files[file] ?? `${base()}${file}`;
 
 /** Cycles one row (direction) of a 4×4 sheet in a small canvas. */
 function SheetPreview({ src, row, scale = 2, ms }: { src: string; row: number; scale?: number; ms: number }) {
@@ -44,7 +47,9 @@ export default function HeroSamplesSection({ store, content }: { store: ProjectS
   const [busy, setBusy] = useState("");
   const [asPlayer, setAsPlayer] = useState(true);
   const [confirmed, setConfirmed] = useState(false);
-  useEffect(() => { fetch(`${base()}heroes.json`).then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))).then(setManifest, e => setError(`見本を読み込めません（${e instanceof Error ? e.message : String(e)}）`)); }, []);
+  useEffect(() => {
+    if (bundled) { setManifest(bundled.heroes.manifest as HeroManifest); return; } // ファイル版: 工房の中に入っている
+    fetch(`${base()}heroes.json`).then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))).then(setManifest, e => setError(`見本を読み込めません（${e instanceof Error ? e.message : String(e)}）`)); }, []);
 
   const add = async (s: HeroSet) => {
     if (!prepareForAiPictures(store, content)) return;
@@ -53,7 +58,7 @@ export default function HeroSamplesSection({ store, content }: { store: ProjectS
       const tool = manifest!.provenance.source;
       const note = `画風の見本「${s.label}」（${manifest!.provenance.tool}）`;
       for (const [type, file, id] of [["walk", s.walk, `hero-${s.id}`], ["portrait", s.face, `face-hero-${s.id}`], ["attack", s.attack, `atk-hero-${s.id}`]] as const) {
-        const res = await fetch(`${base()}${file}`);
+        const res = await fetch(heroUrl(file));
         if (!res.ok) throw new Error(`${file} を読み込めません`);
         await registerAiPicture(store, content, { assetId: id, type, blob: await res.blob(), tool, note, confirmed });
       }
@@ -76,10 +81,10 @@ export default function HeroSamplesSection({ store, content }: { store: ProjectS
     <div className="hero-grid">{manifest.sets.map(s => <article key={s.id} className="hero-card">
       <header><b>{s.label}</b></header>
       <div className="hero-previews">
-        <SheetPreview src={`${base()}${s.walk}`} row={row} ms={180} />
-        <SheetPreview src={`${base()}${s.attack}`} row={row} ms={140} />
+        <SheetPreview src={heroUrl(s.walk)} row={row} ms={180} />
+        <SheetPreview src={heroUrl(s.attack)} row={row} ms={140} />
       </div>
-      <img className="hero-faces" src={`${base()}${s.face}`} alt={`${s.label}の顔グラフィック（普通・笑顔・怒り・悲しみ・驚き）`} />
+      <img className="hero-faces" src={heroUrl(s.face)} alt={`${s.label}の顔グラフィック（普通・笑顔・怒り・悲しみ・驚き）`} />
       <ul className="small">
         <li>特徴: {s.feature}</li>
         <li>雰囲気: {s.mood}</li>

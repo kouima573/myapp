@@ -1,5 +1,6 @@
 import { projectFromZip } from "./browserExport";
 import { askPersistent, listProjects, putProject } from "./browserProjects";
+import { bundled } from "virtual:file-bundle";
 
 /** What the import accepts, in plain words (shown next to every 取り込む button). */
 export const IMPORT_ACCEPTS = "工房で書き出したプロジェクトのZIP、または index.html の入った完成済みゲーム（HTML）のZIP";
@@ -46,10 +47,15 @@ export const SHOWCASE = {
 export async function openShowcaseProject(): Promise<string> {
   const existing = (await listProjects()).find(p => p.origin === "sample" && (p.id === SHOWCASE.id || p.id.startsWith(`${SHOWCASE.id}-`)));
   if (existing) return existing.id;
-  let res: Response;
-  try { res = await fetch(SHOWCASE.zip); } catch { throw new Error("見本作のファイルを読み込めませんでした。通信の状態を確かめてください"); }
-  if (!res.ok) throw new Error(`見本作のファイルが見つかりませんでした（${res.status}）。公開サイトの工房から開いてください`);
-  const project = await projectFromZip(await res.blob());
+  let zip: Blob;
+  if (bundled) zip = new Blob([Uint8Array.from(atob(bundled.showcaseZip), c => c.charCodeAt(0))], { type: "application/zip" }); // ファイル版: 工房の中に入っている
+  else {
+    let res: Response;
+    try { res = await fetch(SHOWCASE.zip); } catch { throw new Error("見本作のファイルを読み込めませんでした。通信の状態を確かめてください"); }
+    if (!res.ok) throw new Error(`見本作のファイルが見つかりませんでした（${res.status}）`);
+    zip = await res.blob();
+  }
+  const project = await projectFromZip(zip);
   await putProject({ ...project, origin: "sample" });
   void askPersistent();
   rememberImportNotice(`見本作「${project.title}」を、見本のコピーとして開きました。自由に見て、書き換えて試してください（あなたの作品とは別に保存されます）`);

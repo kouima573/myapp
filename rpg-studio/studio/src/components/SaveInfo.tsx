@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, HardDrive, X } from "lucide-react";
+import { FILE_MODE } from "virtual:file-bundle";
 
 /**
  * 作ったものの保存について（ブラウザ版）: どこに・いつ保存されるか、中断して再開したらどうなるか、消えてしまうのはどんなときか。
@@ -18,6 +19,14 @@ function usePersisted(): boolean | null {
   useEffect(() => { navigator.storage?.persisted?.().then(setPersisted, () => setPersisted(null)); }, []);
   return persisted;
 }
+
+/** ファイル版（ダブルクリックで開く工房）の場合 */
+const WHEN_LOST_FILE: Array<[string, string]> = [
+  ["ブラウザの「閲覧履歴データの削除」で「Cookie と他のサイトデータ」を消した", "消えます"],
+  ["シークレット（InPrivate）ウィンドウで開いた", "ウィンドウを閉じると消えます"],
+  ["別のブラウザ（Chrome で作って Edge で開いた、など）・別のパソコンで開いた", "見えません（元のブラウザには残っています）。ZIPで持っていけば続きができます"],
+  ["パソコンの空き容量がほとんどない", "ブラウザが古いデータを消すことがあります"],
+];
 
 const WHEN_LOST: Array<[string, string]> = [
   ["ブラウザの「閲覧履歴・サイトデータを消去」をした", "消えます"],
@@ -39,18 +48,24 @@ export default function SaveInfo({ compact = false }: { compact?: boolean }) {
   const apple = isAppleMobile();
   const table = <table className="save-info-table">
     <thead><tr><th>こんなとき</th><th>作ったものは</th></tr></thead>
-    <tbody>{WHEN_LOST.map(([when, what]) => <tr key={when}><td>{when}</td><td>{what}</td></tr>)}</tbody>
+    <tbody>{(FILE_MODE ? WHEN_LOST_FILE : WHEN_LOST).map(([when, what]) => <tr key={when}><td>{when}</td><td>{what}</td></tr>)}</tbody>
   </table>;
   return <div className="save-info">
-    {apple && <IosNote />}
-    <ul>
+    {apple && !FILE_MODE && <IosNote />}
+    {FILE_MODE ? <ul>
+      <li><b>保存ボタンはありません。</b>変えるたびに、すぐ自動で保存されます（画面の上に「保存済み」と出ます）。</li>
+      <li><b>保存先は、このファイルを開いたブラウザの中</b>です。パソコンのフォルダには書かず、どこにも送られません。</li>
+      <li><b>閉じても、電源を切っても大丈夫。</b>次にこのファイルを同じブラウザで開くと、続きから始まります。ファイルを別のフォルダに移しても、新しい版のファイルに替えても、同じブラウザなら作ったものはそのまま残ります。</li>
+      <li><b>ブラウザの外に残すのは「ZIPに書き出す」だけ</b>です。区切りのいい所で書き出しておくと安心です。ほかのパソコンでは、このファイルとZIPを持っていき、「作ったゲームを取り込む」で開きます。</li>
+      <li><b>このファイルはパソコン用</b>です（Chrome・Edge で動きを確かめています）。</li>
+    </ul> : <ul>
       <li><b>保存ボタンはありません。</b>変えるたびに、すぐ自動で保存されます（画面の上に「保存済み」と出ます）。</li>
       <li><b>保存先は、この端末のブラウザの中</b>です。パソコンやスマホのフォルダには書かず、どこにも送られません。</li>
       <li><b>工房をこの端末に入れる（インストール）と</b>、次からはネットにつながなくても開けます。</li>
       <li><b>閉じても、電源を切っても大丈夫。</b>次に同じブラウザで開くと、最後の作品の続きから始まります。</li>
       <li><b>ブラウザの外に残すのは「ZIPに書き出す」だけ</b>です。区切りのいい所で書き出しておくと安心です。そのZIPは「作ったゲームを取り込む」で、ほかのブラウザ・パソコン・スマホでも開けます。</li>
       <li><b>スマホでも作れます。</b>画面が狭いので、マップを塗るような細かい作業はパソコンが向いています。スマホとパソコンの間はZIPで行き来します。</li>
-    </ul>
+    </ul>}
     {compact
       ? <details className="save-info-more"><summary>消えてしまうのは、どんなとき？</summary>{table}</details>
       : <><h3>消えてしまう・見えなくなるのは、こんなとき</h3>{table}</>}

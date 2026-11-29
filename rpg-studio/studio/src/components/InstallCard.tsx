@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CheckCircle2, Download, RefreshCw, Smartphone } from "lucide-react";
 import { applyUpdate, promptInstall, usePwa } from "../lib/pwa";
 import { isAppleMobile } from "./SaveInfo";
+import { FILE_MODE } from "virtual:file-bundle";
 
 /**
  * 「工房をこの端末に入れる」: パソコンやスマホにアプリのように入れて、ネットにつながなくても使えるようにする。
@@ -11,6 +12,8 @@ export default function InstallCard({ compact = false }: { compact?: boolean }) 
   const pwa = usePwa();
   const [asked, setAsked] = useState<"" | "yes" | "no">("");
   const apple = isAppleMobile();
+  // ファイル版はもともと端末の中のファイルを開いて使うので、入れる必要がない
+  if (FILE_MODE) return null;
 
   if (pwa.standalone) {
     return <section className="start-card install-card is-installed">

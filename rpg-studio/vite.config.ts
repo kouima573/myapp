@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
@@ -22,10 +23,41 @@ function sourceTags({ types: t }: { types: any }) {
   };
 }
 
-export default defineConfig({
+/**
+ * ファイル版（`vite build --mode file`）: ダブルクリックで開く1つのHTMLにするため、ネット越しに読んでいたもの
+ * （書き出し用エンジン・画風の見本・見本作のZIP）を、ビルドのときに中へ入れる。ふだんのビルドでは何も入れない。
+ */
+function fileBundle(mode: string) {
+  const id = "virtual:file-bundle";
+  return {
+    name: "file-bundle",
+    resolveId: (source: string) => (source === id ? `\0${id}` : null),
+    load(resolved: string) {
+      if (resolved !== `\0${id}`) return null;
+      if (mode !== "file") return "export const FILE_MODE = false;\nexport const bundled = null;\n";
+      const at = (p: string) => path.resolve(__dirname, p);
+      const text = (p: string) => fs.readFileSync(at(p), "utf8");
+      const b64 = (p: string) => fs.readFileSync(at(p)).toString("base64");
+      const heroesDir = "studio/public/samples/heroes";
+      const heroFiles: Record<string, string> = {};
+      for (const f of fs.readdirSync(at(heroesDir))) if (f.endsWith(".png")) heroFiles[f] = `data:image/png;base64,${b64(`${heroesDir}/${f}`)}`;
+      const bundled = {
+        engines: {
+          "../runtime/": { "index.html": text("dist/runtime/index.html"), "game.js": text("dist/runtime/game.js") },
+          "../play/": { "index.html": text("dist/game/sample-rpg/index.html"), "game.js": text("dist/game/sample-rpg/game.js") },
+        },
+        heroes: { manifest: JSON.parse(text(`${heroesDir}/heroes.json`)), files: heroFiles },
+        showcaseZip: b64("dist/samples/lock-on-the-ripper.zip"),
+      };
+      return `export const FILE_MODE = true;\nexport const bundled = ${JSON.stringify(bundled)};\n`;
+    },
+  };
+}
+
+export default defineConfig(({ mode }) => ({
   root: path.resolve(__dirname, "studio"),
   base: "./",
-  plugins: [react({ babel: { plugins: [sourceTags] } })],
+  plugins: [react({ babel: { plugins: [sourceTags] } }), fileBundle(mode)],
   resolve: {
     alias: {
       "@rpg/engine": path.resolve(__dirname, "packages/engine/src/index.ts"),
@@ -34,5 +66,9 @@ export default defineConfig({
     },
   },
   server: { host: "127.0.0.1", port: 5173, fs: { allow: [path.resolve(__dirname)] } },
-  build: { outDir: path.resolve(__dirname, "dist/studio"), emptyOutDir: true, chunkSizeWarningLimit: 1500 },
-});
+  // ファイル版: 素材を全部埋め込み、1つのJSにまとめる（scripts/build-file.mjs が1つのHTMLにする）
+  ...(mode === "file" ? { publicDir: false as const } : {}),
+  build: mode === "file"
+    ? { outDir: path.resolve(__dirname, "dist/file-build"), emptyOutDir: true, assetsInlineLimit: () => true, modulePreload: false, chunkSizeWarningLimit: 40000, rollupOptions: { output: { inlineDynamicImports: true } } }
+    : { outDir: path.resolve(__dirname, "dist/studio"), emptyOutDir: true, chunkSizeWarningLimit: 1500 },
+}));

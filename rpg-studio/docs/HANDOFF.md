@@ -550,3 +550,17 @@ v2.5 の作業コピーは、6.23（2回目）の修正より前の版を元に�
 - `studio/src/lib/pwa.ts`（beforeinstallprompt を起動時に受け取る・登録は公開サイトの本番ビルドだけ・手元の工房では登録しない）、`InstallCard.tsx`（スタート画面のいちばん上とヘルプ「保存について」）: Chrome/Edge/Android は「この端末に入れる」ボタン、iPhone/iPad は共有→ホーム画面に追加の手順。iPhone では Safari とホーム画面の工房で保存場所が別（ZIPで移す）と明記
 - 保存の説明（SaveInfo・サイト・記事）に「入れるとネットなしで開ける」と、iPhone のホーム画面の工房は消えない見込み（WebKit の説明）を足した
 - 確認: Playwright（Chromium）で、オフライン用の保存（66ファイル）→ ネットを切って工房を開き直す → 作品も開ける、まで。実機（iPhone・Android・Windows の Chrome/Edge）でのインストールは未確認
+
+## 36. ファイル版の工房（ダブルクリックで開く1つのHTML）（2026-11-29、v2.8）
+
+ユーザーの依頼: Cloudflare のURLはそもそも共有したくない。ファイルから各々使ってほしい。→ **配布はファイル版が本線**。公開サイト（build:site・Cloudflare Pages）は残しているが、URLは共有しない方針（記事にもURLを書かない）。
+
+- `pnpm build:file` → `dist/file/RPGシステム工房-v<版>.zip`（中に `RPGシステム工房.html` 約14.5MB と `はじめにお読みください.txt`。ZIPは deflate で約7MB）
+  - `vite build --mode file`: 素材を全部埋め込み（assetsInlineLimit）、JSを1つに（inlineDynamicImports）、public は使わない
+  - `virtual:file-bundle`（vite.config.ts の fileBundle）: ファイル版だけ、ネット越しに読んでいたものを中に入れる — 書き出し用エンジン（dist/runtime と dist/game/sample-rpg の index.html・game.js）、画風の見本（studio/public/samples/heroes）、見本作のZIP（dist/samples）。ふだんのビルドでは `FILE_MODE = false`・`bundled = null`
+  - `scripts/build-file.ts`: JS・CSS・ファビコンを1つのHTMLに入れ（`</script` は `<\/script` に）、PWA用の行を外し、説明書を付けてZIPにする
+  - ロゴ（StartScreen・App）は `lib/logo.ts` のデータURL（ファイル版で別ファイルを読まないため）
+- ファイル版での違い: 「この端末に入れる」は出さない（InstallCard が null）、PWAを登録しない、見本作の「遊ぶ」は工房の試遊で開く、「見本を遊んでみる」（../play/）は出さない、保存の説明はファイル版の文面（SaveInfo の FILE_MODE 分岐）、ヘルプの「スマホで作る・遊ぶ」は出さない
+- 確かめたこと（Playwright・Chromium・file://・新しいプロファイル）: 1秒ほどでスタート画面、発想から新しく作る→ブラウザを閉じて開き直しても残る、プロジェクトZIPの書き出し、見本作を試遊で開く、遊べる形のゲームZIP（エンジンは中のもの）、外への通信0件、エラー0件。file:// の保存（IndexedDB・localStorage）はフォルダを移しても同じ（Chromium は file:// 全体で1つの保存場所）
+- 確かめていないこと: Windows 実機の Chrome・Edge、Firefox・Safari（file:// の扱いが違う可能性）。スマホはファイルから開けない（iPhone は仕組み上不可、Android も不確実）ので「パソコン用」と明記
+- まだのこと: 書き出したゲーム（遊べる形のZIP）は今もWebサーバー前提（README.txt にそう書いてある）。ファイルのダブルクリックで遊べる形にするなら、ゲーム側もデータを中に入れる必要がある

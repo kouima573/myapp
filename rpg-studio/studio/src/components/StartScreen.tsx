@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { LOGO_URL } from "../lib/logo";
 import { BookOpen, Code2, Dices, FolderOpen, Gamepad2, HardDrive, Lightbulb, MessagesSquare, Play, Plus, Search, Upload } from "lucide-react";
 import { askPersistent, freeId, listProjects, putProject, setCurrentProjectId, type BrowserProject } from "../lib/browserProjects";
 import { IMPORT_ACCEPTS, importGameZip, openShowcaseProject, SHOWCASE } from "../lib/importGame";
@@ -7,6 +8,7 @@ import { blankExperience } from "../lib/blankExperience";
 import { sampleProjectTexts } from "../lib/source";
 import SaveInfo from "./SaveInfo";
 import InstallCard from "./InstallCard";
+import { FILE_MODE } from "virtual:file-bundle";
 
 /** Session flag: the person chose to look at the bundled sample (so the start screen is not shown again in this tab). */
 export const SAMPLE_CHOSEN_KEY = "rpg-studio:sample-chosen";
@@ -65,7 +67,7 @@ export default function StartScreen({ onSample }: { onSample: () => void }) {
     void askPersistent();
     open(project.id, "experience");
   });
-  const openShowcase = () => run("見本作を開く", async () => { open(await openShowcaseProject(), "map"); });
+  const openShowcase = (section = "map") => run("見本作を開く", async () => { open(await openShowcaseProject(), section); });
   const importZip = (file: File) => run("作ったゲームの取り込み", async () => {
     const { id } = await importGameZip(file);
     open(id);
@@ -73,7 +75,7 @@ export default function StartScreen({ onSample }: { onSample: () => void }) {
 
   return <main className="start-screen">
     <header className="start-head">
-      <img src="./favicon.svg" alt="" width={40} height={40} />
+      <img src={LOGO_URL} alt="" width={40} height={40} />
       <div><h1>RPGシステム工房</h1><p className="muted">思いついたものを、ゲームにする。作ったものは、このブラウザに自動で保存されます。</p></div>
     </header>
 
@@ -128,8 +130,10 @@ export default function StartScreen({ onSample }: { onSample: () => void }) {
       <h2><BookOpen size={18} /> 見本作: {SHOWCASE.title}（推理ゲーム）</h2>
       <p className="small">この工房だけで作った、霧の廃駅を夜明けまでに調べる推理ゲームです。明かりと闇・雨と霧・時計・推理対決・10の結末まで入っています。遊んでから中を開くと、マップ・会話・演出・自動テストがどう作ってあるかを見られます。<b>あなたの作品ではありません</b>（開くと「見本のコピー」として別に入ります）。</p>
       <div className="row">
-        <a className="button primary" href={SHOWCASE.play} target="_blank" rel="noopener"><Play size={14} /> 遊ぶ（30分〜1時間ほど）</a>
-        <button className="button" disabled={Boolean(busy)} onClick={() => void openShowcase()}><Search size={14} /> 工房で中を見る</button>
+        {FILE_MODE
+          ? <button className="button primary" disabled={Boolean(busy)} onClick={() => void openShowcase("play")}><Play size={14} /> 遊ぶ（30分〜1時間ほど）</button>
+          : <a className="button primary" href={SHOWCASE.play} target="_blank" rel="noopener"><Play size={14} /> 遊ぶ（30分〜1時間ほど）</a>}
+        <button className="button" disabled={Boolean(busy)} onClick={() => void openShowcase("map")}><Search size={14} /> 工房で中を見る</button>
       </div>
     </section>
 
@@ -138,7 +142,7 @@ export default function StartScreen({ onSample }: { onSample: () => void }) {
       <p className="small">工房の機能を試すための、できあがった短いRPGです。<b>あなたの作品ではありません</b>。中を見て、どこに何があるかを知るのに使ってください。見本を書き換えると「見本のコピー」として別に保存され、見本そのものは変わりません。</p>
       <div className="row">
         <button className="button" onClick={() => { session.set(SAMPLE_CHOSEN_KEY, "1"); onSample(); }}>見本を開く</button>
-        <a className="button" href="../play/" target="_blank" rel="noopener">見本を遊んでみる</a>
+        {!FILE_MODE && <a className="button" href="../play/" target="_blank" rel="noopener">見本を遊んでみる</a>}
       </div>
     </section>
     <p className="muted small start-foot">PC に開発環境を入れると、手元の工房（<code>pnpm studio</code>）で独自のコードを書いたり、大きな作品を作ったりできます。</p>
