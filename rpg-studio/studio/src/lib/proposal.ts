@@ -2,7 +2,7 @@ import { applyChangeSet, loadProjectContent, parseChangeSet, proposalChecks, spl
 import { runScenario, ScenarioSchema } from "../../../packages/engine/src/scenario";
 import { withModules } from "../../../packages/modules/src/index";
 import { summarizeChange } from "../../../packages/local-server/src/summary";
-import type { ProjectStore } from "./useProject";
+import { fileWord, type ProjectStore } from "./useProject";
 
 export interface CheckedProposal { set?: ChangeSet; next: Record<string, string>; changed: string[]; notes: string[]; summary: string[]; problems: string[]; outside: string[] }
 
@@ -34,10 +34,10 @@ export function checkProposal(store: ProjectStore, answer: string, inside?: (tar
 
 /** Saves a checked proposal as one undo step. */
 export function takeProposal(store: ProjectStore, checked: CheckedProposal, from = "AIの変更案") {
-  store.beginGroup();
+  store.beginGroup(`${from}を取り込む`);
   for (const file of checked.changed) if (checked.next[file] !== undefined) store.setFileText(file, checked.next[file]!);
   store.endGroup();
-  store.log("ok", `${from}を取り込みました（${checked.changed.join(", ")}）。元に戻すときは Ctrl+Z か「保存履歴」`);
+  store.log("ok", `${from}を取り込みました（${checked.changed.map(f => fileWord(f, store.texts)).join("・")}）。上の「元に戻す」（Ctrl+Z）1回で、全部まとめて取り込む前に戻ります`);
 }
 
 /** The proposal fills in player-facing decisions or leaves questions open: the creator confirms before taking it. */

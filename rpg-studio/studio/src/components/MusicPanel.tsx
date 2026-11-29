@@ -141,7 +141,7 @@ function ComposeSection({ store, content }: { store: ProjectStore; content: Game
     if (content.assets.assets.some(a => a.id === finalId)) { window.alert(`${finalId} はもうあります。別のIDにしてください`); return; }
     const path = `${songFolder(store, content)}${finalId}.song.json`;
     const text = `${JSON.stringify(song, null, 2)}\n`;
-    store.beginGroup();
+    store.beginGroup(`曲「${finalId}」を入れる`);
     store.setFileText(path, text);
     store.updateJson<{ assets: AssetEntry[] }>(content.project.assetsPath, f => {
       f.assets.push({

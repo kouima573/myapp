@@ -9,6 +9,30 @@ import { moduleDiagnostics } from "../../../packages/modules/src/index";
 export const HISTORY_LIMIT = 100;
 
 export interface LogEntry { id: number; at: Date; level: "info" | "ok" | "warn" | "error"; text: string }
+/** One undo step: every file one operation changed (before / after). `created`: the file did not exist before. */
+export interface UndoStep { id: number; at: number; label: string; files: Record<string, { before: string; after: string; created?: boolean }> }
+
+/** What a project file is, in the creator's words (for undo labels and messages). */
+export function fileWord(path: string, texts: Record<string, string>): string {
+  if (path === "project.json") return "ゲーム全体の設定";
+  if (path === "IDEA.md") return "発想ノート";
+  if (path === "todo.json") return "作業カード";
+  if (/^tests\//.test(path)) return "自動テスト";
+  if (/\.song\.json$/.test(path)) return "曲";
+  try {
+    const project = JSON.parse(texts["project.json"] ?? "{}") as { maps?: Array<{ path: string; title?: string; id: string }>; databasePath?: string; dialoguesPath?: string; eventsPath?: string; rulesPath?: string; tilesetPath?: string; assetsPath?: string };
+    const map = project.maps?.find(m => m.path === path);
+    if (map) return `マップ「${map.title ?? map.id}」`;
+    if (path === (project.databasePath ?? "database.json")) return "敵・アイテム・仲間など";
+    if (path === (project.dialoguesPath ?? "dialogues/dialogues.json")) return "会話";
+    if (path === (project.eventsPath ?? "events/events.json")) return "イベント";
+    if (path === (project.rulesPath ?? "rules.json")) return "ルール";
+    if (path === (project.tilesetPath ?? "tiles.json")) return "タイル";
+    if (path === (project.assetsPath ?? "assets.json")) return "素材の一覧";
+  } catch { /* broken project.json: show the path */ }
+  if (/^maps\//.test(path)) return "マップ";
+  return path;
+}
 export interface Conflict extends ConflictResponse { mine: string }
 
 export function formatJson(value: unknown): string {
@@ -35,11 +59,21 @@ export function useProject(source: ProjectSource) {
   const dirtyRef = useRef(dirty);
   dirtyRef.current = dirty;
   const timers = useRef<Record<string, number>>({});
-  const history = useRef<Record<string, { undo: string[]; redo: string[] }>>({});
+  /**
+   * 元に戻す（操作単位）: 1回の操作（1筆の塗り・しかけ箱・AIの取り込み・作曲…）で変わったファイルを全部まとめて1段にする。
+   * 新しい順に積み、元に戻すと、その操作で変わったファイルが全部いっしょに戻る。操作履歴（保存履歴の画面）もこの段を使う。
+   */
+  const undoStack = useRef<UndoStep[]>([]);
+  const redoStack = useRef<UndoStep[]>([]);
+  const stepId = useRef(0);
   const lastEditedFile = useRef<string | null>(null);
-  /** 操作履歴 (176): every undo step made in this studio session, newest last (file, when, text before). */
-  const timeline = useRef<Array<{ id: number; at: number; path: string; before: string }>>([]);
-  const group = useRef<{ open: boolean; recorded: Set<string> }>({ open: false, recorded: new Set() });
+  const group = useRef<{ open: boolean; label?: string; step?: UndoStep; implicit?: boolean }>({ open: false });
+  /** Closes the open group; a step where nothing really changed (a click without a drag) is dropped. */
+  const closeGroup = () => {
+    const step = group.current.step;
+    group.current = { open: false };
+    if (step && Object.values(step.files).every(f => f.before === f.after && !f.created)) undoStack.current = undoStack.current.filter(s => s !== step);
+  };
   const logId = useRef(0);
 
   const log = useCallback((level: LogEntry["level"], text: string) => {
@@ -162,15 +196,20 @@ export function useProject(source: ProjectSource) {
     const previous = textsRef.current[path];
     if (previous === text) return;
     lastEditedFile.current = path;
-    if (options.record !== false && previous !== undefined) {
-      const entry = history.current[path] ??= { undo: [], redo: [] };
-      if (!group.current.open || !group.current.recorded.has(path)) {
-        entry.undo = [...entry.undo, previous].slice(-HISTORY_LIMIT);
-        entry.redo = [];
-        timeline.current = [...timeline.current, { id: (timeline.current.at(-1)?.id ?? 0) + 1, at: Date.now(), path, before: previous }].slice(-300);
-        if (group.current.open) group.current.recorded.add(path);
-        setHistoryTick(t => t + 1);
+    if (options.record !== false) {
+      // Everything one click changes (several files, several updates) is one step: an implicit group closes after this task.
+      if (!group.current.open) { group.current = { open: true, implicit: true }; queueMicrotask(() => { if (group.current.implicit) { closeGroup(); setHistoryTick(t => t + 1); } }); }
+      let step = group.current.open ? group.current.step : undefined;
+      if (!step) {
+        step = { id: ++stepId.current, at: Date.now(), label: group.current.label ?? "", files: {} };
+        undoStack.current = [...undoStack.current, step].slice(-HISTORY_LIMIT);
+        redoStack.current = [];
+        if (group.current.open) group.current.step = step;
       }
+      const entry = step.files[path];
+      if (entry) entry.after = text;
+      else step.files[path] = previous === undefined ? { before: "", after: text, created: true } : { before: previous, after: text };
+      setHistoryTick(t => t + 1);
     }
     textsRef.current = { ...textsRef.current, [path]: text };
     setTexts(textsRef.current);
@@ -188,35 +227,51 @@ export function useProject(source: ProjectSource) {
     setFileText(path, formatJson(result === undefined ? draft : result));
   }, [setFileText, log]);
 
-  /** Groups many edits (e.g. one paint stroke) into a single undo step. */
-  const beginGroup = useCallback(() => { group.current = { open: true, recorded: new Set() }; }, []);
-  const endGroup = useCallback(() => { group.current = { open: false, recorded: new Set() }; }, []);
+  /** Groups many edits (one paint stroke, a gimmick, an AI proposal…) into a single undo step. `label` names it in the undo button and the history. */
+  const beginGroup = useCallback((label?: string) => { if (group.current.implicit) closeGroup(); group.current = { open: true, label }; }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const endGroup = useCallback(() => { closeGroup(); setHistoryTick(t => t + 1); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const undo = useCallback((path: string) => {
-    const entry = history.current[path];
-    const previous = entry?.undo.at(-1);
-    if (!entry || previous === undefined) return false;
-    entry.undo = entry.undo.slice(0, -1);
-    entry.redo = [...entry.redo, textsRef.current[path] ?? ""];
-    setFileText(path, previous, { record: false });
+  /** Applies one side of a step to every file it changed. Files changed again elsewhere since then are listed first (the caller confirms). */
+  const applyStep = useCallback((step: UndoStep, side: "before" | "after") => {
+    for (const [path, f] of Object.entries(step.files)) {
+      if (f.created && side === "before") continue; // a new file cannot be removed from here; it is left as it is (nothing points at it after the undo)
+      setFileText(path, side === "before" ? f.before : f.after, { record: false });
+    }
+  }, [setFileText]);
+  const changedSince = (step: UndoStep, side: "before" | "after") => Object.entries(step.files).filter(([path, f]) => textsRef.current[path] !== (side === "before" ? f.after : f.before)).map(([path]) => fileWord(path, textsRef.current));
+  const stepLabel = (step: UndoStep) => step.label || Object.keys(step.files).map(p => fileWord(p, textsRef.current)).join("・");
+
+  /** Undo the last operation: every file it changed goes back together. */
+  const undo = useCallback(() => {
+    const step = undoStack.current.at(-1);
+    if (!step) return false;
+    const moved = changedSince(step, "before");
+    if (moved.length && !window.confirm(`「${stepLabel(step)}」を元に戻します。\nこの操作のあとに ${moved.join("・")} がほかの所でも変わっています。元に戻すと、その変更も消えます。戻しますか？`)) return false;
+    undoStack.current = undoStack.current.slice(0, -1);
+    redoStack.current = [...redoStack.current, step];
+    applyStep(step, "before");
+    const created = Object.entries(step.files).filter(([, f]) => f.created).map(([p]) => p);
+    log("info", `元に戻しました: ${stepLabel(step)}${created.length ? `（新しく作ったファイル ${created.join(", ")} は残っています。どこからも使われていません）` : ""}`);
     setHistoryTick(t => t + 1);
     return true;
-  }, [setFileText]);
+  }, [applyStep, log]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const redo = useCallback((path: string) => {
-    const entry = history.current[path];
-    const next = entry?.redo.at(-1);
-    if (!entry || next === undefined) return false;
-    entry.redo = entry.redo.slice(0, -1);
-    entry.undo = [...entry.undo, textsRef.current[path] ?? ""];
-    setFileText(path, next, { record: false });
+  const redo = useCallback(() => {
+    const step = redoStack.current.at(-1);
+    if (!step) return false;
+    redoStack.current = redoStack.current.slice(0, -1);
+    undoStack.current = [...undoStack.current, step];
+    applyStep(step, "after");
+    log("info", `やり直しました: ${stepLabel(step)}`);
     setHistoryTick(t => t + 1);
     return true;
-  }, [setFileText]);
+  }, [applyStep, log]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const historyState = useCallback((path: string) => ({
-    canUndo: (history.current[path]?.undo.length ?? 0) > 0,
-    canRedo: (history.current[path]?.redo.length ?? 0) > 0,
+  const history = useMemo(() => ({
+    canUndo: undoStack.current.length > 0,
+    canRedo: redoStack.current.length > 0,
+    undoLabel: undoStack.current.length ? stepLabel(undoStack.current.at(-1)!) : "",
+    redoLabel: redoStack.current.length ? stepLabel(redoStack.current.at(-1)!) : "",
   }), [historyTick]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* ---------------------------------------------------------- conflicts */
@@ -265,16 +320,14 @@ export function useProject(source: ProjectSource) {
   return {
     source, status, loadError, texts, projectInfo, dirty, conflicts, externallyChanged, build, systems, systemsVersion, logs,
     content: loaded.content, lastGoodContent: lastGood.current, diagnostics: loaded.diagnostics, lastEditedFile: lastEditedFile.current,
-    log, setFileText, updateJson, raiseConflict, beginGroup, endGroup, undo, redo, historyState, resolveConflict, requestBuild, reload,
-    timeline: timeline.current,
-    /** Undo the file of a timeline step back to just before it (as many undo steps as needed). */
+    log, setFileText, updateJson, raiseConflict, beginGroup, endGroup, undo, redo, history, resolveConflict, requestBuild, reload,
+    /** 操作履歴: the undo steps of this session, oldest first. */
+    timeline: undoStack.current,
+    stepLabel,
+    /** Go back to just before one operation: it and every later one are undone (newest first). */
     rewindTo: (id: number) => {
-      const step = timeline.current.find(t => t.id === id);
-      if (!step) return;
       let guard = 0;
-      while (guard++ < 200 && textsRef.current[step.path] !== step.before && undo(step.path)) { /* keep undoing */ }
-      timeline.current = timeline.current.filter(t => !(t.path === step.path && t.id >= id));
-      setHistoryTick(t => t + 1);
+      while (guard++ < HISTORY_LIMIT && undoStack.current.some(s => s.id === id) && undo()) { /* keep undoing */ }
     },
   };
 }

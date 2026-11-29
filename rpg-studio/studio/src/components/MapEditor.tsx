@@ -100,7 +100,7 @@ export default function MapEditor({ store, content, mapId, images, imageRevision
   const [clipSize, setClipSize] = useState<{ w: number; h: number } | null>(mapClipboard ? { w: mapClipboard[0]?.length ?? 0, h: mapClipboard.length } : null);
   const map = content.maps[mapId]!;
   const mapPath = content.project.maps.find(m => m.id === mapId)!.path;
-  const { canUndo, canRedo } = store.historyState(mapPath);
+  const { canUndo, canRedo, undoLabel, redoLabel } = store.history;
   const tileDef = content.tileset.tiles.find(t => t.code === tile);
 
   useEffect(() => { if (!content.tileset.tiles.some(t => t.code === tile)) setTile(content.tileset.tiles[0]?.code ?? "."); }, [content.tileset.tiles, tile]);
@@ -216,7 +216,7 @@ export default function MapEditor({ store, content, mapId, images, imageRevision
     const code = Array.from(map.rows[y] ?? "")[x] ?? "";
     switch (tool) {
       case "paint": case "erase":
-        store.beginGroup();
+        store.beginGroup(tool === "erase" ? "マップを消す" : "マップを塗る");
         drag.current = { mode: "paint" };
         setCell(x, y, tool === "erase" ? eraseCode : tile);
         break;
@@ -233,7 +233,7 @@ export default function MapEditor({ store, content, mapId, images, imageRevision
           const result = placeGimmick(store.texts, mapId, gimmick, x, y);
           // New files (a room map) first, then the files that point at them.
           const paths = Object.keys(result.files).sort((a, b) => Number(store.texts[a] !== undefined) - Number(store.texts[b] !== undefined) || (a === "project.json" ? 1 : b === "project.json" ? -1 : 0));
-          store.beginGroup();
+          store.beginGroup(`しかけ箱「${info.label}」を置く`);
           for (const p of paths) store.setFileText(p, result.files[p]!);
           store.endGroup();
           const placed = result.files[mapPath] ? entityAt(JSON.parse(result.files[mapPath]!) as GameMap, x, y) : null;
@@ -252,7 +252,7 @@ export default function MapEditor({ store, content, mapId, images, imageRevision
         const region = map.regions.find(r => x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h);
         const entity = entityAt(map, x, y) ?? (event.altKey || event.shiftKey ? null : region ? { kind: "region" as const, id: region.id, x: region.x, y: region.y } : null);
         onSelect(entity ?? { kind: "cell", x, y });
-        if (entity && entity.kind !== "cell") { store.beginGroup(); drag.current = { mode: "move", id: entity.id, kind: entity.kind }; }
+        if (entity && entity.kind !== "cell") { store.beginGroup("マップの上の物を動かす"); drag.current = { mode: "move", id: entity.id, kind: entity.kind }; }
         break;
       }
     }
@@ -289,8 +289,8 @@ export default function MapEditor({ store, content, mapId, images, imageRevision
       if (target && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))) return;
       if (store.conflicts.length) return;
       const mod = event.ctrlKey || event.metaKey;
-      if (mod && event.key.toLowerCase() === "z") { event.preventDefault(); if (event.shiftKey) store.redo(mapPath); else store.undo(mapPath); return; }
-      if (mod && event.key.toLowerCase() === "y") { event.preventDefault(); store.redo(mapPath); return; }
+      if (mod && event.key.toLowerCase() === "z") { event.preventDefault(); if (event.shiftKey) store.redo(); else store.undo(); return; }
+      if (mod && event.key.toLowerCase() === "y") { event.preventDefault(); store.redo(); return; }
       // Range copy / cut / paste / delete on the layer being edited.
       const rowsNow = (): string[] => layer === "base" ? map.rows : map.layers?.find(l => l.id === layer)?.rows ?? Array.from({ length: map.height }, () => " ".repeat(map.width));
       if (mod && range && (event.key.toLowerCase() === "c" || event.key.toLowerCase() === "x")) {
@@ -353,8 +353,8 @@ export default function MapEditor({ store, content, mapId, images, imageRevision
         {TOOLS.map(t => <button key={t.id} className={`tool ${tool === t.id ? "is-active" : ""}`} onClick={() => setTool(t.id)} title={`${t.label} (${t.key})`} aria-pressed={tool === t.id}><t.icon size={15} /></button>)}
       </div>
       <div className="tool-group">
-        <button className="tool" onClick={() => store.undo(mapPath)} disabled={!canUndo} title="元に戻す (Ctrl/⌘+Z)"><Undo2 size={15} /></button>
-        <button className="tool" onClick={() => store.redo(mapPath)} disabled={!canRedo} title="やり直す (Ctrl/⌘+Shift+Z, Ctrl+Y)"><Redo2 size={15} /></button>
+        <button className="tool" onClick={() => store.undo()} disabled={!canUndo} title={canUndo ? `元に戻す: ${undoLabel} (Ctrl/⌘+Z)` : "元に戻す (Ctrl/⌘+Z)"}><Undo2 size={15} /></button>
+        <button className="tool" onClick={() => store.redo()} disabled={!canRedo} title={canRedo ? `やり直す: ${redoLabel} (Ctrl/⌘+Shift+Z, Ctrl+Y)` : "やり直す (Ctrl/⌘+Shift+Z, Ctrl+Y)"}><Redo2 size={15} /></button>
       </div>
       <div className="tool-group">
         <select className="layer-select" value={layer} onChange={e => setLayer(e.target.value as "base" | "decor" | "upper")} title="塗る層: 地面／地面の上に重ねる物（通れない物は道をふさぐ）／キャラの頭上（屋根・木の葉）">

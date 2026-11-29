@@ -120,12 +120,9 @@ export default function App({ source }: { source: ProjectSource }) {
       const target = event.target;
       if (target instanceof HTMLTextAreaElement || (target instanceof HTMLElement && target.isContentEditable)) return;
       if (target instanceof HTMLInputElement && !["checkbox", "radio", "button", "submit", "reset", "file", "color"].includes(target.type)) return;
-      const file = store.lastEditedFile;
-      if (!file) return;
-      const history = store.historyState(file);
-      if (undo ? !history.canUndo : !history.canRedo) return;
+      if (undo ? !store.history.canUndo : !store.history.canRedo) return;
       event.preventDefault();
-      if (undo) store.undo(file); else store.redo(file);
+      if (undo) store.undo(); else store.redo();
     };
     window.addEventListener("keydown", onHistoryKey);
     return () => window.removeEventListener("keydown", onHistoryKey);
@@ -184,8 +181,6 @@ export default function App({ source }: { source: ProjectSource }) {
 
   const errors = isExperience ? 0 : store.diagnostics.filter(d => d.severity === "error").length;
   const warnings = isExperience ? 0 : store.diagnostics.length - errors;
-  const historyFile = store.lastEditedFile;
-  const globalHistory = historyFile ? store.historyState(historyFile) : { canUndo: false, canRedo: false };
   const openFile = (file: string) => { setDataFile(file); setSection("data"); };
   /** 素材の「使っている所」: open that place (a map with the person / thing selected, a screen, or the data file). */
   const goToUse = (nav: AssetNav) => {
@@ -228,8 +223,8 @@ export default function App({ source }: { source: ProjectSource }) {
           ビルド {store.build?.state === "ready" ? "OK" : store.build?.state === "error" ? "失敗" : store.build?.state === "building" ? "中" : "待機"}
         </span>}
         <button className={`pill ${findingCode ? "warn" : ""}`} title="画面の部品をクリックすると、その部分を作っているコードの場所を表示（Alt+クリックでもいつでも）" onClick={() => setFindingCode(v => !v)}><Code2 size={12} />{findingCode ? "コードを探す（Escで終了）" : "コードを探す"}</button>
-        <button className="pill" title={`元に戻す${historyFile ? `: ${historyFile}` : ""}（Ctrl/⌘+Z）`} aria-label="元に戻す" disabled={!globalHistory.canUndo} onClick={() => historyFile && store.undo(historyFile)}><Undo2 size={12} /></button>
-        <button className="pill" title={`やり直す${historyFile ? `: ${historyFile}` : ""}（Ctrl/⌘+Y）`} aria-label="やり直す" disabled={!globalHistory.canRedo} onClick={() => historyFile && store.redo(historyFile)}><Redo2 size={12} /></button>
+        <button className="pill" title={store.history.canUndo ? `元に戻す: ${store.history.undoLabel}（Ctrl/⌘+Z）` : "元に戻す（Ctrl/⌘+Z）"} aria-label={store.history.canUndo ? `元に戻す: ${store.history.undoLabel}` : "元に戻す"} disabled={!store.history.canUndo} onClick={() => store.undo()}><Undo2 size={12} /></button>
+        <button className="pill" title={store.history.canRedo ? `やり直す: ${store.history.redoLabel}（Ctrl/⌘+Y）` : "やり直す（Ctrl/⌘+Y）"} aria-label={store.history.canRedo ? `やり直す: ${store.history.redoLabel}` : "やり直す"} disabled={!store.history.canRedo} onClick={() => store.redo()}><Redo2 size={12} /></button>
         <button className="pill" title="工房の配色（暗い・明るい・高コントラスト）" onClick={() => setTheme(t => (t === "dark" ? "light" : t === "light" ? "contrast" : "dark"))}>{theme === "dark" ? "配色: 暗い" : theme === "light" ? "配色: 明るい" : "配色: 高コントラスト"}</button>
         <span className={`pill ${store.dirty.size ? "warn" : ""}`} title={[...store.dirty].join("\n")}><Save size={12} />{store.dirty.size ? `保存待ち ${store.dirty.size}` : "保存済み"}</span>
       </div>
