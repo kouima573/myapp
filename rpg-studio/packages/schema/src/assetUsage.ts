@@ -10,7 +10,7 @@ import type { AssetEntry } from "./formats";
 
 export type AssetNav =
   | { section: "map"; mapId: string; select?: { kind: "npc" | "entity" | "interactable" | "portal" | "region"; id: string } }
-  | { section: "story" | "database" | "rules" | "scripts" | "projects" | "song" | "checks" | "assets" }
+  | { section: "story" | "database" | "rules" | "scripts" | "projects" | "song" | "checks" | "assets" | "skills" }
   | { section: "data"; file: string };
 export interface AssetUse { label: string; nav: AssetNav }
 export interface AssetUsage { uses: Map<string, AssetUse[]>; unused: string[] }

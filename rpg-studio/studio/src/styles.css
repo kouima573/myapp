@@ -818,3 +818,11 @@ textarea.board { font: 13px/1.25 ui-monospace, monospace; letter-spacing: .15em;
 .ask-ai .chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .ask-ai .chips .chip { white-space: normal; text-align: left; font-size: 11px; }
 .inspector .ask-ai-bar, .inspector .ask-ai { margin-bottom: 10px; }
+
+/* 検証の一覧: 作り手の言葉の場所＋その場所を開く */
+.diag-list.friendly { font-family: inherit; font-size: 12.5px; max-height: 360px; }
+.diag-list.friendly li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 6px 8px; }
+.diag-list.friendly .diag-kind { font-size: 11px; font-weight: 700; }
+.diag-list.friendly .diag-text { color: var(--text); line-height: 1.5; }
+.diag-list.friendly .diag-actions { display: flex; gap: 10px; white-space: nowrap; }
+@media (max-width: 700px) { .diag-list.friendly li { grid-template-columns: auto minmax(0, 1fr); } .diag-list.friendly .diag-actions { grid-column: 2; } }

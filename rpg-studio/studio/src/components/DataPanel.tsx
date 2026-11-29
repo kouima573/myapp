@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FileJson2, FileCode2, FileText, Wand2, Undo2, Redo2, Search } from "lucide-react";
-import { formatDiagnostic, type Diagnostic } from "@rpg/schema";
+import { formatDiagnostic, friendlyDiagnostic, type Diagnostic } from "@rpg/schema";
 import type { ProjectStore } from "../lib/useProject";
 
 interface Props {
@@ -160,7 +160,7 @@ export default function DataPanel({ store, diagnostics, file, onFile }: Props) {
             : <span className="text-green">保存済み</span>}
           {readOnly && <span className="muted">ブラウザ版では、システムのコードは見るだけです（手元の工房で編集できます）</span>}
         </div>
-        {fileDiagnostics.length > 0 && <ul className="diag-list compact">{fileDiagnostics.map((d, i) => <li key={i} className={d.severity}>{formatDiagnostic(d)}</li>)}</ul>}
+        {fileDiagnostics.length > 0 && <ul className="diag-list compact">{fileDiagnostics.map((d, i) => <li key={i} className={d.severity} title={formatDiagnostic(d)}>{friendlyDiagnostic(d, store.texts)}<small className="muted">（{d.at ?? d.file}）</small></li>)}</ul>}
       </>}
     </div>
   </div>;

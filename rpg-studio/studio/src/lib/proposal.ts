@@ -1,4 +1,4 @@
-import { applyChangeSet, loadProjectContent, parseChangeSet, proposalChecks, splitLink, type AiFocus, type ChangeSet } from "@rpg/schema";
+import { applyChangeSet, friendlyDiagnostic, loadProjectContent, parseChangeSet, proposalChecks, splitLink, type AiFocus, type ChangeSet } from "@rpg/schema";
 import { runScenario, ScenarioSchema } from "../../../packages/engine/src/scenario";
 import { withModules } from "../../../packages/modules/src/index";
 import { summarizeChange } from "../../../packages/local-server/src/summary";
@@ -16,7 +16,8 @@ export function checkProposal(store: ProjectStore, answer: string, inside?: (tar
   const applied = applyChangeSet(store.texts, parsed.set);
   const problems = [...applied.errors, ...proposalChecks(applied.texts, parsed.set)];
   const loaded = loadProjectContent(applied.texts);
-  for (const d of loaded.diagnostics) if (d.severity === "error") problems.push(`${d.file}${d.at ? ` › ${d.at}` : ""}: ${d.message}`);
+  // in the creator's words first; the exact place (for the AI) in brackets
+  for (const d of loaded.diagnostics) if (d.severity === "error") problems.push(`${friendlyDiagnostic(d, applied.texts)}（${d.file}${d.at ? ` › ${d.at}` : ""}）`);
   if (loaded.content && !problems.length) {
     const systems = withModules(loaded.content, store.systems);
     for (const file of Object.keys(applied.texts).filter(f => f.startsWith("tests/") && f.endsWith(".scenario.json")).sort()) {

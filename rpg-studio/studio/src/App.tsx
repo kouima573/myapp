@@ -294,7 +294,7 @@ export default function App({ source }: { source: ProjectSource }) {
       {section === "tutorial" && playContent && <TutorialPanel store={store} content={playContent} onGo={s => setSection(s as Section)} />}
       {section === "search" && <SearchPanel store={store} onOpenFile={openFile} />}
       {section === "history" && <HistoryPanel store={store} source={source} />}
-      {section === "checks" && <ChecksPanel store={store} diagnostics={store.diagnostics} onOpenFile={openFile} onPlayState={st => { setPlayState({ state: st, nonce: Date.now() }); setSection("play"); }} />}
+      {section === "checks" && <ChecksPanel store={store} diagnostics={store.diagnostics} onOpenFile={openFile} onGo={goToUse} onPlayState={st => { setPlayState({ state: st, nonce: Date.now() }); setSection("play"); }} />}
       {!editContent && !isExperience && section !== "data" && section !== "checks" && section !== "chat" && section !== "projects" && <div className="empty">プロジェクトが一度も検証を通っていません。「検証」と「データ」で問題を直してください。</div>}
     </section>
 

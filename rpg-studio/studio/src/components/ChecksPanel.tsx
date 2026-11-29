@@ -3,7 +3,7 @@ import ReleaseSection from "./ReleaseSection";
 import StorePageSection from "./StorePageSection";
 import DemoSection from "./DemoSection";
 import { CheckCircle2, ClipboardCopy, FlaskConical, Hammer, XCircle, AlertTriangle, Loader2 } from "lucide-react";
-import { formatDiagnostic, type Diagnostic } from "@rpg/schema";
+import { diagnosticPlace, formatDiagnostic, friendlyDiagnostic, type AssetNav, type Diagnostic } from "@rpg/schema";
 import type { TestResponse } from "../../../packages/local-server/src/protocol";
 import type { ProjectStore } from "../lib/useProject";
 import type { GameState } from "@rpg/schema";
@@ -15,6 +15,8 @@ interface Props {
   store: ProjectStore;
   diagnostics: Diagnostic[];
   onOpenFile: (file: string) => void;
+  /** Open the place a problem is in (a map with the person selected, a screen, or the data file). */
+  onGo?: (nav: AssetNav) => void;
   /** Open the play-test at this game state (the step where a scenario test failed). */
   onPlayState?: (state: GameState) => void;
 }
@@ -44,7 +46,7 @@ function agentPrompt(task: string, projectDir: string) {
 - 確認方法は変更内容と作り手が指定した到達点に合わせる。ゲームの実装変更なら必要な validate / test を行い、配布物が対象または依頼されたときに build する。依頼された段階を越えて一律のテストやビルドを足さない。実行した確認と未実施のものを報告する。`;
 }
 
-export default function ChecksPanel({ store, diagnostics, onOpenFile, onPlayState }: Props) {
+export default function ChecksPanel({ store, diagnostics, onOpenFile, onGo, onPlayState }: Props) {
   const [tests, setTests] = useState<TestResponse | null>(null);
   const [running, setRunning] = useState(false);
   const [task, setTask] = useState(PRESETS[0]!.task);
@@ -130,7 +132,17 @@ export default function ChecksPanel({ store, diagnostics, onOpenFile, onPlayStat
       <p className="muted small">スキーマ、ID参照、フラグ宣言、座標、タイルコードを、変更のたびに全ファイル横断で確認します（CLIの <code>rpg validate</code> と同じ処理）。</p>
       {diagnostics.length === 0 ? <p className="text-green">問題は見つかりませんでした。</p>
         : <>
-          <ul className="diag-list">{diagnostics.map((d, i) => <li key={i} className={d.severity}><button className="link" onClick={() => d.file && onOpenFile(d.file)}>{formatDiagnostic(d)}</button></li>)}</ul>
+          <ul className="diag-list friendly">{diagnostics.map((d, i) => {
+            const place = diagnosticPlace(d, store.texts);
+            return <li key={i} className={d.severity}>
+              <span className="diag-kind">{d.severity === "error" ? "エラー" : "注意"}</span>
+              <span className="diag-text">{friendlyDiagnostic(d, store.texts)}</span>
+              <span className="diag-actions">
+                {onGo && place.nav.section !== "data" && <button className="link-button" onClick={() => onGo(place.nav)}>その場所を開く</button>}
+                {d.file && <button className="link-button muted" title={[d.file, d.at].filter(Boolean).join(" › ")} onClick={() => onOpenFile(d.file!)}>データで見る</button>}
+              </span>
+            </li>;
+          })}</ul>
           {errors.length > 0 && <button className="button" onClick={() => {
             const list = errors.slice(0, 10).map(e => `- ${formatDiagnostic(e)}`).join("\n");
             setTask(`次の検証エラーが出てゲームが動かなくなりました。原因をやさしい言葉で説明し、直してください:\n\n${list}`);

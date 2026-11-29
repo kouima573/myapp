@@ -17,3 +17,4 @@ export * from "./gimmicks";
 export * from "./assetUsage";
 export * from "./aiFocus";
 export * from "./describe";
+export * from "./diagPlace";
