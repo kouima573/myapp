@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, Code2, Dices, FolderOpen, Gamepad2, Lightbulb, MessagesSquare, Plus, Upload } from "lucide-react";
+import { BookOpen, Code2, Dices, FolderOpen, Gamepad2, Lightbulb, MessagesSquare, Play, Plus, Search, Upload } from "lucide-react";
 import { askPersistent, freeId, listProjects, putProject, setCurrentProjectId, type BrowserProject } from "../lib/browserProjects";
-import { IMPORT_ACCEPTS, importGameZip } from "../lib/importGame";
+import { IMPORT_ACCEPTS, importGameZip, openShowcaseProject, SHOWCASE } from "../lib/importGame";
 import { blankProject } from "../lib/blank";
 import { blankExperience } from "../lib/blankExperience";
 import { sampleProjectTexts } from "../lib/source";
@@ -63,6 +63,7 @@ export default function StartScreen({ onSample }: { onSample: () => void }) {
     void askPersistent();
     open(project.id, "experience");
   });
+  const openShowcase = () => run("見本作を開く", async () => { open(await openShowcaseProject(), "map"); });
   const importZip = (file: File) => run("作ったゲームの取り込み", async () => {
     const { id } = await importGameZip(file);
     open(id);
@@ -112,6 +113,15 @@ export default function StartScreen({ onSample }: { onSample: () => void }) {
       <button className="button" title={`${IMPORT_ACCEPTS}を、このブラウザの作品として取り込みます。同じ作品があっても上書きしません`} onClick={() => zipInput.current?.click()}><Upload size={13} /> 作ったゲームを取り込む（ZIP）</button>
       <p className="muted small">ほかのブラウザ・PCで書き出したプロジェクトのZIPや、完成済みのHTMLゲームのZIPを開けます。編集中も、左の欄のいちばん下からいつでも取り込めます。</p>
       <input ref={zipInput} type="file" accept=".zip,application/zip" hidden onChange={e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void importZip(f); }} />
+    </section>
+
+    <section className="start-card sample showcase">
+      <h2><BookOpen size={18} /> 見本作: {SHOWCASE.title}（推理ゲーム）</h2>
+      <p className="small">この工房だけで作った、霧の廃駅を夜明けまでに調べる推理ゲームです。明かりと闇・雨と霧・時計・推理対決・10の結末まで入っています。遊んでから中を開くと、マップ・会話・演出・自動テストがどう作ってあるかを見られます。<b>あなたの作品ではありません</b>（開くと「見本のコピー」として別に入ります）。</p>
+      <div className="row">
+        <a className="button primary" href={SHOWCASE.play} target="_blank" rel="noopener"><Play size={14} /> 遊ぶ（30分〜1時間ほど）</a>
+        <button className="button" disabled={Boolean(busy)} onClick={() => void openShowcase()}><Search size={14} /> 工房で中を見る</button>
+      </div>
     </section>
 
     <section className="start-card sample">

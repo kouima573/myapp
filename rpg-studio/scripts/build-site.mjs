@@ -1,5 +1,5 @@
 // Builds the public website (Cloudflare Pages etc.): the studio in browser mode (projects saved in the browser)
-// and the two sample games. Output: dist/site/. Run with `pnpm build:site`; deploy with `pnpm deploy:site`.
+// the sample games and the showcase (lock-on the ripper: playable at lockon/, its project ZIP at samples/ for the studio). Output: dist/site/. Run with `pnpm build:site`; deploy with `pnpm deploy:site`.
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,23 +16,27 @@ const copy = async (from, to) => fs.cp(path.join(root, from), path.join(out, to)
 await copy("dist/studio", "studio");
 await copy("dist/game/sample-rpg", "play");
 await copy("dist/game/genre-gallery", "gallery");
+await copy("dist/game/lock-on-the-ripper", "lockon");
+await copy("dist/samples", "samples");
 await copy("dist/runtime", "runtime");
 await fs.copyFile(path.join(root, "studio", "public", "favicon.svg"), path.join(out, "favicon.svg")).catch(() => {});
 
 // 共有したとき（note・X など）に出る絵と説明。og:image は絶対URLが要るので、公開先のURLを SITE_URL で渡す（既定は Cloudflare Pages の名前）。
 const siteUrl = (process.env.SITE_URL || "https://rpg-studio.pages.dev").replace(/\/+$/, "");
 const SITE_DESC = "思いついたゲームを、ブラウザだけで形にする工房。インストール不要・無料。発想を書くと使える部品が見つかり、ChatGPT・Claude などに頼む文も作れます。作ったものはこのブラウザに保存され、遊べる形で書き出せます。";
-const ogTags = (title, pagePath) => `<meta name="description" content="${SITE_DESC}">
+const LOCKON_DESC = "1888年、霧雨の廃駅で起きた殺人を、夜明けまでに解く推理ゲーム。証拠を集め、証言を崩し、真実を誰に渡すかを選ぶ（10の結末）。ブラウザでそのまま遊べます。RPGシステム工房だけで作った見本作です。";
+const ogTags = (title, pagePath, desc = SITE_DESC, image = "og.jpg") => `<meta name="description" content="${desc}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="RPGシステム工房"><meta property="og:title" content="${title}">
-<meta property="og:description" content="${SITE_DESC}"><meta property="og:url" content="${siteUrl}${pagePath}"><meta property="og:image" content="${siteUrl}/og.jpg">
+<meta property="og:description" content="${desc}"><meta property="og:url" content="${siteUrl}${pagePath}"><meta property="og:image" content="${siteUrl}/${image}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ja_JP">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${SITE_DESC}"><meta name="twitter:image" content="${siteUrl}/og.jpg">`;
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${siteUrl}/${image}">`;
 for (const f of await fs.readdir(path.join(root, "site")).catch(() => [])) await fs.copyFile(path.join(root, "site", f), path.join(out, f));
 // the studio and the sample games get the same share card
-for (const [dir, title] of [["studio", "RPGシステム工房（ブラウザ版）"], ["play", "森境の小さな冒険 — RPGシステム工房の見本"], ["gallery", "ジャンルの回廊 — RPGシステム工房の見本"]]) {
+for (const [dir, title, desc, image] of [["studio", "RPGシステム工房（ブラウザ版）"], ["play", "森境の小さな冒険 — RPGシステム工房の見本"], ["gallery", "ジャンルの回廊 — RPGシステム工房の見本"],
+  ["lockon", "lock-on the ripper — 霧の廃駅の推理ゲーム（RPGシステム工房の見本作）", LOCKON_DESC, "og-lockon.jpg"]]) {
   const file = path.join(out, dir, "index.html");
   const html = await fs.readFile(file, "utf8").catch(() => null);
-  if (html && !html.includes("og:title")) await fs.writeFile(file, html.replace("</head>", `${ogTags(title, `/${dir}/`)}\n</head>`));
+  if (html && !html.includes("og:title")) await fs.writeFile(file, html.replace("</head>", `${ogTags(title, `/${dir}/`, desc, image)}\n</head>`));
 }
 
 const pageStyle = `:root{color-scheme:dark;--bg:#111511;--card:#192019;--line:#2c362c;--text:#e8eee6;--muted:#a9b5a6;--accent:#f0b450}
@@ -48,6 +52,7 @@ p,li{color:var(--muted)}a{color:var(--accent)}.lead{font-size:20px;color:var(--t
 .card{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.card p{margin:4px 0 0;font-size:15px}
 a.card{display:block;text-decoration:none;color:var(--text)}a.card:hover{border-color:var(--accent)}
 ol.steps{padding-left:1.4em}ol.steps li{margin:6px 0}
+.showcase{margin:8px 0 34px}.showcase h2{margin-top:20px}.showcase .shot{margin:10px 0}
 .note{border-left:3px solid var(--accent);padding:4px 14px;margin:14px 0;background:var(--card);border-radius:0 8px 8px 0}
 figure{margin:16px 0}figcaption{color:var(--muted);font-size:14px;margin-top:6px}
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}footer a{margin-right:14px}`;
@@ -60,8 +65,26 @@ ${ogTags("RPGシステム工房 — 思いついたゲームを、ブラウザ�
 <div class="brand"><img src="favicon.svg" alt=""><h1>RPGシステム工房</h1></div>
 <p class="lead">思いついたゲームを、ブラウザだけで形にする工房。</p>
 <p>インストール不要・無料。マップを塗って人を置き、会話や戦闘、育成のしかけまで作れます。ChatGPT・Claude などのAIに頼む文も工房が作り、返事は工房が確かめてから取り込みます。作ったものはこのブラウザの中に保存され、遊べる形で書き出せます。</p>
-<div class="cta"><a class="go" href="./studio/">工房を開く</a><a class="sub" href="./play/">見本のゲームを遊ぶ</a></div>
-<figure><img class="shot" src="shot-map.jpg" alt="工房のマップの画面。村のマップに人物や出入口が置かれている" width="1440" height="900"><figcaption>マップを塗って、人や宝箱を置く。置いた場所からすぐ遊べます。</figcaption></figure>
+<div class="cta"><a class="go" href="./studio/">工房を開く</a><a class="sub" href="./lockon/">見本作を遊ぶ</a></div>
+
+<section class="showcase">
+<h2>見本作: lock-on the ripper</h2>
+<a href="./lockon/"><img class="shot" src="shot-lockon.jpg" alt="タイトルの絵: 霧雨の廃駅。濡れた線路と止まった懐中時計、駅舎の前に並ぶ人影" width="1440" height="1008"></a>
+<p>1888年10月、霧雨の夜。廃駅ブラックベルで、会合の中心人物が線路脇で見つかった。ヤードの応援が着くのは夜明け——警部アーサーとして駅舎・地下・旧市街を調べ、証言を崩し、真実を誰に渡すかを選ぶ推理ゲームです。</p>
+<div class="grid">
+<div class="card"><h3>調べる・聞く・急ぐ</h3><p>調べるたびに時計が進み、毎時の鐘が鳴る。夜明けまでに、どこを調べるかを選ぶ。</p></div>
+<div class="card"><h3>見られている</h3><p>核心に近づくほど「ロックオン」が上がる。地下には霧の影。大事な物は、信頼できる人に預けること。</p></div>
+<div class="card"><h3>崩して、選ぶ</h3><p>証拠を突きつけて証言を崩す推理対決が2回。集めたものと選んだ道で、10の結末に分かれる。</p></div>
+</div>
+<div class="grid two">
+<figure><img class="shot" src="shot-lockon-play.jpg" alt="ゲームの画面: 夜の駅舎とホーム。雨の降る線路の先に、明かりのともった古い客車" width="1441" height="1011" loading="lazy"><figcaption>ランタンの届く所しか見えない夜。雨は屋外にだけ降り、時刻とともに空の色が変わる。</figcaption></figure>
+<figure><img class="shot" src="shot-lockon-debate.jpg" alt="推理対決の画面: ヴィクターの証言の一覧、その顔、手元の証拠の一覧と「崩れた！」の文字" width="1441" height="1011" loading="lazy"><figcaption>推理対決: 証言に矛盾する証拠を突きつける。崩れると、相手の顔色が変わる。</figcaption></figure>
+</div>
+<p>この作品は、工房の機能だけで作りました（3枚のマップ、明かりと闇・雨と霧、時計と夜明け、カメラの演出、推理対決、10の結末、自動プレイテスト5本）。遊んだあとで「工房で中を見る」と、どこがどう作ってあるかをそのまま開けます。</p>
+<div class="cta"><a class="go" href="./lockon/">遊ぶ（30分〜1時間ほど）</a><a class="sub" href="./studio/#showcase">工房で中を見る</a></div>
+</section>
+
+<figure><img class="shot" src="shot-map.jpg" alt="工房のマップの画面。村のマップに人物や出入口が置かれている" width="1440" height="900" loading="lazy"><figcaption>マップを塗って、人や宝箱を置く。置いた場所からすぐ遊べます。</figcaption></figure>
 
 <h2>できること</h2>
 <div class="grid two">
@@ -83,6 +106,7 @@ ${ogTags("RPGシステム工房 — 思いついたゲームを、ブラウザ�
 
 <h2>見本</h2>
 <div class="grid">
+<a class="card" href="./lockon/"><h3>lock-on the ripper</h3><p>霧の廃駅を夜明けまでに調べる推理ゲーム。明かりと闇、時計、推理対決、10の結末。工房だけで作った見本作です。</p></a>
 <a class="card" href="./play/"><h3>森境の小さな冒険</h3><p>工房で作った見本のRPG。種族選び・会話・戦闘・調べる／押すなどの動作・スクリプトが入っています。</p></a>
 <a class="card" href="./gallery/"><h3>ジャンルの回廊</h3><p>ノベル・パズル・リズム・推理など、26種類の遊び方を1つの回廊で試せる見本です。</p></a>
 </div>

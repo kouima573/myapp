@@ -1,5 +1,5 @@
 import { projectFromZip } from "./browserExport";
-import { askPersistent, putProject } from "./browserProjects";
+import { askPersistent, listProjects, putProject } from "./browserProjects";
 
 /** What the import accepts, in plain words (shown next to every 取り込む button). */
 export const IMPORT_ACCEPTS = "工房で書き出したプロジェクトのZIP、または index.html の入った完成済みゲーム（HTML）のZIP";
@@ -31,3 +31,30 @@ function rememberImportNotice(text: string) { try { sessionStorage.setItem(NOTIC
 export function takeImportNotice(): string | null {
   try { const text = sessionStorage.getItem(NOTICE_KEY); if (text) sessionStorage.removeItem(NOTICE_KEY); return text; } catch { return null; }
 }
+
+/**
+ * 見本作（公開サイトの samples/ に置いたプロジェクトZIP）。工房と同じサイトから読むだけで、外のサービスには接続しない。
+ * 開くと「見本のコピー」としてこのブラウザに入る（作り手の作品とは分けて表示される）。2回目からは入っているものを開く。
+ */
+export const SHOWCASE = {
+  id: "lock-on-the-ripper",
+  title: "lock-on the ripper",
+  zip: "../samples/lock-on-the-ripper.zip",
+  play: "../lockon/",
+} as const;
+
+export async function openShowcaseProject(): Promise<string> {
+  const existing = (await listProjects()).find(p => p.origin === "sample" && (p.id === SHOWCASE.id || p.id.startsWith(`${SHOWCASE.id}-`)));
+  if (existing) return existing.id;
+  let res: Response;
+  try { res = await fetch(SHOWCASE.zip); } catch { throw new Error("見本作のファイルを読み込めませんでした。通信の状態を確かめてください"); }
+  if (!res.ok) throw new Error(`見本作のファイルが見つかりませんでした（${res.status}）。公開サイトの工房から開いてください`);
+  const project = await projectFromZip(await res.blob());
+  await putProject({ ...project, origin: "sample" });
+  void askPersistent();
+  rememberImportNotice(`見本作「${project.title}」を、見本のコピーとして開きました。自由に見て、書き換えて試してください（あなたの作品とは別に保存されます）`);
+  return project.id;
+}
+
+/** Link target for the public site: studio/#showcase opens the showcase directly. */
+export const SHOWCASE_HASH = "#showcase";
