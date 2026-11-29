@@ -28,6 +28,7 @@ import HelpPanel from "./components/HelpPanel";
 import ChatPanel from "./components/ChatPanel";
 import AssetMakerPanel from "./components/AssetMakerPanel";
 import BrowserPanel from "./components/BrowserPanel";
+import ProjectDock from "./components/ProjectDock";
 import ExperiencePanel from "./components/ExperiencePanel";
 import { glossaryLookup } from "./lib/glossary";
 import { generateDungeon } from "../../packages/engine/src/dungeon";
@@ -38,7 +39,7 @@ import type { PreviewSource, ProjectSource } from "./lib/source";
 
 type Section = "idea" | "experience" | "map" | "story" | "rules" | "database" | "scripts" | "pixel" | "library" | "play" | "data" | "assets" | "checks" | "history" | "world" | "search" | "tutorial" | "song" | "skills" | "help" | "chat" | "projects" | "character";
 const SECTIONS: Array<{ id: Section; label: string; icon: typeof MapIcon }> = [
-  { id: "projects", label: "プロジェクト・公開準備", icon: HardDrive },
+  { id: "projects", label: "作品の一覧・取り込み・公開", icon: HardDrive },
   { id: "experience", label: "独立作品", icon: Code2 },
   { id: "tutorial", label: "はじめての5分", icon: GraduationCap },
   { id: "idea", label: "発想", icon: Lightbulb },
@@ -144,13 +145,11 @@ export default function App({ source }: { source: ProjectSource }) {
     return () => observer.disconnect();
   }, []);
   const [consoleOpen, setConsoleOpen] = useState(() => !window.matchMedia?.("(max-width: 900px)").matches);
-  const [noteHidden, setNoteHidden] = useState(() => { try { return localStorage.getItem("rpg-studio:hide-browser-note") === "1"; } catch { return false; } });
   // On phones the screen list is one sideways-scrolling row: keep the open screen in view.
   useEffect(() => {
     if (!window.matchMedia?.("(max-width: 900px)").matches) return;
     document.querySelector<HTMLElement>(".section-tab.is-active")?.scrollIntoView({ inline: "center", block: "nearest" });
   }, [section]);
-  const hideNote = () => { setNoteHidden(true); try { localStorage.setItem("rpg-studio:hide-browser-note", "1"); } catch { /* private mode */ } };
 
   const playContent = store.content ?? store.lastGoodContent;
   const editContent = useMemo(() => editorContent(store.texts, store.content ?? store.lastGoodContent), [store.texts, store.content, store.lastGoodContent]);
@@ -270,10 +269,7 @@ export default function App({ source }: { source: ProjectSource }) {
           store.log("info", `マップ ${id} を作りました。出入口（portals）でほかのマップとつなげます`);
         }} />}
       </div>}
-      {source.kind === "preview" && !noteHidden && <div className="side-callout">
-        <div className="row"><b>ブラウザ版</b><span className="spacer" /><button className="link-button" onClick={hideNote} aria-label="この説明を閉じる" title="閉じる（上の「ブラウザ版」の表示でいつでも分かります）">閉じる</button></div>
-        <p>作ったものは<b>このブラウザ</b>に自動で保存されます。ほかの機械で続けるときは<button className="link-button" onClick={() => setSection("projects")}>ZIPに書き出して</button>持っていきます。</p>
-      </div>}
+      {source.kind === "preview" && <ProjectDock store={store} source={source as PreviewSource} onList={() => setSection("projects")} />}
     </nav>
 
     <section className="workspace">

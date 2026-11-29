@@ -34,7 +34,7 @@ export const SECTION_WORDS: Record<string, string[]> = {
   search: ["検索", "置換", "探す", "一括"],
   data: ["JSON", "データ", "ファイル", "生データ"],
   history: ["履歴", "戻す", "復元", "保存履歴"],
-  projects: ["保存", "書き出し", "ZIP", "公開", "itch", "新しく作る", "プロジェクト", "切り替え", "読み込み"],
+  projects: ["保存", "書き出し", "ZIP", "公開", "itch", "新しく作る", "プロジェクト", "切り替え", "読み込み", "読み込む", "取り込む", "作品", "作ったゲーム", "開く", "インポート", "一覧"],
   experience: ["独立作品", "ミニゲーム", "自由な形"],
 };
 
@@ -60,6 +60,7 @@ export const FEATURES: Array<{ label: string; section: string; words: string[] }
   { label: "戦闘背景を作る", section: "character", words: ["背景", "戦闘背景"] },
   { label: "ゲームZIP（遊べる形）を作る", section: "projects", words: ["ゲームZIP", "公開", "遊べる形", "書き出し"] },
   { label: "プロジェクトをZIPで保存する", section: "projects", words: ["バックアップ", "保存", "ZIP"] },
+  { label: "作ったゲームを取り込む（ZIPから開く）", section: "projects", words: ["取り込む", "取り込み", "読み込む", "読み込み", "インポート", "開く", "作ったゲーム", "ZIP", "HTML"] },
   { label: "自動テストを録画する", section: "play", words: ["録画", "テスト", "シナリオ"] },
   { label: "マップを Tiled 形式・画像で書き出す", section: "assets", words: ["Tiled", "マップ画像", "tmj"] },
 ];

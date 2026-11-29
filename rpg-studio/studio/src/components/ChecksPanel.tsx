@@ -143,7 +143,7 @@ export default function ChecksPanel({ store, diagnostics, onOpenFile, onPlayStat
       <header><h3>公開前の確認</h3><span className="spacer" /><span className={`badge ${publishNeedsReview ? "warn" : "ok"}`}>{publishNeedsReview ? "確認が必要" : "主な項目はOK"}</span></header>
       <ul className="diag-list">
         <li className={errors.length ? "error" : "ok"}>{errors.length ? `検証エラー ${errors.length}件を解消` : "データ検証にエラーなし"}{warnings.length ? `（警告 ${warnings.length}件は内容を確認）` : ""}</li>
-        {browser ? <li className="ok">ビルドは不要（ブラウザ版の試遊はいつも最新。公開用のファイルは「プロジェクト・公開準備」で書き出す）</li>
+        {browser ? <li className="ok">ビルドは不要（ブラウザ版の試遊はいつも最新。公開用のファイルは「作品の一覧・取り込み・公開」の「公開準備」で作る）</li>
           : <li className={build?.state === "ready" ? "ok" : "warning"}>{build?.state === "ready" ? "配布用ビルドが作成済み" : "最新データの配布用ビルドを作成"}</li>}
         <li className={missingTerms.length ? "warning" : "ok"}>{missingTerms.length ? `利用条件の確認日がない外部素材 ${missingTerms.length}件` : "外部素材の利用条件を確認済み"}</li>
         <li className={missingCredits.length ? "warning" : "ok"}>{missingCredits.length ? `クレジット文が未設定の必須素材 ${missingCredits.length}件` : "必須クレジット文を設定済み"}</li>
@@ -188,7 +188,7 @@ export default function ChecksPanel({ store, diagnostics, onOpenFile, onPlayStat
       </header>
       {!browser && <p className="muted small">型検査 → bundle → 静的ゲーム出力（dist/game/&lt;id&gt;/）。失敗しても直前の正常版は残り、試遊はそれを使い続けます。CLI: <code>pnpm rpg build</code></p>}
       {build?.diagnostics.length ? <ul className="diag-list">{build.diagnostics.map((line, i) => <li key={i} className={line.startsWith("WARN") ? "warning" : "error"}>{line}</li>)}</ul> : null}
-      {store.source.kind === "preview" && <p className="muted small">ブラウザ版では、試遊がいつも最新の内容で遊べるので、ビルドは要りません。公開用のファイルは「プロジェクト・公開準備」で書き出せます。自動テストの実行と型検査は、手元の工房（<code>pnpm studio</code>）で使えます。</p>}
+      {store.source.kind === "preview" && <p className="muted small">ブラウザ版では、試遊がいつも最新の内容で遊べるので、ビルドは要りません。公開用のファイルは「作品の一覧・取り込み・公開」の「公開準備」で作れます。自動テストの実行と型検査は、手元の工房（<code>pnpm studio</code>）で使えます。</p>}
     </section>
 
     <section className="card">

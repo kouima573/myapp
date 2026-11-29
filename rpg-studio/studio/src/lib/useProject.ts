@@ -1,3 +1,4 @@
+import { takeImportNotice } from "./importGame";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { loadProjectContent, type Diagnostic, type GameContent } from "@rpg/schema";
 import type { GameSystem } from "@rpg/engine";
@@ -77,7 +78,7 @@ export function useProject(source: ProjectSource) {
     }
   }, [source]);
 
-  useEffect(() => { void reload().then(s => s && log("info", `${s.projectDir} を開きました${source.kind === "local" ? "（手元のファイル）" : ""}`)); }, [reload, log, source.kind]);
+  useEffect(() => { void reload().then(s => { if (!s) return; log("info", `${s.projectDir} を開きました${source.kind === "local" ? "（手元のファイル）" : ""}`); const notice = takeImportNotice(); if (notice) log("ok", notice); }); }, [reload, log, source.kind]);
 
   /* ---------------------------------------------------------- systems */
   useEffect(() => {

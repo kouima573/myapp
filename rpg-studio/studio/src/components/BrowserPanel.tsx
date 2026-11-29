@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ClipboardCopy, Download, ExternalLink, FileText, FolderOpen, FolderPlus, Gamepad2, Trash2, Upload, HardDrive, Code2 } from "lucide-react";
 import { deleteProject, listProjects, putProject, setCurrentProjectId, freeId, askPersistent, type BrowserProject } from "../lib/browserProjects";
-import { download, playableZip, projectFromZip, projectZip } from "../lib/browserExport";
+import { download, playableZip, projectZip } from "../lib/browserExport";
+import { IMPORT_ACCEPTS, importGameZip } from "../lib/importGame";
 import { blankProject } from "../lib/blank";
 import { blankExperience } from "../lib/blankExperience";
 import { sampleProjectTexts, type PreviewSource } from "../lib/source";
@@ -53,6 +54,7 @@ export default function BrowserPanel({ store, source }: { store: ProjectStore; s
   const [platformId, setPlatformId] = useState<PlatformId>("itch");
   const [copied, setCopied] = useState("");
   const fileInput = useRef<HTMLInputElement>(null);
+  const [dropping, setDropping] = useState(false);
   const isExperience = store.texts["experience.json"] !== undefined;
   const projectInfo = useMemo(() => { try { return JSON.parse(store.texts[store.texts["experience.json"] !== undefined ? "experience.json" : "project.json"] ?? "{}") as { id?: string; title?: string; runtime?: string; build?: { command?: string; outputDir?: string }; titleScreen?: { subtitle?: string } }; } catch { return {}; } }, [store.texts]);
   const draftKey = `rpg-studio:publish:${projectInfo.id ?? source.project?.id ?? "sample"}`;
@@ -115,11 +117,9 @@ export default function BrowserPanel({ store, source }: { store: ProjectStore; s
     void askPersistent();
     open(project.id);
   });
-  const importZip = (file: File) => run("プロジェクト／サイトZIPの読み込み", async () => {
-    const project = await projectFromZip(file);
-    await putProject(project);
-    void askPersistent();
-    open(project.id);
+  const importZip = (file: File) => run("作ったゲームの取り込み", async () => {
+    const { id } = await importGameZip(file);
+    open(id);
   });
   const exportProject = () => run("プロジェクトの書き出し", async () => {
     const id = source.project?.id ?? "sample";
@@ -162,11 +162,68 @@ export default function BrowserPanel({ store, source }: { store: ProjectStore; s
 
   const current = source.project;
   return <div className="panel-page browser-panel">
-    <h2><HardDrive size={18} /> プロジェクト（ブラウザ版）</h2>
-    <p className="muted">RPG、状態遷移型の独立作品、完成済みの独自HTMLサイトを扱えます。独立作品では状態・入力・画面をTypeScriptで自由に定義します。ブラウザ版はPCに何も入れずに使え、作ったゲームは<b>このブラウザの中</b>に自動で保存されます（別のブラウザやPCには引き継がれません）。大事なものはときどき「ZIPで書き出す」で手元に残してください。
-      ChatGPT などと作るときは「チャットで作る」画面を使います。</p>
+    <h2><HardDrive size={18} /> 作品の一覧・取り込み・公開（ブラウザ版）</h2>
+    <p className="muted">作ったゲームは<b>このブラウザの中</b>に自動で保存されます（別のブラウザやPCには引き継がれません）。大事なものはときどき「ZIPに書き出す」で手元に残してください。ChatGPT などと作るときは「チャットで作る」画面を使います。</p>
+    <nav className="browser-toc small" aria-label="この画面の中">
+      {([["bp-import", "作ったゲームを取り込む"], ["bp-current", "いま開いている作品"], ["bp-list", "保存している作品"], ["bp-new", "新しく始める"], ["bp-publish", "公開準備"]] as const).map(([id, label]) =>
+        <button key={id} className="link-button" onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" })}>{label}</button>)}
+    </nav>
 
-    <section className="publish-assistant">
+    <section id="bp-import" className={`browser-import ${dropping ? "is-over" : ""}`}
+      onDragOver={e => { if (!Array.from(e.dataTransfer.types).includes("Files")) return; e.preventDefault(); setDropping(true); }}
+      onDragLeave={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDropping(false); }}
+      onDrop={e => { if (!Array.from(e.dataTransfer.types).includes("Files")) return; e.preventDefault(); setDropping(false); const f = e.dataTransfer.files[0]; if (f && !busy) void importZip(f); }}>
+      <h3><Upload size={15} /> 作ったゲームを取り込む</h3>
+      <p className="small">{IMPORT_ACCEPTS}を選ぶと、このブラウザの作品として入り、そのまま開きます。ZIPをこの枠に落としても取り込めます。</p>
+      <div className="row">
+        <button className="primary" disabled={!!busy} onClick={() => fileInput.current?.click()}><Upload size={13} /> ZIPを選んで取り込む</button>
+        <input ref={fileInput} type="file" accept=".zip,application/zip" hidden onChange={e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void importZip(f); }} />
+        {busy && <span className="muted small">{busy}中…</span>}
+      </div>
+      <ul className="muted small">
+        <li>同じ作品がすでにあっても上書きしません。別の作品（IDの後ろに -2 などが付く）として入ります。</li>
+        <li>完成済みのHTMLゲームは「独自HTML（静的サイト）」の作品として入ります。ブラウザ版は、ZIPの中の設定コマンド（ビルド）を実行しません。</li>
+        <li>左の欄のいちばん下の「作ったゲームを取り込む」からも、いつでも取り込めます。</li>
+      </ul>
+    </section>
+
+    <section id="bp-current">
+      <h3>いま開いている作品</h3>
+      <p><b>{current ? current.title : "見本（まだ保存していません）"}</b>{current ? <span className="muted small">　ID: {current.id}・最終保存 {new Date(current.updatedAt).toLocaleString()}</span> : <span className="muted small">　編集すると、自動でこのブラウザにコピーが保存されます</span>}</p>
+      <div className="row">
+        <button disabled={!!busy} onClick={() => void exportProject()}><Download size={13} /> プロジェクトをZIPで書き出す</button>
+        {busy && <span className="muted small">{busy}中…</span>}
+      </div>
+      <p className="muted small">公開用のゲームZIPと投稿文は、下の「公開準備」で作成できます。「プロジェクト」は作りかけのデータ一式で、ほかのブラウザでの読み込みや、手元の工房・Codex・Claude Code での続きに使います。</p>
+    </section>
+
+    <section id="bp-list">
+      <h3>このブラウザに保存している作品</h3>
+      {projects === null ? <p className="muted">読み込み中…</p> : !projects.length ? <p className="muted">まだありません。</p> :
+        <ul className="browser-projects">
+          {projects.map(p => <li key={p.id} className={current?.id === p.id ? "is-current" : ""}>
+            <div><b>{p.title}</b> <span className="tag">{projectFormat(p)}</span>{p.origin === "import" && <span className="tag" title="ZIPから取り込んだ作品">取り込み</span>} <code>{p.id}</code> <span className="muted small">{new Date(p.updatedAt).toLocaleString()}</span></div>
+            <div className="row">
+              {current?.id !== p.id && <button onClick={() => open(p.id)}><FolderOpen size={13} /> 開く</button>}
+              {current?.id === p.id && <span className="tag">開いています</span>}
+              <button className="icon-button" title="このブラウザから消す" onClick={() => void remove(p)}><Trash2 size={13} /></button>
+            </div>
+          </li>)}
+        </ul>}
+    </section>
+    <section id="bp-new">
+      <h3>新しく始める</h3>
+      <div className="row">
+        <input value={title} placeholder="作品名" onChange={e => setTitle(e.target.value)} aria-label="新しい作品の名前" />
+        <button disabled={!!busy} onClick={() => void createBlank()}><FolderPlus size={13} /> 空のRPG土台を作る</button>
+        <button disabled={!!busy} onClick={() => void createBlankExperience()}><Code2 size={13} /> 独立作品を作る</button>
+        <button disabled={!!busy} onClick={() => void createBlankStaticExperience()}><Code2 size={13} /> 独自HTML（静的サイト）を作る</button>
+        <button disabled={!!busy} onClick={() => open(null)}><FolderOpen size={13} /> 見本を開く</button>
+      </div>
+      <p className="muted small">RPG・状態遷移型（TypeScriptで状態・入力・画面を自由に書く）・独自HTML（静的サイト）から選べます。物語・遊び方・ジャンルを自動では決めません。</p>
+    </section>
+
+    <section id="bp-publish" className="publish-assistant">
       <div className="publish-heading"><div><h3><Upload size={15} /> 公開準備</h3><p className="muted small">投稿先に合わせて手順を確認し、ゲームZIPと作品ページ用の文面を用意します。投稿操作やアカウント接続は各サイトで行います。</p></div></div>
       <div className="publish-platforms" role="group" aria-label="投稿先を選択">
         {PLATFORMS.map(item => <button key={item.id} className={`publish-platform ${platformId === item.id ? "is-active" : ""}`} aria-pressed={platformId === item.id} onClick={() => { setPlatformId(item.id); setCopied(""); }}>
@@ -215,43 +272,5 @@ export default function BrowserPanel({ store, source }: { store: ProjectStore; s
       </div>
     </section>
 
-    <section>
-      <h3>いま開いているもの</h3>
-      <p><b>{current ? current.title : "見本（まだ保存していません）"}</b>{current ? <span className="muted small">　ID: {current.id}・最終保存 {new Date(current.updatedAt).toLocaleString()}</span> : <span className="muted small">　編集すると、自動でこのブラウザにコピーが保存されます</span>}</p>
-      <div className="row">
-        <button disabled={!!busy} onClick={() => void exportProject()}><Download size={13} /> プロジェクトをZIPで書き出す</button>
-        {busy && <span className="muted small">{busy}中…</span>}
-      </div>
-      <p className="muted small">公開用のゲームZIPと投稿文は、上の「公開準備」で作成できます。「プロジェクト」は作りかけのデータ一式で、ほかのブラウザでの読み込みや、手元の工房・Codex・Claude Code での続きに使います。</p>
-    </section>
-
-    <section>
-      <h3>新しく始める・読み込む</h3>
-      <div className="row">
-        <input value={title} placeholder="作品名" onChange={e => setTitle(e.target.value)} aria-label="新しい作品の名前" />
-        <button disabled={!!busy} onClick={() => void createBlank()}><FolderPlus size={13} /> 空のRPG土台を作る</button>
-        <button disabled={!!busy} onClick={() => void createBlankExperience()}><Code2 size={13} /> 独立作品を作る</button>
-        <button disabled={!!busy} onClick={() => void createBlankStaticExperience()}><Code2 size={13} /> 独自HTML（静的サイト）を作る</button>
-        <button disabled={!!busy} onClick={() => open(null)}><FolderOpen size={13} /> 見本を開く</button>
-        <button disabled={!!busy} onClick={() => fileInput.current?.click()}><Upload size={13} /> プロジェクト／サイトZIPから読み込む</button>
-        <input ref={fileInput} type="file" accept=".zip,application/zip" hidden onChange={e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void importZip(f); }} />
-      </div>
-      <p className="muted small">RPG・状態遷移型・独自HTML（静的サイト）から選べます。完成済みサイトZIPを読み込めます。ソースビルドは作品ZIP内に設定できますが、ブラウザ工房は設定コマンドを実行しません。ローカルCLIでコマンド内容を確認し、明示的に実行してください。物語・遊び方・ジャンルを自動では決めません。</p>
-    </section>
-
-    <section>
-      <h3>このブラウザに保存されているもの</h3>
-      {projects === null ? <p className="muted">読み込み中…</p> : !projects.length ? <p className="muted">まだありません。</p> :
-        <ul className="browser-projects">
-          {projects.map(p => <li key={p.id} className={current?.id === p.id ? "is-current" : ""}>
-            <div><b>{p.title}</b> <span className="tag">{projectFormat(p)}</span> <code>{p.id}</code> <span className="muted small">{new Date(p.updatedAt).toLocaleString()}</span></div>
-            <div className="row">
-              {current?.id !== p.id && <button onClick={() => open(p.id)}><FolderOpen size={13} /> 開く</button>}
-              {current?.id === p.id && <span className="tag">開いています</span>}
-              <button className="icon-button" title="このブラウザから消す" onClick={() => void remove(p)}><Trash2 size={13} /></button>
-            </div>
-          </li>)}
-        </ul>}
-    </section>
   </div>;
 }

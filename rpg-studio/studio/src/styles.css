@@ -783,3 +783,24 @@ textarea.board { font: 13px/1.25 ui-monospace, monospace; letter-spacing: .15em;
 .asset-bulk { border: 1px dashed rgba(215,166,93,.5); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
 .asset-bulk .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .side-callout .row { display: flex; align-items: center; gap: 6px; }
+
+/* 作品の欄（ブラウザ版・サイドバーのいちばん下に常に出す）: 作ったゲームを取り込む・ZIPに書き出す・作品の一覧 */
+.project-dock { position: sticky; bottom: -12px; margin: auto -10px -12px; padding: 9px 10px 12px; display: flex; flex-direction: column; gap: 6px; background: var(--surface); border-top: 1px solid var(--line); z-index: 2; }
+.project-dock.is-over { outline: 2px dashed var(--amber); outline-offset: -4px; background: rgba(215,166,93,.08); }
+.project-dock-head { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.project-dock-head .side-heading { margin: 0; padding: 0; flex: 0 0 auto; }
+.project-dock-head b { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.project-dock-import { width: 100%; justify-content: center; }
+.project-dock-row { display: flex; gap: 6px; }
+.project-dock-row .button { flex: 1 1 0; justify-content: center; padding: 4px; }
+.project-dock-note { margin: 0; font-size: 10.5px; line-height: 1.5; }
+.browser-toc { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 6px; }
+.browser-import { padding: 12px 14px; border: 1px dashed var(--line); border-radius: 8px; }
+.browser-import.is-over { border-color: var(--amber); background: rgba(215,166,93,.08); }
+.browser-import ul { margin: 2px 0 0; padding-left: 18px; }
+@media (max-width: 900px) {
+  .project-dock { position: static; margin: 0; padding: 8px 0 0; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .project-dock-head, .project-dock-note { display: none; }
+  .project-dock-import { width: auto; flex: 1 1 auto; }
+  .project-dock-row { flex: 1 1 auto; }
+}

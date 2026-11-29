@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { BookOpen, Code2, Dices, FolderOpen, Gamepad2, Lightbulb, MessagesSquare, Plus, Upload } from "lucide-react";
 import { askPersistent, freeId, listProjects, putProject, setCurrentProjectId, type BrowserProject } from "../lib/browserProjects";
-import { projectFromZip } from "../lib/browserExport";
+import { IMPORT_ACCEPTS, importGameZip } from "../lib/importGame";
 import { blankProject } from "../lib/blank";
 import { blankExperience } from "../lib/blankExperience";
 import { sampleProjectTexts } from "../lib/source";
@@ -32,7 +32,7 @@ const IDEA_EXAMPLES = [
 ];
 
 /**
- * ブラウザ版の最初の画面: 新しく作る／続きから／見本で試す（お手本・テスト用）／ZIPから開く。
+ * ブラウザ版の最初の画面: 新しく作る／続きから／見本で試す（お手本・テスト用）／作ったゲームを取り込む（ZIP）。
  * 見本は自分の作品ではないことを、ここではっきり分ける。
  */
 export default function StartScreen({ onSample }: { onSample: () => void }) {
@@ -63,11 +63,9 @@ export default function StartScreen({ onSample }: { onSample: () => void }) {
     void askPersistent();
     open(project.id, "experience");
   });
-  const importZip = (file: File) => run("ZIPを開く", async () => {
-    const project = await projectFromZip(file);
-    await putProject(project);
-    void askPersistent();
-    open(project.id);
+  const importZip = (file: File) => run("作ったゲームの取り込み", async () => {
+    const { id } = await importGameZip(file);
+    open(id);
   });
 
   return <main className="start-screen">
@@ -106,12 +104,13 @@ export default function StartScreen({ onSample }: { onSample: () => void }) {
     </section>
 
     <section className="start-card">
-      <h2><FolderOpen size={18} /> 続きから</h2>
+      <h2><FolderOpen size={18} /> 続きから・作ったゲームを取り込む</h2>
       {projects === null ? <p className="muted small">読み込み中…</p> : projects.length === 0 ? <p className="muted small">このブラウザに保存した作品はまだありません。</p>
         : <ul className="start-list">{projects.map(p => <li key={p.id}><button onClick={() => open(p.id)}>
           <b>{p.title}</b><span className="muted small">{formatOf(p)}{p.origin === "sample" ? "・見本のコピー" : ""}・{new Date(p.updatedAt).toLocaleString("ja-JP")}</span>
         </button></li>)}</ul>}
-      <button className="button" onClick={() => zipInput.current?.click()}><Upload size={13} /> ZIPから開く</button>
+      <button className="button" title={`${IMPORT_ACCEPTS}を、このブラウザの作品として取り込みます。同じ作品があっても上書きしません`} onClick={() => zipInput.current?.click()}><Upload size={13} /> 作ったゲームを取り込む（ZIP）</button>
+      <p className="muted small">ほかのブラウザ・PCで書き出したプロジェクトのZIPや、完成済みのHTMLゲームのZIPを開けます。編集中も、左の欄のいちばん下からいつでも取り込めます。</p>
       <input ref={zipInput} type="file" accept=".zip,application/zip" hidden onChange={e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void importZip(f); }} />
     </section>
 
