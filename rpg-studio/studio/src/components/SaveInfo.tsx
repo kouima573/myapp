@@ -1,0 +1,67 @@
+import { useEffect, useRef, useState } from "react";
+import { AlertTriangle, HardDrive, X } from "lucide-react";
+
+/**
+ * 作ったものの保存について（ブラウザ版）: どこに・いつ保存されるか、中断して再開したらどうなるか、消えてしまうのはどんなときか。
+ * スタート画面・作品の欄（「保存について」）・ヘルプで同じ説明を出す。
+ */
+
+/** iPhone / iPad (any browser there uses Safari's engine and its storage rules). iPadOS reports itself as a Mac with touch. */
+export function isAppleMobile(): boolean {
+  if (typeof navigator === "undefined") return false;
+  return /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+/** Whether the browser agreed to keep this site's data even when the device runs low on space (null = cannot tell). */
+function usePersisted(): boolean | null {
+  const [persisted, setPersisted] = useState<boolean | null>(null);
+  useEffect(() => { navigator.storage?.persisted?.().then(setPersisted, () => setPersisted(null)); }, []);
+  return persisted;
+}
+
+const WHEN_LOST: Array<[string, string]> = [
+  ["ブラウザの「閲覧履歴・サイトデータを消去」をした", "消えます"],
+  ["シークレット（プライベート）モードで作った", "ウィンドウを閉じると消えます"],
+  ["別のブラウザ・別のパソコンやスマホで開いた", "見えません（元のブラウザには残っています）。ZIPで持っていけば続きができます"],
+  ["端末の空き容量がほとんどない", "ブラウザが古いデータを消すことがあります"],
+  ["iPhone・iPad で、しばらく（目安7日）この工房を開かなかった", "Safari の決まりで、消えることがあります"],
+];
+
+export function IosNote() {
+  return <p className="save-info-ios"><AlertTriangle size={14} /> <span><b>iPhone・iPad をお使いの方へ</b>: Safari の決まりで、この工房をしばらく（目安7日）開かないと、作ったものが消えることがあります。区切りのいい所で「ZIPに書き出す」で残してください。</span></p>;
+}
+
+export default function SaveInfo({ compact = false }: { compact?: boolean }) {
+  const persisted = usePersisted();
+  const apple = isAppleMobile();
+  const table = <table className="save-info-table">
+    <thead><tr><th>こんなとき</th><th>作ったものは</th></tr></thead>
+    <tbody>{WHEN_LOST.map(([when, what]) => <tr key={when}><td>{when}</td><td>{what}</td></tr>)}</tbody>
+  </table>;
+  return <div className="save-info">
+    {apple && <IosNote />}
+    <ul>
+      <li><b>保存ボタンはありません。</b>変えるたびに、すぐ自動で保存されます（画面の上に「保存済み」と出ます）。</li>
+      <li><b>保存先は、このブラウザの中</b>です。パソコンやスマホのフォルダには書きません。</li>
+      <li><b>閉じても、電源を切っても大丈夫。</b>次に同じブラウザで開くと、最後の作品の続きから始まります。</li>
+      <li><b>ブラウザの外に残すのは「ZIPに書き出す」だけ</b>です。区切りのいい所で書き出しておくと安心です。そのZIPは「作ったゲームを取り込む」で、ほかのブラウザ・パソコン・スマホでも開けます。</li>
+      <li><b>スマホでも作れます。</b>画面が狭いので、マップを塗るような細かい作業はパソコンが向いています。スマホとパソコンの間はZIPで行き来します。</li>
+    </ul>
+    {compact
+      ? <details className="save-info-more"><summary>消えてしまうのは、どんなとき？</summary>{table}</details>
+      : <><h3>消えてしまう・見えなくなるのは、こんなとき</h3>{table}</>}
+    {!compact && <p className="muted small">工房は1日1回と、AIの返事を取り込む前に、自動で控えを残します（「保存履歴」から戻せます）。ただし控えも同じブラウザの中にあるので、ブラウザのデータごと消えると一緒に消えます。ZIPに書き出してから日がたつと、左下の作品の欄でお知らせします。</p>}
+    {!compact && persisted !== null && <p className="muted small"><HardDrive size={12} /> このブラウザの状態: {persisted ? "空き容量が減っても消さないように設定されています" : "空き容量が減ると消されることがある設定です（ブラウザが決めます）"}</p>}
+  </div>;
+}
+
+/** 「保存について」を開く小さな窓（作品の欄から）。 */
+export function SaveInfoDialog({ onClose }: { onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => { if (!ref.current?.open) ref.current?.showModal(); }, []);
+  return <dialog ref={ref} className="conflict-dialog save-info-dialog" onCancel={e => { e.preventDefault(); onClose(); }} aria-labelledby="save-info-title">
+    <h2 id="save-info-title"><HardDrive size={18} /> 作ったものの保存について</h2>
+    <SaveInfo />
+    <div className="dialog-actions"><button className="button primary" onClick={onClose}><X size={13} /> とじる</button></div>
+  </dialog>;
+}

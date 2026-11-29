@@ -54,7 +54,7 @@ a.card{display:block;text-decoration:none;color:var(--text)}a.card:hover{border-
 ol.steps{padding-left:1.4em}ol.steps li{margin:6px 0}
 .showcase{margin:8px 0 34px}.showcase h2{margin-top:20px}.showcase .shot{margin:10px 0}
 .note{border-left:3px solid var(--accent);padding:4px 14px;margin:14px 0;background:var(--card);border-radius:0 8px 8px 0}
-figure{margin:16px 0}figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+figure{margin:16px 0}table.facts{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:15px}table.facts th,table.facts td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}table.facts th{color:var(--text)}figcaption{color:var(--muted);font-size:14px;margin-top:6px}
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}footer a{margin-right:14px}`;
 
 await fs.writeFile(path.join(out, "index.html"), `<!doctype html>
@@ -111,12 +111,23 @@ ${ogTags("RPGシステム工房 — 思いついたゲームを、ブラウザ�
 <a class="card" href="./gallery/"><h3>ジャンルの回廊</h3><p>ノベル・パズル・リズム・推理など、26種類の遊び方を1つの回廊で試せる見本です。</p></a>
 </div>
 
-<h2>安心して使うために</h2>
+<h2>作ったものの保存について</h2>
 <ul>
-<li>作ったものは、使っている端末のブラウザの中に保存されます。工房の運営側には送られません。</li>
-<li>ブラウザのデータを消すと作品も消えます。ときどき「ZIPに書き出す」で手元に残してください。</li>
-<li>詳しくは「<a href="./about.html">使い方の約束</a>」（データの扱い・AI・作ったものの権利・推奨環境）をご覧ください。</li>
+<li><b>保存ボタンはありません。</b>変えるたびに、すぐ自動で保存されます。</li>
+<li><b>保存先は、使っているブラウザの中</b>です。パソコンやスマホのフォルダには書かず、工房の運営側にも送られません。</li>
+<li><b>閉じても、電源を切っても大丈夫。</b>次に同じブラウザで開くと、続きから始まります。</li>
+<li><b>ブラウザの外に残すのは「ZIPに書き出す」だけ</b>です。区切りのいい所で書き出しておくと安心です。ZIPは、ほかのブラウザ・パソコン・スマホで「作ったゲームを取り込む」から開けます。</li>
+<li><b>スマホでも作れます。</b>画面が狭いので、細かい作業はパソコンが向いています。</li>
 </ul>
+<p>消えてしまう・見えなくなるのは、こんなときです。</p>
+<table class="facts"><thead><tr><th>こんなとき</th><th>作ったものは</th></tr></thead><tbody>
+<tr><td>ブラウザの「閲覧履歴・サイトデータを消去」をした</td><td>消えます</td></tr>
+<tr><td>シークレット（プライベート）モードで作った</td><td>ウィンドウを閉じると消えます</td></tr>
+<tr><td>別のブラウザ・別のパソコンやスマホで開いた</td><td>見えません（元のブラウザには残っています）。ZIPで持っていけば続きができます</td></tr>
+<tr><td>端末の空き容量がほとんどない</td><td>ブラウザが古いデータを消すことがあります</td></tr>
+<tr><td>iPhone・iPad で、しばらく（目安7日）工房を開かなかった</td><td>Safari の決まりで、消えることがあります</td></tr>
+</tbody></table>
+<p>詳しくは「<a href="./about.html">使い方の約束</a>」（データの扱い・AI・作ったものの権利・推奨環境）をご覧ください。</p>
 <footer><a href="./about.html">使い方の約束</a><a href="./studio/">工房を開く</a><span id="site-version">版: ${siteVersion || "（不明）"}　ビルド: ${builtAt}（日本時間）</span></footer>
 </main></body></html>
 `);
@@ -136,6 +147,11 @@ ${ogTags("使い方の約束 — RPGシステム工房", "/about.html")}
 <li>工房のページは、外部のサービスに接続しません。素材サイトや音楽AIなどのリンクを自分で開いたときだけ、そのサイトに移ります。</li>
 <li>工房のページにアクセス解析の仕組みは入れていません。配信元（Cloudflare Pages）には、一般的なアクセスの記録が残ります。</li>
 <li>保存はこの端末・このブラウザだけです。ほかのブラウザやパソコンで続けるときは「ZIPに書き出す」で持っていき、「作ったゲームを取り込む」で開きます。ブラウザのデータを消すと作品も消えるので、大事な作品はZIPで手元に残してください。</li>
+<li>保存ボタンはありません。変えるたびに自動で保存され、閉じても電源を切っても、次に同じブラウザで開けば続きから始まります。</li>
+<li>パソコンやスマホのフォルダには書きません。ブラウザの外に残す方法は「ZIPに書き出す」だけです。</li>
+<li>作ったものが消えるのは、ブラウザの「閲覧履歴・サイトデータを消去」をしたとき、シークレット（プライベート）モードのウィンドウを閉じたとき、端末の空き容量がほとんどなくブラウザが消したときです。iPhone・iPad では、Safari の決まりで、しばらく（目安7日）工房を開かないと消えることがあります。</li>
+<li>工房は1日1回と、AIの返事を取り込む前に、自動で控えを残します。ただし控えも同じブラウザの中にあるので、ブラウザのデータごと消えると一緒に消えます。</li>
+<li>遊ぶ側のゲームのセーブも、遊んだブラウザの中に保存されます。</li>
 </ul>
 
 <h2>AIについて</h2>
@@ -157,7 +173,7 @@ ${ogTags("使い方の約束 — RPGシステム工房", "/about.html")}
 <h2>推奨環境</h2>
 <ul>
 <li>パソコンの Chrome・Edge（最新版）で動作を確かめています。Safari・Firefox でも動く作りですが、うまく動かないときはお知らせください。</li>
-<li>スマホ・タブレットでも開けます。画面が小さいので、見る・試遊する・軽く直す、に向いています。</li>
+<li>スマホ・タブレットでも開いて、作って、試遊できます。画面が小さいので、マップを塗るような細かい作業はパソコンが向いています。スマホとパソコンの間は、ZIPに書き出して行き来します。</li>
 </ul>
 
 <h2>そのほか</h2>

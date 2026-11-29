@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, Code2, Dices, FolderOpen, Gamepad2, Lightbulb, MessagesSquare, Play, Plus, Search, Upload } from "lucide-react";
+import { BookOpen, Code2, Dices, FolderOpen, Gamepad2, HardDrive, Lightbulb, MessagesSquare, Play, Plus, Search, Upload } from "lucide-react";
 import { askPersistent, freeId, listProjects, putProject, setCurrentProjectId, type BrowserProject } from "../lib/browserProjects";
 import { IMPORT_ACCEPTS, importGameZip, openShowcaseProject, SHOWCASE } from "../lib/importGame";
 import { blankProject } from "../lib/blank";
 import { blankExperience } from "../lib/blankExperience";
 import { sampleProjectTexts } from "../lib/source";
+import SaveInfo from "./SaveInfo";
 
 /** Session flag: the person chose to look at the bundled sample (so the start screen is not shown again in this tab). */
 export const SAMPLE_CHOSEN_KEY = "rpg-studio:sample-chosen";
@@ -113,6 +114,11 @@ export default function StartScreen({ onSample }: { onSample: () => void }) {
       <button className="button" title={`${IMPORT_ACCEPTS}を、このブラウザの作品として取り込みます。同じ作品があっても上書きしません`} onClick={() => zipInput.current?.click()}><Upload size={13} /> 作ったゲームを取り込む（ZIP）</button>
       <p className="muted small">ほかのブラウザ・PCで書き出したプロジェクトのZIPや、完成済みのHTMLゲームのZIPを開けます。編集中も、左の欄のいちばん下からいつでも取り込めます。</p>
       <input ref={zipInput} type="file" accept=".zip,application/zip" hidden onChange={e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void importZip(f); }} />
+    </section>
+
+    <section className="start-card">
+      <h2><HardDrive size={18} /> 作ったものの保存について</h2>
+      <SaveInfo compact />
     </section>
 
     <section className="start-card sample showcase">

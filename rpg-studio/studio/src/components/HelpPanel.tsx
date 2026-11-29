@@ -1,14 +1,15 @@
 import { useMemo, useState } from "react";
-import { BookOpen, CheckCircle2, ClipboardCopy, Circle, Smartphone, Wrench } from "lucide-react";
+import { BookOpen, CheckCircle2, ClipboardCopy, Circle, HardDrive, Smartphone, Wrench } from "lucide-react";
 import type { Effect, GameContent } from "@rpg/schema";
 import { walkEffects } from "@rpg/schema";
 import { proofreadText } from "../../../packages/cli/src/proofreadText";
 import { unreachableMaps } from "../lib/world";
 import { GLOSSARY } from "../lib/glossary";
 import type { ProjectStore } from "../lib/useProject";
+import SaveInfo from "./SaveInfo";
 
-/** ヘルプ: 用語集 (010)・完成までのチェックリスト (011)・よくある失敗 (014)・スマホで遊ぶ／見る (017)・見本を元に戻す (020). */
-type Tab = "check" | "faq" | "words" | "mobile";
+/** ヘルプ: 用語集 (010)・完成までのチェックリスト (011)・よくある失敗 (014)・スマホで作る／遊ぶ (017)・保存について・見本を元に戻す (020). */
+type Tab = "check" | "faq" | "words" | "save" | "mobile";
 
 const FAQ: Array<{ q: string; a: string }> = [
   { q: "人に話しかけても何も起きない", a: "マップでその人をクリックし、右の詳細で「会話」が選ばれているか確認。条件（when）が付いていると、成り立つまで話しません。検証画面にエラーが出ていないかも見てください。" },
@@ -54,7 +55,7 @@ export default function HelpPanel({ store, content }: { store: ProjectStore; con
 
   return <div className="panel-page help-panel">
     <div className="row">
-      {([["check", CheckCircle2, "完成までのチェック"], ["faq", Wrench, "よくある失敗"], ["words", BookOpen, "用語集"], ["mobile", Smartphone, "スマホで遊ぶ・見る"]] as const).map(([id, Icon, label]) =>
+      {([["check", CheckCircle2, "完成までのチェック"], ["faq", Wrench, "よくある失敗"], ["words", BookOpen, "用語集"], ["save", HardDrive, "保存について"], ["mobile", Smartphone, "スマホで作る・遊ぶ"]] as const).map(([id, Icon, label]) =>
         <button key={id} className={`chip ${tab === id ? "is-on" : ""}`} onClick={() => setTab(id)}><Icon size={13} /> {label}</button>)}
     </div>
     {tab === "check" && <>
@@ -75,13 +76,17 @@ export default function HelpPanel({ store, content }: { store: ProjectStore; con
       <p className="muted small">工房の見出しにマウスを乗せても、同じ説明が出ます。</p>
       <dl className="glossary">{GLOSSARY.map(g => <div key={g.term}><dt>{g.term}{g.also ? <span className="muted small">（{g.also.join("・")}）</span> : null}</dt><dd>{g.text}</dd></div>)}</dl>
     </>}
+    {tab === "save" && <>
+      <h2>作ったものの保存について</h2>
+      <SaveInfo />
+    </>}
     {tab === "mobile" && <>
       <h2>スマホ・タブレットで</h2>
       <ul>
-        <li><b>遊ぶ</b>: 作ったゲームを Web に置けば（<code>pnpm deploy:site</code> や itch.io）スマホのブラウザで遊べます。画面下にタッチ用のボタンが出ます。「ホーム画面に追加」でアプリのように起動でき、一度開けば電波がなくても遊べます。</li>
-        <li><b>見せる</b>: 公開サイトの工房はスマホでも開けます。作ったものは、そのブラウザに自動で保存されます。</li>
-        <li><b>作る</b>: 編集はパソコン向けです。スマホからは Claude Code や Codex のアプリで「〜を足して」と頼み、出来たものを公開版で遊んで確かめる流れが楽です。</li>
-        <li><b>文字の大きさ</b>: ゲームの文字は画面幅に合わせて縮みます。台詞は短めに（pnpm rpg proofread で長すぎる所が分かります）。</li>
+        <li><b>作る</b>: 工房はスマホのブラウザでも開いて、作って、試遊できます。作ったものはそのスマホのブラウザに自動で保存されます。画面が狭いので、マップを塗るような細かい作業はパソコンが向いています。パソコンで続けるときは「ZIPに書き出す」で持っていきます（「保存について」）。</li>
+        <li><b>iPhone・iPad</b>: Safari の決まりで、工房をしばらく（目安7日）開かないと、作ったものが消えることがあります。区切りでZIPに書き出してください。</li>
+        <li><b>遊ぶ</b>: 書き出したゲームを Web に置けば（itch.io など）スマホのブラウザで遊べます。画面下にタッチ用のボタンが出ます。「ホーム画面に追加」でアプリのように起動でき、一度開けば電波がなくても遊べます。ゲームのセーブも、遊んだブラウザの中に残ります。</li>
+        <li><b>文字の大きさ</b>: ゲームの文字は画面幅に合わせて縮みます。台詞は短めに（「検証」で長すぎる所が分かります）。</li>
       </ul>
     </>}
   </div>;
