@@ -58,7 +58,7 @@ export default function HeroSamplesSection({ store, content }: { store: ProjectS
         await registerAiPicture(store, content, { assetId: id, type, blob: await res.blob(), tool, note, confirmed });
       }
       if (asPlayer) store.updateJson<Record<string, unknown>>("project.json", p => { p.player = { ...((p.player as Record<string, unknown> | undefined) ?? {}), sprite: `hero-${s.id}` }; });
-      store.log("ok", `画風の見本「${s.label}」を入れました（hero-${s.id}・face-hero-${s.id}・atk-hero-${s.id}）${asPlayer ? "。主人公の見た目にしました" : ""}${confirmed ? "。売るゲームに使えると記録しました" : "。売るゲームに使う前に、生成サービスの規約を読んで「素材」画面の「規約を読んだ: 売ってよい」を押してください"}`);
+      store.log("ok", `画風の見本「${s.label}」を入れました（hero-${s.id}・face-hero-${s.id}・atk-hero-${s.id}）${asPlayer ? "。主人公の見た目にしました" : ""}${confirmed ? "。売るゲームに使えると記録しました" : "。売るゲームに使う前に、生成サービスの規約を読んで「絵と音」の「このゲームの素材」の「規約を読んだ: 売ってよい」を押してください"}`);
     } catch (e) { store.log("error", `入れられません: ${e instanceof Error ? e.message : String(e)}`); }
     finally { setBusy(""); }
   };
@@ -67,7 +67,7 @@ export default function HeroSamplesSection({ store, content }: { store: ProjectS
   if (!manifest) return <section className="maker-section"><p className="muted small">読み込み中…</p></section>;
   return <section className="maker-section hero-samples">
     <p className="muted small">同じオリジナルの主人公（剣士）を、画風ごとに描いた見本です。歩く絵（4方向×4コマ）・顔グラフィック（表情5つ）・攻撃のコマ（4方向×4コマ）が1組です。作品の雰囲気に合う画風を選ぶ目安にも使えます。</p>
-    <p className="small text-amber">ChatGPT（画像生成）で作った絵です。売るゲームに使えるかは、生成サービス（OpenAI）の利用規約で決まります。規約を読んで確かめたら、下の「確かめた」に印を付けて入れるか、入れたあとで「素材」画面の「規約を読んだ: 売ってよい」を押してください（それまで販売前チェックは「要確認」）。素材パックとして配ることはできません。</p>
+    <p className="small text-amber">ChatGPT（画像生成）で作った絵です。売るゲームに使えるかは、生成サービス（OpenAI）の利用規約で決まります。規約を読んで確かめたら、下の「確かめた」に印を付けて入れるか、入れたあとで「絵と音」の「このゲームの素材」の「規約を読んだ: 売ってよい」を押してください（それまで販売前チェックは「要確認」）。素材パックとして配ることはできません。</p>
     <div className="row">
       <label>向き <select value={row} onChange={e => setRow(Number(e.target.value))}>{["下", "左", "右", "上"].map((l, i) => <option key={l} value={i}>{l}向き</option>)}</select></label>
       <label><input type="checkbox" checked={asPlayer} onChange={e => setAsPlayer(e.target.checked)} />入れたら主人公の見た目にする</label>

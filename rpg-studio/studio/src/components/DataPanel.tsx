@@ -16,7 +16,7 @@ const CATEGORIES: Array<{ id: DataCategory; title: string; help: string }> = [
   { id: "world", title: "マップ・世界", help: "マップ・タイル・美術資料" },
   { id: "story", title: "物語・ルール", help: "会話・イベント・ゲームルール" },
   { id: "database", title: "人物・敵・道具", help: "仲間・敵・能力・アイテム" },
-  { id: "assets", title: "素材", help: "素材の出典情報・制作資料。画像や音声は「素材」画面で管理します" },
+  { id: "assets", title: "素材", help: "素材の出典情報・制作資料。画像や音声は「絵と音」の画面で管理します" },
   { id: "tests", title: "テスト", help: "自動プレイのシナリオ" },
   { id: "code", title: "拡張コード", help: "独自の仕組み・スクリプト" },
   { id: "other", title: "その他", help: "上記に分類されないファイル" },

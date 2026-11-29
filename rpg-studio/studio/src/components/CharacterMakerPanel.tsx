@@ -128,6 +128,6 @@ export default function CharacterMakerPanel({ store, content }: { store: Project
       <button className="button primary" disabled={busy} onClick={() => void addToProject()}><Plus size={13} /> {exists ? "置き換える" : "このプロジェクトに追加"}</button>
       <button className="button" onClick={() => void pngBlob().then(async b => download(`${useId || "character"}.png`, new Uint8Array(await b.arrayBuffer()), "image/png"))}><Download size={13} /> PNGで保存</button>
     </div>
-    <p className="muted small">追加すると <code>assets/characters/chr-ID.png</code>（64×64のコマが4列×4行。行は 下・左・右・上）として登録されます。人物や主人公の見た目に選べ、「素材」画面の素材パックにも入れられます。</p>
+    <p className="muted small">追加すると <code>assets/characters/chr-ID.png</code>（64×64のコマが4列×4行。行は 下・左・右・上）として登録されます。人物や主人公の見た目に選べ、「絵と音」の「このゲームの素材」の素材パックにも入れられます。</p>
   </section>;
 }

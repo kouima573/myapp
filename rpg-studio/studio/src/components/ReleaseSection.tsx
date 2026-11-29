@@ -47,7 +47,7 @@ export default function ReleaseSection({ store }: { store: ProjectStore }) {
         <div className="release-head">{ICON[item.status]} <b>{item.label}</b></div>
         {item.details.length > 0 && <ul className="small">{item.details.map((d, i) => <li key={i}>{d}</li>)}</ul>}
       </li>)}</ul>
-      <p className="muted small">素材の「要確認」は、出どころの規約を読んだうえで「素材」画面の素材一覧にある「規約を読んだ: 売ってよい」（または「売れない」）を押すと消えます（assets.json の <code>"commercial"</code> に記録されます）。AIで作った絵や曲は、使った生成サービスとプランの規約で決まります。</p>
+      <p className="muted small">素材の「要確認」は、出どころの規約を読んだうえで「絵と音」の「このゲームの素材」にある「規約を読んだ: 売ってよい」（または「売れない」）を押すと消えます（assets.json の <code>"commercial"</code> に記録されます）。AIで作った絵や曲は、使った生成サービスとプランの規約で決まります。</p>
     </>}
   </section>;
 }

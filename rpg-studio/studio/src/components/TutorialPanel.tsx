@@ -29,8 +29,8 @@ export default function TutorialPanel({ store, content, onGo }: { store: Project
     { title: "発想をひとこと書く", how: "「発想」の「ひとことで言うと」に、作りたいゲームを1行。書いた言葉に合う部品が出てきます。", done: !ideaIsEmpty(parseIdea(store.texts["IDEA.md"] ?? "")), go: "idea", label: "発想へ" },
     { title: "しかけ箱で何か置く", how: "「マップ」の上の道具でプレゼントの形（しかけ箱・J）を選び、置きたい物（話す人・宝箱・鍵の扉・お店…）を選んで地図をクリック。", done: now.placed > b.placed, go: "map", label: "マップへ" },
     { title: "セリフを自分の言葉にする", how: "「マップ」で置いた人をクリックし、右側の「セリフ」を書き換える。", done: stamp(`rpg-studio:lines-edited:${content.project.id}`) > b.at, go: "map", label: "マップへ" },
-    { title: "主人公の見た目を選ぶ", how: "「素材作り」で画風の見本を入れるか、部品を選んでキャラクターを作る（「主人公の見た目にする」）。", done: now.sprite !== b.sprite, go: "character", label: "素材作りへ" },
-    { title: "音楽を付ける", how: "「音楽」の「おまかせ作曲」で場面を選んで曲を作り、このマップで流す。", done: now.music > b.music, go: "song", label: "音楽へ" },
+    { title: "主人公の見た目を選ぶ", how: "「絵と音」の「キャラ・敵・タイルを作る」で、画風の見本を入れるか、部品を選んでキャラクターを作る（「主人公の見た目にする」）。", done: now.sprite !== b.sprite, go: "character", label: "絵と音へ" },
+    { title: "音楽を付ける", how: "「絵と音」の「音楽」にある「おまかせ作曲」で場面を選んで曲を作り、このマップで流す。", done: now.music > b.music, go: "song", label: "音楽へ" },
     { title: "試遊で遊んでみる", how: "「試遊」で歩いて、置いた人に Enter（決定）で話しかける。", done: stamp(`rpg-studio:played:${content.project.id}`) > b.at, go: "play", label: "試遊へ" },
   ];
   const done = steps.filter(s => s.done).length;

@@ -73,7 +73,7 @@ export default function AiTidySection({ store, content }: { store: ProjectStore;
     try {
       const blob = await rgbaToPngBlob(result.image);
       await registerAiPicture(store, content, { assetId, type: kind, blob, tool: tool.trim() || "AI画像生成", note: `AIで作った絵を整えて取り込み（元: ${file?.name ?? "?"}）。${result.notes.join("。")}`, confirmed });
-      store.log("ok", `${assetId} を登録しました${confirmed ? "（売るゲームに使えると記録）" : `。売るゲームに使う前に、${tool} の規約を読んで「素材」画面の「規約を読んだ: 売ってよい」を押してください`}`);
+      store.log("ok", `${assetId} を登録しました${confirmed ? "（売るゲームに使えると記録）" : `。売るゲームに使う前に、${tool} の規約を読んで「絵と音」の「このゲームの素材」の「規約を読んだ: 売ってよい」を押してください`}`);
     } catch (e) { store.log("error", `取り込めません: ${e instanceof Error ? e.message : String(e)}`); }
     finally { setBusy(false); }
   };
@@ -107,7 +107,7 @@ export default function AiTidySection({ store, content }: { store: ProjectStore;
         <button className="button primary" disabled={busy} onClick={() => void add()}>{busy ? "取り込み中…" : "このプロジェクトに入れる"}</button>
       </div>
       <label className="small"><input type="checkbox" checked={confirmed} onChange={e => setConfirmed(e.target.checked)} />使ったサービスの規約を読み、売るゲームに使えると確かめた</label>
-      <p className="small text-amber">AIで作った絵は、売るゲームに使えるかがサービス（とプラン）の規約で決まります。あとで確かめた場合は「素材」画面の「規約を読んだ: 売ってよい」を押してください。</p>
+      <p className="small text-amber">AIで作った絵は、売るゲームに使えるかがサービス（とプラン）の規約で決まります。あとで確かめた場合は「絵と音」の「このゲームの素材」の「規約を読んだ: 売ってよい」を押してください。</p>
     </>}
   </section>;
 }
