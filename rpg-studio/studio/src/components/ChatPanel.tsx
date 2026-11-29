@@ -147,7 +147,8 @@ export default function ChatPanel({ store }: { store: ProjectStore }) {
 
     <section>
       <h3>AIの返事を取り込む場合</h3>
-      <textarea className="chat-answer" rows={8} value={answer} placeholder="AIの返事をまるごと貼り付けてください（```rpg-change のブロックを工房が探します）" onChange={e => { setAnswer(e.target.value); setChecked(null); }} />
+      <textarea className="chat-answer" rows={8} value={answer} placeholder="AIの返事をまるごと貼り付けてください。貼ると自動で確かめます（```rpg-change のブロックを工房が探します）" onChange={e => { setAnswer(e.target.value); setChecked(null); }}
+        onPaste={e => { const el = e.currentTarget; window.setTimeout(() => { if (el.value.trim()) setChecked(checkProposal(store, el.value)); }, 0); }} />
       <div className="row"><button className="primary" disabled={!answer.trim()} onClick={check}>確かめる（検証と自動テスト）</button></div>
       {checked && <ProposalResult key={answer} store={store} checked={checked} onTake={take} copy={(k, t) => void copy(k, t)} copied={copied} />}
     </section>

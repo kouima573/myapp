@@ -35,6 +35,7 @@ import { generateDungeon } from "../../packages/engine/src/dungeon";
 import CodeFinder from "./components/CodeFinder";
 import ConflictDialog from "./components/ConflictDialog";
 import { useProject } from "./lib/useProject";
+import { autoId } from "./lib/autoId";
 import type { PreviewSource, ProjectSource } from "./lib/source";
 
 type Section = "idea" | "experience" | "map" | "story" | "rules" | "database" | "scripts" | "pixel" | "library" | "play" | "data" | "assets" | "checks" | "history" | "world" | "search" | "tutorial" | "song" | "skills" | "help" | "chat" | "projects" | "character";
@@ -239,15 +240,15 @@ export default function App({ source }: { source: ProjectSource }) {
         <span className={`pill ${source.kind === "local" ? "ok" : ""}`}><span className="dot" />{source.kind === "local" ? "ローカルファイル接続" : "ブラウザ版（このブラウザに保存）"}</span>
         {isExperience
           ? <span className="pill ok"><Code2 size={12} />独立作品形式</span>
-          : <button className={`pill ${errors ? "error" : warnings ? "warn" : "ok"}`} onClick={() => setSection("checks")}>
+          : <button className={`pill ${errors ? "error" : warnings ? "warn" : "ok"}`} onClick={() => setSection("checks")} title="データのつながり（会話の指定・フラグ・座標など）を確かめた結果です。押すと一覧を開きます">
             {errors ? <XCircle size={12} /> : warnings ? <AlertTriangle size={12} /> : <CheckCircle2 size={12} />}
-            {errors ? `エラー ${errors}` : warnings ? `警告 ${warnings}` : "検証OK"}
+            {errors ? `エラー ${errors}` : warnings ? `注意 ${warnings}` : "問題なし"}
           </button>}
         {source.kind === "local" && <span className={`pill ${store.build?.state === "error" ? "error" : store.build?.state === "ready" ? "ok" : ""}`}>
           {store.build?.state === "building" ? <Loader2 size={12} className="spin" /> : null}
           ビルド {store.build?.state === "ready" ? "OK" : store.build?.state === "error" ? "失敗" : store.build?.state === "building" ? "中" : "待機"}
         </span>}
-        <button className={`pill ${findingCode ? "warn" : ""}`} title="画面の部品をクリックすると、その部分を作っているコードの場所を表示（Alt+クリックでもいつでも）" onClick={() => setFindingCode(v => !v)}><Code2 size={12} />{findingCode ? "コードを探す（Escで終了）" : "コードを探す"}</button>
+        {(navMode === "all" || findingCode) && <button className={`pill ${findingCode ? "warn" : ""}`} title="画面の部品をクリックすると、その部分を作っているコードの場所を表示（Alt+クリックでもいつでも）" onClick={() => setFindingCode(v => !v)}><Code2 size={12} />{findingCode ? "コードを探す（Escで終了）" : "コードを探す"}</button>}
         <button className="pill" title={store.history.canUndo ? `元に戻す: ${store.history.undoLabel}（Ctrl/⌘+Z）` : "元に戻す（Ctrl/⌘+Z）"} aria-label={store.history.canUndo ? `元に戻す: ${store.history.undoLabel}` : "元に戻す"} disabled={!store.history.canUndo} onClick={() => store.undo()}><Undo2 size={12} /></button>
         <button className="pill" title={store.history.canRedo ? `やり直す: ${store.history.redoLabel}（Ctrl/⌘+Y）` : "やり直す（Ctrl/⌘+Y）"} aria-label={store.history.canRedo ? `やり直す: ${store.history.redoLabel}` : "やり直す"} disabled={!store.history.canRedo} onClick={() => store.redo()}><Redo2 size={12} /></button>
         <button className="pill" title="工房の配色（暗い・明るい・高コントラスト）" onClick={() => setTheme(t => (t === "dark" ? "light" : t === "light" ? "contrast" : "dark"))}>{theme === "dark" ? "配色: 暗い" : theme === "light" ? "配色: 明るい" : "配色: 高コントラスト"}</button>
@@ -357,12 +358,17 @@ function NewMapForm({ content, onCreate }: { content: GameContent; onCreate: (id
   const passable = content.tileset.tiles.filter(t => t.passable);
   const [fill, setFill] = useState(passable[0]?.code ?? ".");
   const taken = new Set(content.project.maps.map(m => m.id));
-  const valid = /^[a-z0-9][a-z0-9-]{0,40}$/.test(id) && !taken.has(id) && title.trim() && size.w >= 5 && size.h >= 5 && size.w <= 200 && size.h <= 200;
+  // the ID is made from the name unless the creator types one
+  const autoValue = autoId(title, "map", x => taken.has(x));
+  const useId = id || autoValue;
+  const valid = /^[a-z0-9][a-z0-9-]{0,40}$/.test(useId) && !taken.has(useId) && title.trim() && size.w >= 5 && size.h >= 5 && size.w <= 200 && size.h <= 200;
   if (!open) return <button className="button new-map" onClick={() => setOpen(true)}><Plus size={13} />新しいマップ</button>;
   return <div className="new-map-form">
-    <input placeholder="ID（例: east-lake）" value={id} onChange={e => setId(e.target.value.toLowerCase())} />
+    <input placeholder="名前（例: 東の湖）" value={title} onChange={e => setTitle(e.target.value)} aria-label="マップの名前" />
+    <details className="id-details"><summary>ID: <code>{useId}</code>{id ? "" : "（名前から自動）"}</summary>
+      <input placeholder={autoValue} value={id} onChange={e => setId(e.target.value.toLowerCase())} aria-label="ID（自分で決める）" />
+    </details>
     {taken.has(id) && <span className="field-error">そのIDは使われています</span>}
-    <input placeholder="名前（例: 東の湖）" value={title} onChange={e => setTitle(e.target.value)} />
     <div className="field-row"><input type="number" min={5} max={200} value={size.w} onChange={e => setSize({ ...size, w: Number(e.target.value) })} /><span>×</span><input type="number" min={5} max={200} value={size.h} onChange={e => setSize({ ...size, h: Number(e.target.value) })} /></div>
     <select value={fill} onChange={e => setFill(e.target.value)} title="床">{passable.map(t => <option key={t.code} value={t.code}>{t.code} {t.name}</option>)}</select>
     <label className="check small"><input type="checkbox" checked={dungeon} onChange={e => setDungeon(e.target.checked)} /> 部屋と通路のダンジョンを自動生成</label>
@@ -370,6 +376,6 @@ function NewMapForm({ content, onCreate }: { content: GameContent; onCreate: (id
       <select value={wall} onChange={e => setWall(e.target.value)} title="壁">{walls.map(t => <option key={t.code} value={t.code}>壁 {t.code} {t.name}</option>)}</select>
       <input type="number" value={seed} onChange={e => setSeed(Number(e.target.value) || 1)} title="シード（同じ数なら同じ形）" style={{ width: "6em" }} />
     </div>}
-    <div className="field-row"><button className="button primary" disabled={!valid || (dungeon && (size.w < 10 || size.h < 8))} onClick={() => { onCreate(id, title.trim(), size.w, size.h, fill, dungeon ? { seed, wall } : undefined); setOpen(false); setId(""); setTitle(""); }}>作る</button><button className="button" onClick={() => setOpen(false)}>やめる</button></div>
+    <div className="field-row"><button className="button primary" disabled={!valid || (dungeon && (size.w < 10 || size.h < 8))} onClick={() => { onCreate(useId, title.trim(), size.w, size.h, fill, dungeon ? { seed, wall } : undefined); setOpen(false); setId(""); setTitle(""); }}>作る</button><button className="button" onClick={() => setOpen(false)}>やめる</button></div>
   </div>;
 }

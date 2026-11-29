@@ -60,7 +60,7 @@ export default function RulesPanel({ store, content }: Props) {
       {tab === "rules" && <p className="muted small">世界全体のルール（rules.json）。能力・特性・アイテム・敵が持つルールは、それぞれの編集画面で。</p>}
     </aside>
     <section className="story-editor">
-      <AskAiBox store={store} focus="rules" />
+      <AskAiBox store={store} focus="rules" onTaken={things => { const trait = things.find(t => t.kind === "trait"); if (trait && !things.some(t => t.kind === "rule")) { setTab("traits"); setSelected(trait.id); } else if (things.some(t => t.kind === "rule")) setTab("rules"); }} />
       {tab === "rules" && <div className="card">
         <header><ScrollText size={15} /><h3>全体のルール</h3><span className="spacer" />
           {rulesPath && <button className="button" onClick={() => editRules(f => { f.rules.push({ id: uniqueId("new-rule", f.rules.map(r => r.id)), on: "auto", repeat: false, priority: 0, effects: [{ type: "message", text: "……" }] }); })}><Plus size={13} />ルール</button>}

@@ -69,7 +69,7 @@ export default function StoryPanel({ store, content, onOpenFile }: Props) {
     </aside>
 
     <section className="story-editor">
-      <AskAiBox store={store} focus="story" />
+      <AskAiBox store={store} focus="story" onTaken={things => { const hit = things.find(t => t.kind === "dialogue" || t.kind === "event"); if (hit) { setKind(hit.kind as "dialogue" | "event"); setSelected(hit.id); } }} />
       {!d && !e && <div className="empty">左から会話かイベントを選ぶか、新しく作ってください。マップ上のNPC・仕掛けとのつなぎは「マップ」の右側（インスペクター）で設定します。</div>}
       {d && <div className="card">
         <header><MessageSquare size={15} /><h3>会話 <code>{d.id}</code></h3><span className="spacer" />

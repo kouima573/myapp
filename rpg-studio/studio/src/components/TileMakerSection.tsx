@@ -6,6 +6,7 @@ import { ART_STYLE_LABELS, ART_STYLES, type ArtStyle } from "../../../packages/c
 import { mergeTiles } from "../../../packages/cli/src/tileMerge";
 import { drawImg, registerGenerated } from "../lib/registerGenerated";
 import type { ProjectStore } from "../lib/useProject";
+import { autoId, isIdText } from "../lib/autoId";
 
 const SHEETS = [...new Set(TILE_CATALOG.map(t => t.sheet))];
 /** Frames and autotile pieces come along with their main tile, so only main tiles are offered. */
@@ -17,13 +18,17 @@ export default function TileMakerSection({ store, content }: { store: ProjectSto
   const [style, setStyle] = useState<ArtStyle>("standard");
   const [name, setName] = useState(""); const [id, setId] = useState(""); const [busy, setBusy] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const sheet = useMemo(() => { try { return customTileSheet(tiles, style, id || "custom"); } catch { return null; } }, [tiles, style, id]);
+  const sheet = useMemo(() => { try { return customTileSheet(tiles, style, id || "custom"); } catch { return null; } }, [tiles, style, id]); // the sheet name only labels the preview
   useEffect(() => { const c = canvas.current; if (!c || !sheet) return; c.width = sheet.img.w; c.height = sheet.img.h; drawImg(c, sheet.img); }, [sheet]);
   const set = (i: number, patch: Partial<CustomTile>) => setTiles(ts => ts.map((t, k) => (k === i ? { ...t, ...patch } : t)));
-  const assetId = `tiles-${id}`, exists = content.assets.assets.some(a => a.id === assetId);
+  const autoValue = autoId(name, "tiles", x => content.assets.assets.some(a => a.id === `tiles-${x}`));
+  /** 名前から自動で作るID（自分で入れたときはそちら） */
+  const useId = id || autoValue;
+  const assetId = `tiles-${useId}`, exists = content.assets.assets.some(a => a.id === assetId);
 
   const add = async () => {
-    if (!sheet || !/^[a-z0-9][a-z0-9-]*$/.test(id) || !name.trim()) { window.alert("ID（英小文字・数字・ハイフン）と名前を入れてください"); return; }
+    if (!sheet || !name.trim()) { window.alert("名前を入れてください"); return; }
+    if (id && !isIdText(id)) { window.alert("ID は英小文字・数字・ハイフンで入れてください（空なら名前から自動で決めます）"); return; }
     if (exists && !window.confirm(`${assetId} はもうあります。置き換えますか？（マップの記号はそのまま）`)) return;
     setBusy(true);
     try {
@@ -55,7 +60,7 @@ export default function TileMakerSection({ store, content }: { store: ProjectSto
     {sheet && <canvas ref={canvas} className="maker-preview tiles" aria-label="タイル集の見本" />}
     <div className="row">
       <label>名前<input value={name} onChange={e => setName(e.target.value)} placeholder="例: 夜の野原" /></label>
-      <label>ID<input value={id} onChange={e => setId(e.target.value.toLowerCase())} placeholder="night-field" /></label>
+      <details className="id-details"><summary>ID: <code>tiles-{useId}</code>{id ? "" : "（名前から自動）"}</summary><label>自分で決める（英小文字・数字・ハイフン）<input value={id} onChange={e => setId(e.target.value.toLowerCase())} placeholder={autoValue} /></label></details>
       <button className="button primary" disabled={busy || !sheet || !tiles.length} onClick={() => void add()}><Plus size={13} /> {exists ? "置き換える" : "このプロジェクトに追加"}（{sheet?.tiles.length ?? 0}枚）</button>
     </div>
     <p className="muted small">追加すると <code>assets/tilesets/tiles-ID.png</code> と、マップで使う記号（tiles.json）が登録されます。「マップ」画面のタイル一覧から塗れます。</p>

@@ -66,7 +66,11 @@ export default function Inspector({ store, content, mapId, selection, onSelect, 
 
   if (!selection) {
     return <div className="inspector">
-      <AskAiBox key={mapId} store={store} focus="map" mapId={mapId} />
+      <AskAiBox key={mapId} store={store} focus="map" mapId={mapId} onTaken={things => {
+        const hit = things.find(t => t.map === mapId && ["npc", "interactable", "portal", "entity", "region"].includes(t.kind));
+        const v = hit?.value as { x?: number; y?: number } | undefined;
+        if (hit && typeof v?.x === "number" && typeof v?.y === "number") onSelect({ kind: hit.kind as "npc", id: hit.id, x: v.x, y: v.y });
+      }} />
       <h3>マップ設定</h3>
       <Field label="タイトル"><TextInput value={map.title} onCommit={v => { edit(d => { d.title = v || d.title; }); store.updateJson<{ maps: Array<{ id: string; title: string }> }>("project.json", d => { const ref = d.maps.find(m => m.id === mapId); if (ref) ref.title = v || ref.title; }); }} /></Field>
       <div className="field-row">

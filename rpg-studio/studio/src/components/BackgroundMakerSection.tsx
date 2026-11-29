@@ -4,6 +4,7 @@ import type { GameContent } from "@rpg/schema";
 import { BACKGROUND_PRESETS, renderBackgroundDesign, type BackgroundDesign } from "../../../packages/cli/src/artgen/backgrounds";
 import { drawImg, registerGenerated } from "../lib/registerGenerated";
 import type { ProjectStore } from "../lib/useProject";
+import { autoId, isIdText } from "../lib/autoId";
 
 /** 戦闘背景作り: 空・雲や星・山・丘・地面・道・木・遺跡の柱を選んで組み立てる（CLI: pnpm rpg art background）。 */
 export default function BackgroundMakerSection({ store, content }: { store: ProjectStore; content: GameContent }) {
@@ -15,14 +16,18 @@ export default function BackgroundMakerSection({ store, content }: { store: Proj
   const set = (patch: Partial<BackgroundDesign>) => setD(cur => ({ ...cur, ...patch }));
   const color = (label: string, value: string | null | undefined, on: (v: string | null) => void, optional = false, fallback = "#808080") =>
     <label>{optional && <input type="checkbox" checked={Boolean(value)} onChange={e => on(e.target.checked ? fallback : null)} />}{label}{(value || !optional) && <input type="color" value={value ?? fallback} onChange={e => on(e.target.value)} />}</label>;
-  const assetId = `bg-${id}`, exists = content.assets.assets.some(a => a.id === assetId);
+  const autoValue = autoId(name, "bg", x => content.assets.assets.some(a => a.id === `bg-${x}`));
+  /** 名前から自動で作るID（自分で入れたときはそちら） */
+  const useId = id || autoValue;
+  const assetId = `bg-${useId}`, exists = content.assets.assets.some(a => a.id === assetId);
   const add = async () => {
-    if (!/^[a-z0-9][a-z0-9-]*$/.test(id) || !name.trim()) { window.alert("ID（英小文字・数字・ハイフン）と名前を入れてください"); return; }
+    if (!name.trim()) { window.alert("名前を入れてください"); return; }
+    if (id && !isIdText(id)) { window.alert("ID は英小文字・数字・ハイフンで入れてください（空なら名前から自動で決めます）"); return; }
     if (exists && !window.confirm(`${assetId} はもうあります。置き換えますか？`)) return;
     setBusy(true);
     try {
       await registerGenerated(store, content, { assetId, path: `assets/backgrounds/${assetId}.png`, kind: "background", img, note: `戦闘背景作りで作成（${name.trim()}）。`,
-        generator: { tool: "戦闘背景作り", spec: JSON.stringify({ ...d, id, name: name.trim() }) }, grid: { tileWidth: 640, tileHeight: 448, columns: 1, rows: 1 } });
+        generator: { tool: "戦闘背景作り", spec: JSON.stringify({ ...d, id: useId, name: name.trim() }) }, grid: { tileWidth: 640, tileHeight: 448, columns: 1, rows: 1 } });
       store.log("ok", `${assetId}（${name.trim()}）を登録しました。戦闘の背景に選べます`);
     } catch (error) { store.log("error", `背景を保存できません: ${error instanceof Error ? error.message : String(error)}`); }
     finally { setBusy(false); }
@@ -47,7 +52,7 @@ export default function BackgroundMakerSection({ store, content }: { store: Proj
     </div>
     <div className="row">
       <label>名前<input value={name} onChange={e => setName(e.target.value)} placeholder="例: 夜の森" /></label>
-      <label>ID<input value={id} onChange={e => setId(e.target.value.toLowerCase())} placeholder="night-woods" /></label>
+      <details className="id-details"><summary>ID: <code>bg-{useId}</code>{id ? "" : "（名前から自動）"}</summary><label>自分で決める（英小文字・数字・ハイフン）<input value={id} onChange={e => setId(e.target.value.toLowerCase())} placeholder={autoValue} /></label></details>
       <button className="button primary" disabled={busy} onClick={() => void add()}><Plus size={13} /> {exists ? "置き換える" : "このプロジェクトに追加"}</button>
     </div>
     <p className="muted small">追加すると <code>assets/backgrounds/bg-ID.png</code>（640×448）として登録されます。戦闘の背景に選べます。</p>

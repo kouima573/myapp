@@ -59,7 +59,7 @@ export default function SkillBoardPanel({ store, content }: { store: ProjectStor
     <h2><Hexagon size={18} /> スキルボード</h2>
     <PanelIntro>六角形のパネルを、覚えたパネルの隣から開いていく育成。点線の六角形をクリックするとそこにパネルを足せます。ポイントはレベルアップごとに、成長の設定（<code>project.json › leveling.skillPoints</code>）の数だけ入ります。</PanelIntro>
     <p className="small">レベルアップでもらえるポイント: <b>{content.project.leveling?.skillPoints ?? 0}</b>{!(content.project.leveling?.skillPoints) && <span className="text-amber">（0 のままだと覚えられません。下の「AIで作る」や成長の設定で決めます）</span>}</p>
-    <AskAiBox store={store} focus="skillboards" />
+    <AskAiBox store={store} focus="skillboards" onTaken={things => { const b = things.find(t => t.kind === "skillboard"); if (b) { setBoardId(b.id); setNodeId(null); } }} />
     <div className="row">
       {boards.map(b => <button key={b.id} className={`chip ${b.id === board?.id ? "is-on" : ""}`} onClick={() => { setBoardId(b.id); setNodeId(null); }}>{b.name}（{b.owner === "hero" ? "主人公" : content.database.companions.find(c => c.id === b.owner)?.name ?? b.owner}）</button>)}
       <button className="button" onClick={addBoard}><Plus size={13} /> ボード</button>

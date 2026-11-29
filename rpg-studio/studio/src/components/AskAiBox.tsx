@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { ChevronDown, ChevronRight, ClipboardCopy, Sparkles } from "lucide-react";
-import { AI_FOCUS, aiFocus, focusPack } from "@rpg/schema";
+import { AI_FOCUS, aiFocus, focusPack, splitLink } from "@rpg/schema";
 import { checkProposal, insideFocus, takeProposal, type CheckedProposal } from "../lib/proposal";
 import type { ProjectStore } from "../lib/useProject";
 import ProposalResult from "./ProposalResult";
@@ -13,8 +13,13 @@ const readOpen = (): Record<string, boolean> => { try { return JSON.parse(localS
  * 工房からAIには何も送らない（作り手がコピーして貼る）。依頼文にはその画面の今のデータ・データの形・意味・IDが入る。
  * `choose` で、ほかの画面向けの依頼にも切り替えられる（チャットで作る画面など）。
  */
-export default function AskAiBox({ store, focus: initial, mapId, choose = false, defaultOpen = false }: {
+/** What a taken proposal put: `kind` and `id` of each target (and `map` for things on a map), with the value. */
+export interface TakenThing { kind: string; id: string; map?: string; value: unknown }
+
+export default function AskAiBox({ store, focus: initial, mapId, choose = false, defaultOpen = false, onTaken }: {
   store: ProjectStore; focus: string; mapId?: string; choose?: boolean; defaultOpen?: boolean;
+  /** Called after taking a proposal, so the screen can open what was just made. */
+  onTaken?: (things: TakenThing[]) => void;
 }) {
   const [focusId, setFocusId] = useState(initial);
   const focus = aiFocus(focusId) ?? AI_FOCUS[0]!;
@@ -37,7 +42,14 @@ export default function AskAiBox({ store, focus: initial, mapId, choose = false,
     catch { setShown(true); store.log("warn", "クリップボードに書けませんでした。「依頼文を見る」から選んでコピーしてください"); }
   };
   const check = () => setChecked(checkProposal(store, answer, insideFocus(focus)));
-  const take = () => { if (!checked) return; takeProposal(store, checked, `AIの${focus.label}の変更案`); setChecked(null); setAnswer(""); };
+  const take = () => {
+    if (!checked) return;
+    takeProposal(store, checked, `AIの${focus.label}の変更案`);
+    const things = (checked.set?.changes ?? []).flatMap(op => op.op === "put" ? [{ ...splitLink(op.target), value: op.value }] : []);
+    setChecked(null); setAnswer("");
+    // let the new data reach the screen first
+    if (onTaken && things.length) window.setTimeout(() => onTaken(things), 0);
+  };
 
   if (!open) return <button className="ask-ai-bar" onClick={toggle} aria-expanded={false}>
     <Sparkles size={14} /><b>AIで作る</b><span className="muted">{focus.label}を ChatGPT・Claude などに頼む</span><ChevronRight size={14} />
@@ -67,8 +79,9 @@ export default function AskAiBox({ store, focus: initial, mapId, choose = false,
 
     <div className="ask-ai-step">
       <b className="small">2. AIの返事を貼る</b>
-      <textarea className="chat-answer" rows={5} value={answer} placeholder="AIの返事をまるごと貼り付けてください（```rpg-change のブロックを工房が探します）" onChange={e => { setAnswer(e.target.value); setChecked(null); }} aria-label="AIの返事" />
-      <div className="row"><button className="primary" disabled={!answer.trim()} onClick={check}>確かめる（検証と自動テスト）</button></div>
+      <textarea className="chat-answer" rows={5} value={answer} placeholder="AIの返事をまるごと貼り付けてください。貼ると自動で確かめます（```rpg-change のブロックを工房が探します）" onChange={e => { setAnswer(e.target.value); setChecked(null); }}
+        onPaste={e => { const el = e.currentTarget; window.setTimeout(() => { if (el.value.trim()) setChecked(checkProposal(store, el.value, insideFocus(focus))); }, 0); }} aria-label="AIの返事" />
+      <div className="row"><button className={checked ? "" : "primary"} disabled={!answer.trim()} onClick={check}>{checked ? "もう一度確かめる" : "確かめる（検証と自動テスト）"}</button></div>
       {checked && <ProposalResult key={answer} store={store} checked={checked} onTake={take} copy={(k, t) => void copy(k, t)} copied={copied} />}
     </div>
   </section>;

@@ -5,6 +5,7 @@ import { EXTRA_LABELS, FAMILY_LABELS, MONSTER_EXTRAS, MONSTER_FAMILIES, monsterS
 import { MONSTERS, type MonsterSpec } from "../../../packages/cli/src/artgen/monsters";
 import { drawImg, registerGenerated } from "../lib/registerGenerated";
 import type { ProjectStore } from "../lib/useProject";
+import { autoId, isIdText } from "../lib/autoId";
 
 /** 敵作り: 種類・色・飾りを選んで、4コマで動く敵を作る（CLI: pnpm rpg art monster）。 */
 export default function MonsterMakerSection({ store, content }: { store: ProjectStore; content: GameContent }) {
@@ -18,14 +19,18 @@ export default function MonsterMakerSection({ store, content }: { store: Project
     draw(); const t = window.setInterval(draw, 220); return () => window.clearInterval(t);
   }, [sheet]);
   const update = (o: Parameters<typeof monsterSpec>[0]) => { try { setSpec(monsterSpec(o)); } catch (error) { store.log("warn", error instanceof Error ? error.message : String(error)); } };
-  const assetId = `mon-${id}`, exists = content.assets.assets.some(a => a.id === assetId);
+  const autoValue = autoId(name, "monster", x => content.assets.assets.some(a => a.id === `mon-${x}`));
+  /** 名前から自動で作るID（自分で入れたときはそちら） */
+  const useId = id || autoValue;
+  const assetId = `mon-${useId}`, exists = content.assets.assets.some(a => a.id === assetId);
   const add = async () => {
-    if (!/^[a-z0-9][a-z0-9-]*$/.test(id) || !name.trim()) { window.alert("ID（英小文字・数字・ハイフン）と名前を入れてください"); return; }
+    if (!name.trim()) { window.alert("名前を入れてください"); return; }
+    if (id && !isIdText(id)) { window.alert("ID は英小文字・数字・ハイフンで入れてください（空なら名前から自動で決めます）"); return; }
     if (exists && !window.confirm(`${assetId} はもうあります。置き換えますか？`)) return;
     setBusy(true);
     try {
       await registerGenerated(store, content, { assetId, path: `assets/enemies/${assetId}.png`, kind: "enemy", img: sheet, note: `敵作りで作成（${name.trim()}）。`,
-        generator: { tool: "敵作り", spec: JSON.stringify({ ...spec, id, name: name.trim() }) }, grid: { tileWidth: 64, tileHeight: 64, columns: 4, rows: 1, frameDurationMs: 220, loop: true } });
+        generator: { tool: "敵作り", spec: JSON.stringify({ ...spec, id: useId, name: name.trim() }) }, grid: { tileWidth: 64, tileHeight: 64, columns: 4, rows: 1, frameDurationMs: 220, loop: true } });
       store.log("ok", `${assetId}（${name.trim()}）を登録しました。敵の見た目（sprite）に選べます`);
     } catch (error) { store.log("error", `敵を保存できません: ${error instanceof Error ? error.message : String(error)}`); }
     finally { setBusy(false); }
@@ -48,7 +53,7 @@ export default function MonsterMakerSection({ store, content }: { store: Project
     </div>
     <div className="row">
       <label>名前<input value={name} onChange={e => setName(e.target.value)} placeholder="例: 月のスライム" /></label>
-      <label>ID<input value={id} onChange={e => setId(e.target.value.toLowerCase())} placeholder="moon-slime" /></label>
+      <details className="id-details"><summary>ID: <code>mon-{useId}</code>{id ? "" : "（名前から自動）"}</summary><label>自分で決める（英小文字・数字・ハイフン）<input value={id} onChange={e => setId(e.target.value.toLowerCase())} placeholder={autoValue} /></label></details>
       <button className="button primary" disabled={busy} onClick={() => void add()}><Plus size={13} /> {exists ? "置き換える" : "このプロジェクトに追加"}</button>
     </div>
     <p className="muted small">追加すると <code>assets/enemies/mon-ID.png</code>（64×64のコマが4つ）として登録されます。「敵・アイテム・仲間」画面で敵の見た目に選べます。</p>

@@ -10,6 +10,7 @@ import { EXPRESSIONS, EXPRESSION_LABELS, renderPortraitSheet } from "../../../pa
 import { drawImg, registerGenerated } from "../lib/registerGenerated";
 import { rgbaToPngBlob } from "../lib/renderInBrowser";
 import type { ProjectStore } from "../lib/useProject";
+import { autoId, isIdText } from "../lib/autoId";
 
 const label = (v: string) => PART_LABELS[v] ?? v;
 const clone = (s: CharacterSpec): CharacterSpec => JSON.parse(JSON.stringify(s)) as CharacterSpec;
@@ -53,12 +54,16 @@ export default function CharacterMakerPanel({ store, content }: { store: Project
   }, [spec]);
 
   const set = (recipe: (s: CharacterSpec) => void) => setSpec(current => { const next = clone(current); recipe(next); return next; });
-  const assetId = `chr-${id}`;
+  const autoValue = autoId(name, "chara", x => content.assets.assets.some(a => a.id === `chr-${x}`));
+  /** 名前から自動で作るID（自分で入れたときはそちら） */
+  const useId = id || autoValue;
+  const assetId = `chr-${useId}`;
   const exists = content.assets.assets.some(a => a.id === assetId);
 
   const pngBlob = () => { const sheet = renderCharacterSheet(spec); return rgbaToPngBlob({ width: sheet.w, height: sheet.h, data: sheet.data }); };
   const addToProject = async () => {
-    if (!/^[a-z0-9][a-z0-9-]*$/.test(id) || !name.trim()) { window.alert("ID（英小文字・数字・ハイフン）と名前を入れてください"); return; }
+    if (!name.trim()) { window.alert("名前を入れてください"); return; }
+    if (id && !isIdText(id)) { window.alert("ID は英小文字・数字・ハイフンで入れてください（空なら名前から自動で決めます）"); return; }
     if (exists && !window.confirm(`${assetId} はもうあります。作り直した絵で置き換えますか？`)) return;
     if (!store.source.saveImage) { window.alert("この環境では画像を保存できません"); return; }
     setBusy(true);
@@ -68,7 +73,7 @@ export default function CharacterMakerPanel({ store, content }: { store: Project
       const expected = exists && store.source.assetHash ? await store.source.assetHash(path) : "";
       const saved = await store.source.saveImage(path, blob, expected);
       if (!saved.ok) throw new Error(saved.error);
-      const full = { ...spec, id, name: name.trim(), tags: [...new Set([...(spec.tags ?? []), "custom"])] };
+      const full = { ...spec, id: useId, name: name.trim(), tags: [...new Set([...(spec.tags ?? []), "custom"])] };
       const entry: AssetEntry = {
         id: assetId, path, kind: "character", mimeType: "image/png", bytes: saved.bytes, source: "RPGシステム工房の内蔵ジェネレーター",
         license: "MIT（RPGシステム工房の内蔵ジェネレーター。オリジナル生成物）", origin: "generated", sourceId: "builtin-art", creditRequired: false, redistributable: true,
@@ -77,10 +82,10 @@ export default function CharacterMakerPanel({ store, content }: { store: Project
       };
       store.updateJson<{ assets: AssetEntry[] }>(content.project.assetsPath, data => { data.assets = [...data.assets.filter(a => a.id !== assetId), entry]; });
       if (withFace) {
-        await registerGenerated(store, content, { assetId: `face-${id}`, path: `assets/portraits/face-${id}.png`, kind: "portrait", img: faces, note: `顔グラフィック作りで作成（${name.trim()}。face 0=普通 1=笑顔 2=怒り 3=悲しみ 4=驚き）。`,
+        await registerGenerated(store, content, { assetId: `face-${useId}`, path: `assets/portraits/face-${useId}.png`, kind: "portrait", img: faces, note: `顔グラフィック作りで作成（${name.trim()}。face 0=普通 1=笑顔 2=怒り 3=悲しみ 4=驚き）。`,
           generator: { tool: "顔グラフィック作り", spec: JSON.stringify(full) }, grid: { tileWidth: 96, tileHeight: 96, columns: 5, rows: 1 } });
       }
-      store.log("ok", `${assetId}（${name.trim()}）${withFace ? `と顔グラフィック face-${id}` : ""}を登録しました。人物の見た目（sprite）や会話の顔（portrait）に選べます。素材パックにも入れられます`);
+      store.log("ok", `${assetId}（${name.trim()}）${withFace ? `と顔グラフィック face-${useId}` : ""}を登録しました。人物の見た目（sprite）や会話の顔（portrait）に選べます。素材パックにも入れられます`);
     } catch (error) { store.log("error", `キャラクターを保存できません: ${error instanceof Error ? error.message : String(error)}`); }
     finally { setBusy(false); }
   };
@@ -118,10 +123,10 @@ export default function CharacterMakerPanel({ store, content }: { store: Project
     </div>
     <div className="row">
       <label>名前<input value={name} onChange={e => setName(e.target.value)} placeholder="例: 狐の娘" /></label>
-      <label>ID<input value={id} onChange={e => setId(e.target.value.toLowerCase())} placeholder="fox-girl" /></label>
+      <details className="id-details"><summary>ID: <code>chr-{useId}</code>{id ? "" : "（名前から自動）"}</summary><label>自分で決める（英小文字・数字・ハイフン）<input value={id} onChange={e => setId(e.target.value.toLowerCase())} placeholder={autoValue} /></label></details>
       <label><input type="checkbox" checked={withFace} onChange={e => setWithFace(e.target.checked)} />顔グラフィックも作る</label>
       <button className="button primary" disabled={busy} onClick={() => void addToProject()}><Plus size={13} /> {exists ? "置き換える" : "このプロジェクトに追加"}</button>
-      <button className="button" onClick={() => void pngBlob().then(async b => download(`${id || "character"}.png`, new Uint8Array(await b.arrayBuffer()), "image/png"))}><Download size={13} /> PNGで保存</button>
+      <button className="button" onClick={() => void pngBlob().then(async b => download(`${useId || "character"}.png`, new Uint8Array(await b.arrayBuffer()), "image/png"))}><Download size={13} /> PNGで保存</button>
     </div>
     <p className="muted small">追加すると <code>assets/characters/chr-ID.png</code>（64×64のコマが4列×4行。行は 下・左・右・上）として登録されます。人物や主人公の見た目に選べ、「素材」画面の素材パックにも入れられます。</p>
   </section>;
