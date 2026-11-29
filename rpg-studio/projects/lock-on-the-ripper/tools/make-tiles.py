@@ -152,6 +152,78 @@ t.rect(7, 5, 24, 24, hexc("#20262c")); t.rect(8, 6, 23, 23, hexc("#0f1418")); t.
 for (x, y) in ((10, 8), (11, 9), (12, 11), (19, 17), (20, 16), (21, 18)): t.put(x, y, hexc("#7a8a98"))
 t.rect(6, 25, 25, 26, hexc("#4a4f55"))
 add("割れた窓", False, t)
+# 17 辻馬車（黒い箱形の車体と大きな車輪。左の馬に引かれる）
+BLACK, BLACK_HI = hexc("#15171a"), hexc("#3a3f46")
+t = Tile(); cobbles(t)
+t.rect(6, 4, 29, 21, BLACK); t.hline(6, 29, 4, BLACK_HI); t.vline(29, 4, 21, BLACK_HI)
+t.rect(10, 7, 19, 14, hexc("#3a2f22")); t.rect(11, 8, 18, 13, GLASS)            # lit window
+t.rect(24, 1, 27, 4, BLACK); t.put(25, 2, BLACK_HI)                              # driver's seat
+t.hline(0, 6, 15, hexc("#5a4630")); t.hline(0, 6, 16, hexc("#3d2f20"))           # shafts toward the horse
+cx, cy, r = 17, 23, 7                                                            # big spoked wheel
+for a in range(0, 360, 4):
+    import math
+    x = cx + round(r * math.cos(math.radians(a))); y = cy + round(r * math.sin(math.radians(a))); t.put(x, y, hexc("#6e5434"))
+for a in range(0, 360, 45):
+    for k in range(1, r):
+        t.put(cx + round(k * math.cos(math.radians(a))), cy + round(k * math.sin(math.radians(a))), hexc("#4f3c26"))
+t.put(cx, cy, BLACK_HI)
+add("辻馬車", False, t)
+# 18 馬（左向き。濡れた石畳の上）
+t = Tile(); cobbles(t)
+HORSE, HORSE_HI, HORSE_DK = hexc("#4a3222"), hexc("#6b4a32"), hexc("#2e1f15")
+t.rect(9, 10, 27, 19, HORSE); t.hline(9, 27, 10, HORSE_HI)                       # body
+t.rect(4, 4, 10, 12, HORSE); t.rect(1, 5, 5, 9, HORSE); t.put(2, 6, HORSE_DK)    # neck and head
+t.rect(5, 2, 9, 5, HORSE_DK)                                                     # mane
+for x in (10, 13, 23, 26): t.rect(x, 19, x + 1, 28, HORSE_DK)                    # legs
+t.rect(27, 11, 29, 20, HORSE_DK)                                                 # tail
+t.rect(12, 12, 21, 13, hexc("#1d1d1d")); t.put(16, 14, hexc("#8a7a4a"))          # harness
+add("馬", False, t)
+# 19 タイルの床（駅舎のすり減った市松模様）
+t = Tile()
+for y in range(0, T, 8):
+    for x in range(0, T, 8):
+        c = hexc("#8c8573") if (x // 8 + y // 8) % 2 == 0 else hexc("#3b3a36")
+        t.rect(x, y, x + 7, y + 7, c)
+        if rnd.random() < 0.4: t.put(x + rnd.randrange(8), y + rnd.randrange(8), mix(c, hexc("#20201e"), 0.4))
+for y in range(0, T, 8): t.hline(0, T - 1, y, hexc("#2b2a27"))
+for x in range(0, T, 8): t.vline(x, 0, T - 1, hexc("#2b2a27"))
+add("タイルの床", True, t)
+# 20 ホームの床（大きな石板）
+t = Tile(); t.rect(0, 0, T - 1, T - 1, hexc("#2c2f33"))
+for (x0, y0, x1, y1) in ((1, 1, 15, 14), (17, 1, 30, 14), (1, 16, 22, 30), (24, 16, 30, 30)):
+    c = rnd.choice(STONE); t.rect(x0, y0, x1, y1, c); t.hline(x0, x1, y0, mix(c, STONE_HI, 0.5))
+for _ in range(6): t.put(rnd.randrange(T), rnd.randrange(T), SHEEN)
+add("ホームの床", True, t)
+# 21 暖炉（待合室。火が入っている）
+t = Tile(); bricks(t)
+t.rect(5, 10, 26, 30, hexc("#2a1d17")); t.rect(3, 7, 28, 10, hexc("#5b5550")); t.hline(3, 28, 7, hexc("#7c756e"))
+t.rect(8, 14, 23, 30, hexc("#120b08"))
+for (x, y, c) in ((12, 26, "#ff8a2a"), (13, 25, "#ffb347"), (15, 24, "#ffd27a"), (16, 23, "#fff1c4"), (18, 25, "#ffb347"), (19, 26, "#ff8a2a"),
+                  (14, 27, "#ff6a1a"), (17, 27, "#ff6a1a"), (15, 26, "#ffcf7a"), (16, 26, "#ffcf7a")):
+    t.rect(x, y, x, 29, hexc(c))
+t.rect(9, 29, 22, 30, hexc("#3a2a1a"))
+add("暖炉", False, t)
+# 22 切符売り場の窓口
+t = Tile(); t.rect(0, 0, T - 1, T - 1, hexc("#4b3526"))
+t.rect(0, 0, T - 1, 3, hexc("#634732")); t.rect(4, 6, 27, 22, hexc("#1d1712")); t.rect(5, 7, 26, 21, hexc("#5f5a3a"))
+for x in range(8, 26, 4): t.vline(x, 7, 21, hexc("#2b2a24"))
+t.rect(0, 23, T - 1, 26, hexc("#7a5a3a")); t.rect(10, 9, 21, 12, hexc("#c9b98a")); t.hline(11, 20, 10, INK)
+add("切符売り場", False, t)
+# 23 床板（駅舎の中。長い板を横に張った暗いクルミ色）
+t = Tile(); t.rect(0, 0, T - 1, T - 1, hexc("#1f1611"))
+for row in range(4):
+    y0 = row * 8; off = (row * 11) % 32
+    for start in (off - 32, off):
+        c = rnd.choice([hexc("#4a3324"), hexc("#533a29"), hexc("#43301f")])
+        t.rect(max(0, start), y0, min(T - 1, start + 30), y0 + 6, c)
+        t.hline(max(0, start), min(T - 1, start + 30), y0, mix(c, hexc("#7a5a40"), 0.35))
+        for x in range(max(0, start) + 3, min(T - 1, start + 30), 9): t.put(x, y0 + 3, mix(c, hexc("#1a120c"), 0.5))
+    t.vline(off % 32, y0, y0 + 6, hexc("#1f1611"))
+add("床板", True, t)
+# 24 壁の上端（駅舎の仕切り壁を上から見たところ。縦に並べると一続きの壁になる）
+t = Tile(); t.noise(0, 0, T - 1, T - 1, [hexc("#2a2320"), hexc("#2e2723"), hexc("#26201d")])
+t.rect(0, 0, 2, T - 1, hexc("#4d4038")); t.rect(T - 3, 0, T - 1, T - 1, hexc("#3a302a")); t.vline(3, 0, T - 1, hexc("#1a1512"))
+add("壁の上端", False, t)
 
 rows = (len(tiles) + COLS - 1) // COLS
 atlas = Image.new("RGBA", (COLS * T, rows * T), (0, 0, 0, 0))

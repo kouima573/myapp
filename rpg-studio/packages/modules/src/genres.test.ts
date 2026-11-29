@@ -142,6 +142,20 @@ describe("genre engines", () => {
     expect(deduceAct(ctx(), d, { answer: "guard" }).message).toBe("solved");
   });
 
+  it("deduce: a broken statement moves the cursor on, and presenting to it again costs nothing", () => {
+    const args = DeduceArgsSchema.parse({ evidence: [{ id: "mud", label: "泥" }, { id: "key", label: "鍵" }], statements: [
+      { speaker: "番人", text: "一晩中ここにいた", contradiction: "mud", portrait: "face", face: 0, brokenFace: 4 },
+      { speaker: "番人", text: "鍵は持っていない", contradiction: "key" }] });
+    let d: DeduceData = { args, phase: "statements", cursor: 0, evidence: 0, broken: [], lives: 3, message: "", speaker: "" };
+    d = deduceAct(ctx(), d, { present: "mud" });
+    expect(d.broken).toEqual([0]);
+    expect(d.cursor).toBe(1);
+    expect(d.face).toEqual({ portrait: "face", index: 4 });
+    const again = deduceAct(ctx(), { ...d, cursor: 0 }, { present: "mud" });
+    expect(again.lives).toBe(3);
+    expect(again.broken).toEqual([0]);
+  });
+
   it("runner: obstacles hurt, jumping clears them, rivals set the place", () => {
     let d = startRunner(ctx(), { lanes: 3, length: 20, track: ["...", ".#.", "...", "*.."], rivals: [{ name: "亀", speed: 2 }], hitDamage: 1 });
     for (let i = 0; i < 1000 && runnerStatus(d) === "playing"; i++) d = stepRunner(d, []);

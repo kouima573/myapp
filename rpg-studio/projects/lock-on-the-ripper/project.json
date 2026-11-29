@@ -7,9 +7,9 @@
   },
   "start": {
     "mapId": "station",
-    "x": 5,
-    "y": 4,
-    "facing": "right"
+    "x": 12,
+    "y": 5,
+    "facing": "down"
   },
   "player": {
     "name": "アーサー",
@@ -31,6 +31,9 @@
       "initial": false
     },
     "shadow-warned": {
+      "initial": false
+    },
+    "lockon-max": {
       "initial": false
     },
     "original-stolen": {
@@ -64,6 +67,9 @@
       "initial": false
     },
     "past-failed": {
+      "initial": false
+    },
+    "gathered": {
       "initial": false
     },
     "asked-victor-card": {
@@ -101,15 +107,36 @@
     },
     "talked-iris": {
       "initial": false
+    },
+    "bell-0": {
+      "initial": false
+    },
+    "bell-1": {
+      "initial": false
+    },
+    "bell-2": {
+      "initial": false
+    },
+    "bell-3": {
+      "initial": false
+    },
+    "bell-4": {
+      "initial": false
     }
   },
   "variables": {
     "remain": {
       "initial": 300,
       "min": 0,
-      "label": "夜明けまで（分）",
+      "label": "時刻",
       "hud": true,
-      "description": "調べる15分・初めて話を聞く10分・辻馬車20分。0になると夜明け"
+      "hudStyle": {
+        "kind": "clock",
+        "start": "23:52",
+        "countdown": true,
+        "untilLabel": "夜明け"
+      },
+      "description": "夜明けまでの残り（分）。調べる15分・初めて話を聞く10分・辻馬車20分。0になると夜明け（4時52分）"
     },
     "lockon": {
       "initial": 0,
@@ -117,6 +144,12 @@
       "max": 5,
       "label": "ロックオン",
       "hud": true,
+      "hudStyle": {
+        "kind": "pips",
+        "max": 5,
+        "on": "●",
+        "off": "○"
+      },
       "description": "核心に近づくほど上がる。3で地下に影が現れ、5のまま集まると原本を狙われる"
     }
   },
@@ -226,20 +259,108 @@
   "signals": {},
   "intro": [
     {
+      "type": "fadeScreen",
+      "to": "color",
+      "color": "#000000",
+      "ms": 0
+    },
+    {
+      "type": "playAmbient",
+      "sound": "amb-rain"
+    },
+    {
+      "type": "message",
+      "text": "1888年10月、霧雨の夜。"
+    },
+    {
+      "type": "message",
+      "text": "ロンドンの片隅、ブラックベル地区の廃駅に、六人が集められた。"
+    },
+    {
       "type": "playBgm",
       "music": "song-station"
     },
     {
-      "type": "message",
-      "text": "1888年10月、霧雨の夜。ロンドンの片隅、ブラックベル地区の廃駅に、六人が集められた。"
+      "type": "camera",
+      "focus": {
+        "x": 24,
+        "y": 4
+      },
+      "zoom": 1.6,
+      "ms": 0
+    },
+    {
+      "type": "fadeScreen",
+      "to": "clear",
+      "ms": 1800
     },
     {
       "type": "message",
       "text": "招集者は電信技師サイラス・ベル。十年前、「切り裂き魔（リッパー）」の名を着せられて死んだエドワード・ベルの息子だ。"
     },
     {
+      "type": "emote",
+      "target": "silas",
+      "icon": "…"
+    },
+    {
       "type": "message",
-      "text": "彼は今夜、父の告発状の原本を公開すると告げた。——だが23時52分。会合の中心人物トーマス・グレイが、線路脇で死んでいるのが見つかった。"
+      "text": "彼は今夜、父の告発状の原本を公開すると告げた。"
+    },
+    {
+      "type": "camera",
+      "focus": {
+        "x": 18,
+        "y": 5
+      },
+      "zoom": 1.4,
+      "ms": 1600
+    },
+    {
+      "type": "message",
+      "text": "新聞記者エレノア。医師ヘンリー。慈善病院の後援者に連なる貴族ヴィクター。そして、過去の犠牲者の妹アイリス。"
+    },
+    {
+      "type": "playSfx",
+      "sound": "sfx-heart"
+    },
+    {
+      "type": "message",
+      "text": "——だが、23時52分。"
+    },
+    {
+      "type": "camera",
+      "focus": {
+        "x": 30,
+        "y": 17
+      },
+      "zoom": 2.0,
+      "ms": 2200
+    },
+    {
+      "type": "camera",
+      "shake": {
+        "power": 4,
+        "ms": 600
+      }
+    },
+    {
+      "type": "message",
+      "text": "会合の中心人物トーマス・グレイが、駅長室の裏、線路脇で死んでいるのが見つかった。"
+    },
+    {
+      "type": "camera",
+      "focus": {
+        "x": 12,
+        "y": 5
+      },
+      "zoom": 1.5,
+      "ms": 1600
+    },
+    {
+      "type": "emote",
+      "target": "player",
+      "icon": "！"
     },
     {
       "type": "message",
@@ -249,16 +370,22 @@
       "face": 0
     },
     {
-      "type": "message",
-      "text": "【遊び方】光っている所を調べると証拠が手に入る（15分）。人に話を聞くと証言が取れる（初めては10分）。辻馬車で旧市街の記録も調べられる（20分）。"
+      "type": "camera",
+      "focus": "player",
+      "zoom": 1,
+      "ms": 800
     },
     {
       "type": "message",
-      "text": "【遊び方】画面の隅に「夜明けまで」と「ロックオン」。核心に近づくほど、犯人の目が向く。大事な物は、信頼できる人に預けること。"
+      "text": "【遊び方】光っている所を調べると証拠が手に入る（15分）。人に話を聞くと証言が取れる（初めては10分）。駅前の辻馬車で旧市街の記録も調べられる（20分）。"
     },
     {
       "type": "message",
-      "text": "【遊び方】証拠と証言はメニューの「証拠手帳」「証言メモ」で見返せる。準備ができたら、電信室のサイラスに「皆を集める」と伝えよう。夜明けが来ても、推理が始まる。"
+      "text": "【遊び方】左上に「時刻」と「ロックオン」。核心に近づくほど、犯人の目が向く。大事な物は、信頼できる人に預けること。"
+    },
+    {
+      "type": "message",
+      "text": "【遊び方】証拠と証言はメニューの「証拠手帳」「証言メモ」で見返せる。準備ができたら、電信室のサイラスに「皆を集める」と伝えよう。夜明け（4時52分）が来ても、推理が始まる。"
     }
   ],
   "maps": [
@@ -292,11 +419,36 @@
     "原作シナリオ: lock-on the ripper（作者）",
     "ゲーム化: RPGシステム工房（1人用の調査ゲームに組み替え）",
     "人物の絵・顔グラフィック・タイトルの一枚絵: ChatGPT（画像生成）",
-    "タイル・効果音・曲: RPGシステム工房の内蔵素材・おまかせ作曲（オリジナル）"
+    "駅・線路・下水・旧市街のタイル、雨音・鐘・鼓動の音: この作品のために作ったオリジナル（tools/make-tiles.py・tools/make-sounds.py）",
+    "そのほかのタイル・効果音・曲: RPGシステム工房の内蔵素材・おまかせ作曲（オリジナル）"
   ],
   "titleScreen": {
     "enabled": true,
     "subtitle": "霧の廃駅と、二つのリッパー",
     "background": "title-art"
+  },
+  "hud": {
+    "hp": false
+  },
+  "menu": {
+    "order": [
+      "set:clues",
+      "set:testimony",
+      "items",
+      "records"
+    ],
+    "hidden": [
+      "party",
+      "skills",
+      "traits",
+      "jobs",
+      "passives",
+      "abilities",
+      "commands",
+      "verbs"
+    ],
+    "labels": {
+      "items": "持ち物"
+    }
   }
 }

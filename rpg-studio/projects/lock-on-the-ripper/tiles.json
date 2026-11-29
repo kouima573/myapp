@@ -1614,6 +1614,207 @@
       "key": "brazier",
       "passable": false,
       "color": "#615c5e"
+    },
+    {
+      "code": "ア",
+      "name": "線路",
+      "atlas": "tiles-ripper",
+      "index": 0,
+      "passable": true,
+      "color": "#564e49"
+    },
+    {
+      "code": "イ",
+      "name": "砂利",
+      "atlas": "tiles-ripper",
+      "index": 1,
+      "passable": true,
+      "color": "#4f4c47"
+    },
+    {
+      "code": "ウ",
+      "name": "ホームの縁",
+      "atlas": "tiles-ripper",
+      "index": 2,
+      "passable": true,
+      "color": "#3a3c3b"
+    },
+    {
+      "code": "エ",
+      "name": "濡れた石畳",
+      "atlas": "tiles-ripper",
+      "index": 3,
+      "passable": true,
+      "color": "#303439"
+    },
+    {
+      "code": "オ",
+      "name": "水たまり",
+      "atlas": "tiles-ripper",
+      "index": 4,
+      "passable": true,
+      "color": "#2c333a",
+      "stepEffect": "splash"
+    },
+    {
+      "code": "カ",
+      "name": "ガス灯",
+      "atlas": "tiles-ripper",
+      "index": 5,
+      "passable": false,
+      "color": "#3a3c3d"
+    },
+    {
+      "code": "キ",
+      "name": "ポスターの壁",
+      "atlas": "tiles-ripper",
+      "index": 6,
+      "passable": false,
+      "color": "#755342"
+    },
+    {
+      "code": "ク",
+      "name": "時刻表の壁",
+      "atlas": "tiles-ripper",
+      "index": 7,
+      "passable": false,
+      "color": "#534237"
+    },
+    {
+      "code": "ケ",
+      "name": "鉄の柱",
+      "atlas": "tiles-ripper",
+      "index": 8,
+      "passable": false,
+      "color": "#2f3338"
+    },
+    {
+      "code": "コ",
+      "name": "客車の屋根",
+      "atlas": "tiles-ripper",
+      "index": 9,
+      "passable": false,
+      "color": "#303531"
+    },
+    {
+      "code": "サ",
+      "name": "客車の窓",
+      "atlas": "tiles-ripper",
+      "index": 10,
+      "passable": false,
+      "color": "#464831"
+    },
+    {
+      "code": "シ",
+      "name": "下水の水路",
+      "atlas": "tiles-ripper",
+      "index": 11,
+      "passable": false,
+      "color": "#1d2632"
+    },
+    {
+      "code": "ス",
+      "name": "排水溝の格子",
+      "atlas": "tiles-ripper",
+      "index": 12,
+      "passable": true,
+      "color": "#2a343e"
+    },
+    {
+      "code": "セ",
+      "name": "電信機の机",
+      "atlas": "tiles-ripper",
+      "index": 13,
+      "passable": false,
+      "color": "#453527"
+    },
+    {
+      "code": "ソ",
+      "name": "新聞の束",
+      "atlas": "tiles-ripper",
+      "index": 14,
+      "passable": false,
+      "color": "#5b574f"
+    },
+    {
+      "code": "タ",
+      "name": "濡れたレンガ道",
+      "atlas": "tiles-ripper",
+      "index": 15,
+      "passable": true,
+      "color": "#583b31"
+    },
+    {
+      "code": "チ",
+      "name": "割れた窓",
+      "atlas": "tiles-ripper",
+      "index": 16,
+      "passable": false,
+      "color": "#48312b"
+    },
+    {
+      "code": "ツ",
+      "name": "辻馬車",
+      "atlas": "tiles-ripper",
+      "index": 17,
+      "passable": false,
+      "color": "#383633"
+    },
+    {
+      "code": "テ",
+      "name": "馬",
+      "atlas": "tiles-ripper",
+      "index": 18,
+      "passable": false,
+      "color": "#373230"
+    },
+    {
+      "code": "ト",
+      "name": "タイルの床",
+      "atlas": "tiles-ripper",
+      "index": 19,
+      "passable": true,
+      "color": "#4a4840"
+    },
+    {
+      "code": "ナ",
+      "name": "ホームの床",
+      "atlas": "tiles-ripper",
+      "index": 20,
+      "passable": true,
+      "color": "#3b4045"
+    },
+    {
+      "code": "ニ",
+      "name": "暖炉",
+      "atlas": "tiles-ripper",
+      "index": 21,
+      "passable": false,
+      "color": "#493026"
+    },
+    {
+      "code": "ヌ",
+      "name": "切符売り場",
+      "atlas": "tiles-ripper",
+      "index": 22,
+      "passable": false,
+      "color": "#503f2c"
+    },
+    {
+      "code": "ネ",
+      "name": "床板",
+      "atlas": "tiles-ripper",
+      "index": 23,
+      "passable": true,
+      "color": "#473222"
+    },
+    {
+      "code": "ノ",
+      "name": "壁の上端",
+      "atlas": "tiles-ripper",
+      "index": 24,
+      "passable": false,
+      "color": "#2f2723"
     }
   ]
 }

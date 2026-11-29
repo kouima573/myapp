@@ -926,6 +926,113 @@
       "columns": 4,
       "rows": 4,
       "frameDurationMs": 400
+    },
+    {
+      "id": "tiles-ripper",
+      "path": "assets/tilesets/tiles-ripper.png",
+      "kind": "tileset",
+      "mimeType": "image/png",
+      "bytes": 8646,
+      "source": "自作（このプロジェクトの道具で生成）",
+      "license": "プロジェクト内素材（オリジナル生成）",
+      "origin": "original",
+      "creditRequired": false,
+      "redistributable": true,
+      "notes": "線路・ホーム・濡れた石畳・ガス灯・客車・下水・電信機・辻馬車など、この作品専用のタイル",
+      "generator": {
+        "tool": "tools/make-tiles.py"
+      },
+      "tileWidth": 32,
+      "tileHeight": 32,
+      "columns": 8,
+      "rows": 4
+    },
+    {
+      "id": "amb-rain",
+      "path": "assets/audio/ambient/amb-rain.wav",
+      "kind": "bgm",
+      "mimeType": "audio/wav",
+      "bytes": 441044,
+      "source": "自作（このプロジェクトの道具で生成）",
+      "license": "プロジェクト内素材（オリジナル生成）",
+      "origin": "original",
+      "creditRequired": false,
+      "redistributable": true,
+      "notes": "霧雨の夜の雨音（つなぎ目なしで繰り返す）",
+      "generator": {
+        "tool": "tools/make-sounds.py"
+      },
+      "loop": true,
+      "initialVolume": 0.55
+    },
+    {
+      "id": "amb-under",
+      "path": "assets/audio/ambient/amb-under.wav",
+      "kind": "bgm",
+      "mimeType": "audio/wav",
+      "bytes": 441044,
+      "source": "自作（このプロジェクトの道具で生成）",
+      "license": "プロジェクト内素材（オリジナル生成）",
+      "origin": "original",
+      "creditRequired": false,
+      "redistributable": true,
+      "notes": "地下の低いうなりと水滴（繰り返す）",
+      "generator": {
+        "tool": "tools/make-sounds.py"
+      },
+      "loop": true,
+      "initialVolume": 0.8
+    },
+    {
+      "id": "sfx-bell",
+      "path": "assets/audio/sfx/sfx-bell.wav",
+      "kind": "sfx",
+      "mimeType": "audio/wav",
+      "bytes": 176444,
+      "source": "自作（このプロジェクトの道具で生成）",
+      "license": "プロジェクト内素材（オリジナル生成）",
+      "origin": "original",
+      "creditRequired": false,
+      "redistributable": true,
+      "notes": "遠くの教会の鐘（1時間ごと）",
+      "generator": {
+        "tool": "tools/make-sounds.py"
+      },
+      "loop": false
+    },
+    {
+      "id": "sfx-heart",
+      "path": "assets/audio/sfx/sfx-heart.wav",
+      "kind": "sfx",
+      "mimeType": "audio/wav",
+      "bytes": 48554,
+      "source": "自作（このプロジェクトの道具で生成）",
+      "license": "プロジェクト内素材（オリジナル生成）",
+      "origin": "original",
+      "creditRequired": false,
+      "redistributable": true,
+      "notes": "心臓の鼓動（ロックオンが上がったとき）",
+      "generator": {
+        "tool": "tools/make-sounds.py"
+      },
+      "loop": false
+    },
+    {
+      "id": "sfx-thud",
+      "path": "assets/audio/sfx/sfx-thud.wav",
+      "kind": "sfx",
+      "mimeType": "audio/wav",
+      "bytes": 26504,
+      "source": "自作（このプロジェクトの道具で生成）",
+      "license": "プロジェクト内素材（オリジナル生成）",
+      "origin": "original",
+      "creditRequired": false,
+      "redistributable": true,
+      "notes": "背後からの鈍い一撃（霧の影）",
+      "generator": {
+        "tool": "tools/make-sounds.py"
+      },
+      "loop": false
     }
   ]
 }

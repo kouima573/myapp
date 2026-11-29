@@ -63,9 +63,15 @@ export function deduceAct(ctx: SystemContext, d: DeduceData, act: { present?: st
   if (act.press) return { ...d, message: text(st.press || "……それ以上は答えてくれない。"), speaker: st.speaker, hit: null, face: face(st.face) };
   if (act.present) {
     if (!shown(ctx, d).some(e => e.id === act.present)) return d;
-    if (st.contradiction === act.present && !d.broken.includes(d.cursor)) {
-      const next: DeduceData = { ...d, broken: [...d.broken, d.cursor], message: text(st.broken), speaker: st.speaker, hit: "broken", face: face(st.brokenFace ?? st.face) };
-      if (remaining(next).length) return next;
+    // Already broken: no penalty (a second press of the key should not cost a life).
+    if (d.broken.includes(d.cursor)) return { ...d, message: "この証言は、もう崩した。ほかの証言を選ぼう。", speaker: "", hit: null, face: null };
+    if (st.contradiction === act.present) {
+      const broken = [...d.broken, d.cursor];
+      const left = remaining({ ...d, broken });
+      // move on to the next statement still standing
+      const cursor = left.find(i => i > d.cursor) ?? left[0] ?? d.cursor;
+      const next: DeduceData = { ...d, broken, cursor, message: text(st.broken), speaker: st.speaker, hit: "broken", face: face(st.brokenFace ?? st.face) };
+      if (left.length) return next;
       return d.args.question ? { ...next, phase: "question", cursor: 0 } : { ...next, message: "solved" };
     }
     return { ...d, lives: d.lives - 1, message: "その証拠では崩せない……", speaker: "", hit: "miss", face: null };

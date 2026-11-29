@@ -1,6 +1,6 @@
 {
  "columns": 8,
- "rows": 3,
+ "rows": 4,
  "tiles": [
   {
    "name": "線路",
@@ -87,6 +87,46 @@
    "name": "割れた窓",
    "passable": false,
    "index": 16
+  },
+  {
+   "name": "辻馬車",
+   "passable": false,
+   "index": 17
+  },
+  {
+   "name": "馬",
+   "passable": false,
+   "index": 18
+  },
+  {
+   "name": "タイルの床",
+   "passable": true,
+   "index": 19
+  },
+  {
+   "name": "ホームの床",
+   "passable": true,
+   "index": 20
+  },
+  {
+   "name": "暖炉",
+   "passable": false,
+   "index": 21
+  },
+  {
+   "name": "切符売り場",
+   "passable": false,
+   "index": 22
+  },
+  {
+   "name": "床板",
+   "passable": true,
+   "index": 23
+  },
+  {
+   "name": "壁の上端",
+   "passable": false,
+   "index": 24
   }
  ]
 }

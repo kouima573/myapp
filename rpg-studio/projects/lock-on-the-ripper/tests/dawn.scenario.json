@@ -1,5 +1,5 @@
 {
-  "name": "持ち時間: 辻馬車で往復を続けると夜が明け、そのまま推理が始まる",
+  "name": "持ち時間: 辻馬車で往復を続けると、毎時の鐘が鳴り、夜が明けてそのまま推理が始まる",
   "seed": 1,
   "steps": [
     {
@@ -7,8 +7,8 @@
     },
     {
       "walkTo": {
-        "x": 2,
-        "y": 8
+        "x": 3,
+        "y": 11
       }
     },
     {
@@ -19,6 +19,16 @@
     },
     {
       "advance": "all"
+    },
+    {
+      "expect": {
+        "flags": {
+          "bell-0": true
+        },
+        "vars": {
+          "remain": 280
+        }
+      }
     },
     {
       "face": "left"
@@ -151,7 +161,11 @@
         "vars": {
           "remain": 0
         },
-        "scene": "custom"
+        "scene": "custom",
+        "flags": {
+          "bell-4": true,
+          "gathered": true
+        }
       }
     }
   ]

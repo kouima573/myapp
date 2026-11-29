@@ -131,6 +131,8 @@ export interface Engine {
   readonly content: GameContent;
   readonly systems: readonly GameSystem[];
   newGame(seed?: number, meta?: MetaState): GameState;
+  /** newGame plus the cues of the opening up to its first stop (a fade to black, a sound): play them when the game begins. */
+  newGameWithCues(seed?: number, meta?: MetaState): { state: GameState; cues: Cue[] };
   /** Whether the current game-over screen can retry the last battle in this engine instance. */
   canRetryBattle(state: GameState): boolean;
   /** Forget the in-memory retry snapshot, such as when replacing state with a loaded save. */
@@ -2514,14 +2516,15 @@ export function createEngine(content: GameContent, systems: readonly GameSystem[
     return [...choose, ...content.project.player.traits.map(trait => ({ type: "grantTrait", trait }) as Effect), ...content.project.intro];
   };
 
-  function newGame(seed = DEFAULT_SEED, meta?: MetaState): GameState {
+  function newGameWithCues(seed = DEFAULT_SEED, meta?: MetaState): { state: GameState; cues: Cue[] } {
     retrySnapshot = null;
     const c: Ctx = { log: [], cues: [] };
     let state = runQueue(c, enqueue(freshState(seed, meta), introEffects()));
     state = updateRegions(c, state, false);
     state = runQueue(c, state);
-    return runAuto(c, runEntityAutos(c, state));
+    return { state: runAuto(c, runEntityAutos(c, state)), cues: c.cues };
   }
+  function newGame(seed = DEFAULT_SEED, meta?: MetaState): GameState { return newGameWithCues(seed, meta).state; }
 
   function canRetryBattle(state: GameState): boolean {
     return state.scene.kind === "gameover" && content.project.gameOver?.retry !== false && retrySnapshot !== null;
@@ -2722,6 +2725,7 @@ export function createEngine(content: GameContent, systems: readonly GameSystem[
     content,
     systems: sorted,
     newGame,
+    newGameWithCues,
     canRetryBattle,
     clearBattleRetrySnapshot,
     metaOf,

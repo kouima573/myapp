@@ -261,7 +261,10 @@ export function mountGame(host: HTMLElement, options: MountOptions): GameHandle 
     return def?.realtime ? def : null;
   };
 
-  let state: GameState = options.initialState ?? engine.newGame(options.seed, options.useMeta === false ? undefined : (() => { try { const raw = (options.storage ?? browserStorage()).read(`rpg-meta:${content.project.id}`); return raw ? JSON.parse(raw) : undefined; } catch { return undefined; } })());
+  const opening = options.initialState ? null : engine.newGameWithCues(options.seed, options.useMeta === false ? undefined : (() => { try { const raw = (options.storage ?? browserStorage()).read(`rpg-meta:${content.project.id}`); return raw ? JSON.parse(raw) : undefined; } catch { return undefined; } })());
+  let state: GameState = options.initialState ?? opening!.state;
+  /** The opening's first cues (fade to black, sounds) wait until the game actually begins (after the title screen). */
+  let startCues: StepResult["cues"] = opening?.cues ?? [];
   const animator = new GridMovementAnimator({ x: state.player.x, y: state.player.y });
   let renderPos: Point = { x: state.player.x, y: state.player.y };
   let walkFrame = 0;
@@ -277,6 +280,8 @@ export function mountGame(host: HTMLElement, options: MountOptions): GameHandle 
   /** Damage numbers shown over the battle (070). */
   const POPUP_MS = 900;
   let popups: Array<{ text: string; target: "enemy" | "player"; at: number; n: number; tone?: "weak" | "resist" | "immune" | "guard" }> = [];
+  /** Games without enemies (mysteries, novels) hide the battle settings in the menu. */
+  const hasFights = content.database.enemies.length > 0;
   /** True while the title screen (and its load / credits views) is shown: they stay on top of the opening scene. */
   let atTitle = false;
   if (options.titleScreen && content.project.titleScreen.enabled && !options.initialState) { menuOpen = true; menuView = "title"; atTitle = true; }
@@ -1003,7 +1008,7 @@ export function mountGame(host: HTMLElement, options: MountOptions): GameHandle 
       }
       if (go.retry) box.appendChild(navButton("拠点から再開する", () => dispatch({ type: "advance" })));
       box.appendChild(navButton("不具合報告用の状態をコピー", copyDiagnosticState));
-      box.appendChild(navButton("タイトルへ", () => askConfirm("タイトルに戻りますか？", () => { setState(engine.newGame(options.seed)); if (content.project.titleScreen.enabled) { menuOpen = true; menuView = "title"; atTitle = true; } renderUI(); })));
+      box.appendChild(navButton("タイトルへ", () => askConfirm("タイトルに戻りますか？", () => { beginNewGame(); if (content.project.titleScreen.enabled) { menuOpen = true; menuView = "title"; atTitle = true; } else playStartCues(); renderUI(); })));
       windowLayer.appendChild(box);
     }
     else if (scene.kind === "ending") {
@@ -1331,7 +1336,7 @@ export function mountGame(host: HTMLElement, options: MountOptions): GameHandle 
     const list = el("div", "rpg-title-menu");
     const hasSave = SLOTS.some(slot => readSlot(slot));
     list.append(
-      navButton("はじめから", () => { atTitle = false; menuOpen = false; menuView = "main"; selection = 0; renderUI(); }),
+      navButton("はじめから", () => { atTitle = false; menuOpen = false; menuView = "main"; selection = 0; playStartCues(); renderUI(); }),
       navButton("つづきから", () => { slotReturn = "title"; menuView = "load"; selection = 0; renderUI(); }, { disabled: !hasSave }),
       ...(content.project.feedback ? [navButton(content.project.feedback.label, openFeedbackPage, { hint: "フィードバックページを新しいタブで開く" })] : []),
       navButton("クレジット", () => { creditsOpen = true; selection = 0; renderUI(); }),
@@ -1678,12 +1683,12 @@ export function mountGame(host: HTMLElement, options: MountOptions): GameHandle 
       navButton(`会話オート: ${uiPrefs.autoAdvance ? "あり" : "なし"}`, () => { uiPrefs.autoAdvance = !uiPrefs.autoAdvance; savePrefs(audio.settings); }, { hint: "会話中にS長押しで読み飛ばし" }),
       navButton(`文字サイズ: ${uiPrefs.largeText ? "大" : "標準"}`, () => { uiPrefs.largeText = !uiPrefs.largeText; savePrefs(audio.settings); }),
       navButton(`動きの軽減: ${uiPrefs.reducedMotion ? "あり" : "なし"}`, () => { uiPrefs.reducedMotion = !uiPrefs.reducedMotion; savePrefs(audio.settings); }),
-      navButton(`色覚補助: ${uiPrefs.colorAssist ? "あり" : "なし"}`, () => { uiPrefs.colorAssist = !uiPrefs.colorAssist; savePrefs(audio.settings); }, { hint: "HPゲージに模様を追加" }),
+      ...(hasFights ? [navButton(`色覚補助: ${uiPrefs.colorAssist ? "あり" : "なし"}`, () => { uiPrefs.colorAssist = !uiPrefs.colorAssist; savePrefs(audio.settings); }, { hint: "HPゲージに模様を追加" })] : []),
       navButton(`操作説明: ${uiPrefs.showControls ? "表示" : "非表示"}`, () => { uiPrefs.showControls = !uiPrefs.showControls; savePrefs(audio.settings); }),
       ...(Object.keys(content.project.quests).length ? [navButton(`現在の目標: ${uiPrefs.showObjective ? "表示" : "非表示"}`, () => { uiPrefs.showObjective = !uiPrefs.showObjective; savePrefs(audio.settings); }, { hint: "進行中の依頼の次の目標を画面に表示" })] : []),
       navButton(`クリック移動: ${uiPrefs.clickMove ? "あり" : "なし"}`, () => { uiPrefs.clickMove = !uiPrefs.clickMove; savePrefs(audio.settings); }, { hint: "マップをクリックして歩く" }),
       navButton(`画面揺れ: ${uiPrefs.shake ? "あり" : "なし"}`, () => { uiPrefs.shake = !uiPrefs.shake; savePrefs(audio.settings); }),
-      navButton(`戦闘: ${uiPrefs.battleSpeed === "fast" ? "はやい" : "ふつう"}`, () => { uiPrefs.battleSpeed = uiPrefs.battleSpeed === "fast" ? "normal" : "fast"; savePrefs(audio.settings); }),
+      ...(hasFights ? [navButton(`戦闘: ${uiPrefs.battleSpeed === "fast" ? "はやい" : "ふつう"}`, () => { uiPrefs.battleSpeed = uiPrefs.battleSpeed === "fast" ? "normal" : "fast"; savePrefs(audio.settings); })] : []),
       ...(content.project.audio.textSound ? [navButton(`文字の音: ${uiPrefs.textSound ? "あり" : "なし"}`, () => { uiPrefs.textSound = !uiPrefs.textSound; savePrefs(audio.settings); })] : []),
       ...(content.project.minimap?.enabled ? [navButton(`ミニマップ: ${uiPrefs.minimap ? "表示" : "隠す"}［N］`, () => { uiPrefs.minimap = !uiPrefs.minimap; savePrefs(audio.settings); })] : []),
       navButton("会話履歴", () => { backlogOpen = true; selection = 0; renderUI(); }),
@@ -1773,12 +1778,22 @@ export function mountGame(host: HTMLElement, options: MountOptions): GameHandle 
     const result = readSave(parsed, content);
     if (!result.ok) { showToast(`${result.reason}。新しく始めることができます。`, 4000); return; }
     engine.clearBattleRetrySnapshot();
-    menuOpen = false; menuView = "main"; atTitle = false;
+    menuOpen = false; menuView = "main"; atTitle = false; startCues = [];
     setState(result.save.state);
     if (result.notes.length) console.info("[セーブ互換]", result.notes.join(" / "));
     showToast(result.migrated ? "旧形式のセーブを変換して読み込みました。" : result.notes.length ? `${from}からロードしました（今の版に合わせて調整しました）。` : `${from}からロードしました。`);
   }
 
+  function beginNewGame() {
+    const fresh = engine.newGameWithCues(options.seed);
+    setState(fresh.state);
+    startCues = fresh.cues;
+  }
+  function playStartCues() {
+    if (!startCues.length) return;
+    const cues = startCues; startCues = [];
+    apply({ state, log: [], cues });
+  }
   function setState(next: GameState) {
     state = next;
     clickRoute = []; clickInteract = false;
@@ -2049,13 +2064,14 @@ export function mountGame(host: HTMLElement, options: MountOptions): GameHandle 
   renderUI();
   void hydrateSlots();
   raf = requestAnimationFrame(frame);
+  if (!atTitle) playStartCues();
 
   return {
     engine,
     getState: () => state,
     setState,
     dispatch,
-    restart() { menuOpen = false; setState(engine.newGame(options.seed)); },
+    restart() { menuOpen = false; beginNewGame(); playStartCues(); },
     focus() { root.focus({ preventScroll: true }); },
     destroy() {
       destroyed = true;
