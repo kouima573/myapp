@@ -5,6 +5,7 @@ import { Field, TextInput } from "./Inspector";
 import { ConditionEditor, EffectListEditor } from "./forms";
 import type { ProjectStore } from "../lib/useProject";
 import AskAiBox from "./AskAiBox";
+import PanelIntro from "./PanelIntro";
 
 /**
  * スキルボードの編集 (v2.3): boards on a hex grid. Click a dashed slot next to a panel to add one there;
@@ -56,7 +57,8 @@ export default function SkillBoardPanel({ store, content }: { store: ProjectStor
 
   return <div className="panel-page skill-editor">
     <h2><Hexagon size={18} /> スキルボード</h2>
-    <p className="muted">六角形のパネルを、覚えたパネルの隣から開いていく育成。点線の六角形をクリックするとそこにパネルを足せます。ポイントはレベルアップごとに <code>project.json › leveling.skillPoints</code> だけ入ります（今は {content.project.leveling?.skillPoints ?? 0}）。</p>
+    <PanelIntro>六角形のパネルを、覚えたパネルの隣から開いていく育成。点線の六角形をクリックするとそこにパネルを足せます。ポイントはレベルアップごとに、成長の設定（<code>project.json › leveling.skillPoints</code>）の数だけ入ります。</PanelIntro>
+    <p className="small">レベルアップでもらえるポイント: <b>{content.project.leveling?.skillPoints ?? 0}</b>{!(content.project.leveling?.skillPoints) && <span className="text-amber">（0 のままだと覚えられません。下の「AIで作る」や成長の設定で決めます）</span>}</p>
     <AskAiBox store={store} focus="skillboards" />
     <div className="row">
       {boards.map(b => <button key={b.id} className={`chip ${b.id === board?.id ? "is-on" : ""}`} onClick={() => { setBoardId(b.id); setNodeId(null); }}>{b.name}（{b.owner === "hero" ? "主人公" : content.database.companions.find(c => c.id === b.owner)?.name ?? b.owner}）</button>)}

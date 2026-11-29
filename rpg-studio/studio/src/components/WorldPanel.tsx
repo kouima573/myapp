@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { Globe2 } from "lucide-react";
 import type { GameContent } from "@rpg/schema";
 import { unreachableMaps, worldGraph } from "../lib/world";
+import PanelIntro from "./PanelIntro";
 
 const W = 170, H = 64, GX = 90, GY = 70;
 
@@ -15,7 +16,7 @@ export default function WorldPanel({ content, onOpenMap }: { content: GameConten
   const twoWay = new Set(edges.map(e => `${e.from}>${e.to}`));
   return <div className="panel-page world-panel">
     <h2><Globe2 size={18} /> ワールド全体図</h2>
-    <p className="muted">マップどうしのつながり。実線＝出入口（portals）、点線＝イベント・会話・仕掛けの「移動」効果。四角をクリックするとそのマップを開きます。</p>
+    <PanelIntro>マップどうしのつながり。実線＝出入口（portals）、点線＝イベント・会話・仕掛けの「移動」効果。四角をクリックするとそのマップを開きます。</PanelIntro>
     {lonely.length > 0 && <p className="badge warn">開始マップから行けないマップ: {lonely.map(id => nodes.find(n => n.id === id)?.title ?? id).join("・")}（ルールやスクリプトで移動する場合は問題ありません）</p>}
     <div className="world-scroll">
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label="マップのつながり">

@@ -64,6 +64,16 @@ const SECTIONS: Array<{ id: Section; label: string; icon: typeof MapIcon }> = [
   { id: "help", label: "ヘルプ・完成チェック", icon: LifeBuoy },
 ];
 
+/** 絵と音: five screens shown as one entry in the sidebar, with tabs on top. */
+const ART_TABS: Array<{ id: Section; label: string }> = [
+  { id: "assets", label: "このゲームの素材" }, { id: "character", label: "キャラ・敵・タイルを作る" }, { id: "pixel", label: "ドット絵" }, { id: "song", label: "音楽" }, { id: "library", label: "素材ライブラリ" },
+];
+const ART_SECTIONS = new Set<string>(ART_TABS.map(t => t.id));
+/** かんたん表示: the screens a first game needs. The rest stay reachable from 画面さがし and「すべての画面を表示」. */
+const SIMPLE_SECTIONS = new Set<string>(["tutorial", "idea", "chat", "help", "map", "story", "database", "play", "projects", ...ART_SECTIONS]);
+const NAV_MODE_KEY = "rpg-studio:nav-mode";
+type NavItem = { id: Section; label: string; icon: typeof MapIcon };
+
 /** For the editor: the last valid project, with any map/tileset that parses on its own swapped in, so painting stays live even while another file has an error. */
 function editorContent(texts: Record<string, string>, base: GameContent | null): GameContent | null {
   if (!base) return null;
@@ -159,11 +169,26 @@ export default function App({ source }: { source: ProjectSource }) {
   }, [isExperience, source.kind]);
   const [navQuery, setNavQuery] = useState("");
   const navHits = useMemo(() => searchNav(navQuery, visibleSections), [navQuery, visibleSections]);
+  const [navMode, setNavMode] = useState<"simple" | "all">(() => { try { return localStorage.getItem(NAV_MODE_KEY) === "all" ? "all" : "simple"; } catch { return "simple"; } });
+  const changeNavMode = (mode: "simple" | "all") => { setNavMode(mode); try { localStorage.setItem(NAV_MODE_KEY, mode); } catch { /* optional */ } };
+  const [lastArt, setLastArt] = useState<Section>("assets");
+  useEffect(() => { if (ART_SECTIONS.has(section)) setLastArt(section); }, [section]);
+  const hiddenCount = useMemo(() => visibleSections.filter(s => !SIMPLE_SECTIONS.has(s.id)).length, [visibleSections]);
   const navGroups = useMemo(() => {
-    const groups = SECTION_GROUPS.map(g => ({ label: g.label, items: g.ids.map(id => visibleSections.find(s => s.id === id)).filter((s): s is (typeof visibleSections)[number] => Boolean(s)) }));
-    const rest = visibleSections.filter(s => !SECTION_GROUPS.some(g => g.ids.includes(s.id)));
+    // simple: only the first-game screens (plus the one open now); the five art screens become one entry「絵と音」
+    const shown = visibleSections.filter(s => navMode === "all" || isExperience || SIMPLE_SECTIONS.has(s.id) || s.id === section);
+    const collapse = (items: NavItem[]): NavItem[] => {
+      const out: NavItem[] = [];
+      for (const s of items) {
+        if (!ART_SECTIONS.has(s.id)) { out.push(s); continue; }
+        if (!out.some(x => x.id === "assets" && x.label === "絵と音")) out.push({ id: "assets", label: "絵と音", icon: Palette });
+      }
+      return out;
+    };
+    const groups = SECTION_GROUPS.map(g => ({ label: g.label, items: collapse(g.ids.map(id => shown.find(s => s.id === id)).filter((s): s is NavItem => Boolean(s))) }));
+    const rest = shown.filter(s => !SECTION_GROUPS.some(g => g.ids.includes(s.id)));
     return [...groups, { label: "その他", items: rest }].filter(g => g.items.length);
-  }, [visibleSections]);
+  }, [visibleSections, navMode, section, isExperience]);
   const activeMapId = mapId && editContent?.maps[mapId] ? mapId : editContent?.project.start.mapId ?? null;
 
   const assetKey = playContent ? JSON.stringify(playContent.assets) : "";
@@ -244,11 +269,18 @@ export default function App({ source }: { source: ProjectSource }) {
       </div> : <div className="section-tabs" role="tablist">
         {navGroups.map(g => <div key={g.label} className="nav-group">
           <div className="side-heading">{g.label}</div>
-          {g.items.map(s => <button key={s.id} role="tab" aria-selected={section === s.id} className={`section-tab ${section === s.id ? "is-active" : ""}`} onClick={() => setSection(s.id)}>
-            <s.icon size={16} /><span>{s.label}</span>
-            {s.id === "checks" && errors > 0 && <span className="count error">{errors}</span>}
-          </button>)}
+          {g.items.map(s => {
+            const art = s.label === "絵と音";
+            const active = art ? ART_SECTIONS.has(section) : section === s.id;
+            return <button key={art ? "art" : s.id} role="tab" aria-selected={active} className={`section-tab ${active ? "is-active" : ""}`} onClick={() => setSection(art ? lastArt : s.id)} title={art ? "このゲームの素材・キャラや敵を作る・ドット絵・音楽・素材ライブラリ" : undefined}>
+              <s.icon size={16} /><span>{s.label}</span>
+              {s.id === "checks" && errors > 0 && <span className="count error">{errors}</span>}
+            </button>;
+          })}
         </div>)}
+        {!isExperience && hiddenCount > 0 && <button className="nav-mode" onClick={() => changeNavMode(navMode === "simple" ? "all" : "simple")} title={navMode === "simple" ? "ルール・スキルボード・スクリプト・検証・保存履歴なども並べます" : "はじめのゲーム作りに使う画面だけにします（ほかの画面も「画面さがし」で開けます）"}>
+          {navMode === "simple" ? `すべての画面を表示（ほか${hiddenCount}）` : "かんたん表示にする"}
+        </button>}
       </div>}
       {editContent && (section === "map" || section === "play") && <div className="map-list">
         <div className="side-heading">マップ</div>
@@ -268,6 +300,9 @@ export default function App({ source }: { source: ProjectSource }) {
     </nav>
 
     <section className="workspace">
+      {ART_SECTIONS.has(section) && <div className="sub-tabs" role="tablist" aria-label="絵と音">
+        {ART_TABS.filter(t => visibleSections.some(s => s.id === t.id)).map(t => <button key={t.id} role="tab" aria-selected={section === t.id} className={`sub-tab ${section === t.id ? "is-active" : ""}`} onClick={() => setSection(t.id)}>{t.label}</button>)}
+      </div>}
       <ScreenGuide key={section} section={section} onGo={s => setSection(s as Section)} />
       {section === "idea" && <IdeaPanel store={store} content={playContent} onGo={s => setSection(s as Section)} />}
       {section === "experience" && isExperience && <ExperiencePanel store={store} source={source} />}

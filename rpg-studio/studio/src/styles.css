@@ -839,3 +839,19 @@ button:where(.primary:not(.button)) { background: #5d4a25; border-color: #a1803f
 :root[data-theme="light"] .button.primary:hover:not(:disabled), :root[data-theme="light"] button:where(.primary:not(.button)):hover:not(:disabled) { background: #ecd29b; }
 :root[data-theme="contrast"] button:where(.primary:not(.button)) { background: #000; border: 2px solid #ffd23f; color: #ffd23f; }
 button:focus-visible { outline: 2px solid var(--amber-bright); outline-offset: 2px; }
+
+/* かんたん表示の切り替え（サイドバーの画面の並びの最後） */
+.nav-mode { margin: 8px 6px 0; padding: 6px 10px; border: 1px dashed var(--line); border-radius: 6px; background: transparent; color: var(--muted); font-size: 12px; text-align: left; }
+.nav-mode:hover { color: var(--text); border-style: solid; }
+/* 絵と音: 5つの画面を上のタブで切り替える */
+.sub-tabs { display: flex; gap: 4px; padding: 8px 14px 0; border-bottom: 1px solid var(--line); overflow-x: auto; flex: 0 0 auto; }
+.sub-tab { flex: 0 0 auto; padding: 7px 12px; border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; background: transparent; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.sub-tab:hover { color: var(--text); }
+.sub-tab.is-active { color: var(--amber-bright); background: var(--surface); border-color: var(--line); margin-bottom: -1px; font-weight: 700; }
+@media (max-width: 900px) { .nav-mode { flex: 0 0 auto; margin: 0; white-space: nowrap; } }
+/* 見出しの下の説明: 1行だけ見せる */
+.panel-intro { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.panel-intro p { margin: 0; flex: 1; min-width: 0; }
+.panel-intro:not(.is-open) p { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.panel-intro .link-button { flex: 0 0 auto; white-space: nowrap; font-size: 12px; }
+.panel-intro.is-open { flex-direction: column; align-items: flex-start; }

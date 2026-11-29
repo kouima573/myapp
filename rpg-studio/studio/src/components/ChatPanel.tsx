@@ -8,6 +8,7 @@ import { checkProposal, takeProposal, type CheckedProposal } from "../lib/propos
 import type { ProjectStore } from "../lib/useProject";
 import AskAiBox from "./AskAiBox";
 import ProposalResult from "./ProposalResult";
+import PanelIntro from "./PanelIntro";
 
 /**
  * チャットで作る: ChatGPT などファイルを触れないAIと作るための画面。
@@ -58,9 +59,9 @@ export default function ChatPanel({ store }: { store: ProjectStore }) {
 
   return <div className="panel-page chat-panel">
     <h2><MessagesSquare size={18} /> チャットで作る（ChatGPT など）</h2>
-    <p className="muted">ファイルを触れないチャットのAIと作るための画面です。工房がAIの代わりに「必要なデータを集めて渡す」「返事を検証・自動テストする」「直してほしい点を文章にする」を行います。
+    <PanelIntro>ファイルを触れないチャットのAIと作るための画面です。工房がAIの代わりに「必要なデータを集めて渡す」「返事を検証・自動テストする」「直してほしい点を文章にする」を行います。
       <br />制作の現在地も進め方も自由です。作業の順序・粒度・AIとのやり取り方の希望に合わせ、方法を混ぜたり途中で変えたりできます。依頼文コピーはカードあり・なしを選べます。変更案をこの画面へ取り込む場合は <code>rpg-change</code> 形式が必要ですが、カードIDはなくても構いません。
-      <br />目安: <b>短編（〜30分）はチャットで作れます</b>。<b>長編や独自の遊び方・コードが必要な作品は、CodexやClaude Code</b> のようにファイルを直接扱えるAIを使ってください。この画面は定型データの変更用です。表せない発想を既存のRPG要素に置き換えず、プロジェクトZIPをローカルで開いて拡張してください。台本・仕様書などを使うか、どの形式で作るかは自由です。</p>
+      <br />目安: <b>短編（〜30分）はチャットで作れます</b>。<b>長編や独自の遊び方・コードが必要な作品は、CodexやClaude Code</b> のようにファイルを直接扱えるAIを使ってください。この画面は定型データの変更用です。表せない発想を既存のRPG要素に置き換えず、プロジェクトZIPをローカルで開いて拡張してください。台本・仕様書などを使うか、どの形式で作るかは自由です。</PanelIntro>
 
     <section>
       <h3>画面ごとに頼む（スキルボード・ルール・敵・アイテム・会話・マップ・全体設定）</h3>

@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Replace, Search } from "lucide-react";
 import { replaceTexts, searchTexts } from "../../../packages/cli/src/search";
 import type { ProjectStore } from "../lib/useProject";
+import PanelIntro from "./PanelIntro";
 
 /** Project-wide search & replace in the data's text (roadmap 175). Keys and IDs are never changed (IDs: rpg rename). */
 export default function SearchPanel({ store, onOpenFile }: { store: ProjectStore; onOpenFile: (file: string) => void }) {
@@ -21,7 +22,7 @@ export default function SearchPanel({ store, onOpenFile }: { store: ProjectStore
   };
   return <div className="panel-page search-panel">
     <h2><Search size={18} /> 検索・置換</h2>
-    <p className="muted">会話・イベント・名前・説明など、データの文章をまとめて探して置き換えます。IDやキーは変えません（IDの変更は <code>pnpm rpg rename</code>）。AIからは <code>pnpm rpg find</code> で同じことができます。</p>
+    <PanelIntro>会話・イベント・名前・説明など、データの文章をまとめて探して置き換えます。IDやキーは変えません（IDの変更は <code>pnpm rpg rename</code>）。AIからは <code>pnpm rpg find</code> で同じことができます。</PanelIntro>
     <div className="row">
       <input type="search" placeholder="探す文字" value={query} onChange={e => setQuery(e.target.value)} aria-label="探す文字" style={{ minWidth: 220 }} />
       <label className="check small"><input type="checkbox" checked={caseSensitive} onChange={e => setCase(e.target.checked)} /> 大文字・小文字を区別</label>

@@ -8,6 +8,7 @@ import BackgroundMakerSection from "./BackgroundMakerSection";
 import HeroSamplesSection from "./HeroSamplesSection";
 import AiTidySection from "./AiTidySection";
 import type { ProjectStore } from "../lib/useProject";
+import PanelIntro from "./PanelIntro";
 
 type Tab = "heroes" | "character" | "monster" | "tiles" | "background" | "ai";
 const TABS: Array<{ id: Tab; label: string }> = [
@@ -20,7 +21,7 @@ export default function AssetMakerPanel({ store, content }: { store: ProjectStor
   const [tab, setTab] = useState<Tab>("heroes");
   return <div className="panel-page asset-maker">
     <h2><Wand2 size={18} /> 素材作り</h2>
-    <p className="muted">画風ごとの主人公の見本を入れる・部品や色を選んでキャラクター・敵・タイル・戦闘背景を作る・ChatGPT などで作った絵を整えて取り込む、ができます。部品を選んで作った絵は内蔵ジェネレーター製なので、売るのも素材として配るのも自由です。AIで作った絵は、使ったサービスの規約に従います。</p>
+    <PanelIntro>画風ごとの主人公の見本を入れる・部品や色を選んでキャラクター・敵・タイル・戦闘背景を作る・ChatGPT などで作った絵を整えて取り込む、ができます。部品を選んで作った絵は内蔵ジェネレーター製なので、売るのも素材として配るのも自由です。AIで作った絵は、使ったサービスの規約に従います。</PanelIntro>
     <div className="chips" role="tablist">{TABS.map(t => <button key={t.id} role="tab" aria-selected={tab === t.id} className={`chip ${tab === t.id ? "is-on" : ""}`} onClick={() => setTab(t.id)}>{t.label}</button>)}</div>
     {tab === "heroes" && <HeroSamplesSection store={store} content={content} />}
     {tab === "ai" && <AiTidySection store={store} content={content} />}

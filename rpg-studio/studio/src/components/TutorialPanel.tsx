@@ -3,6 +3,7 @@ import { CheckCircle2, Circle, GraduationCap, RotateCcw } from "lucide-react";
 import type { GameContent } from "@rpg/schema";
 import type { ProjectStore } from "../lib/useProject";
 import { ideaIsEmpty, parseIdea } from "../../../packages/cli/src/ideaNote";
+import PanelIntro from "./PanelIntro";
 
 /**
  * はじめての5分 (roadmap 004): a short guided quest through the studio, starting from the idea. Each step checks the
@@ -35,7 +36,7 @@ export default function TutorialPanel({ store, content, onGo }: { store: Project
   const done = steps.filter(s => s.done).length;
   return <div className="panel-page tutorial-panel">
     <h2><GraduationCap size={18} /> はじめての5分</h2>
-    <p className="muted">発想から、遊べる1場面までを6つの手順で。やると自動でチェックが付きます。順番どおりでなくても、飛ばしても大丈夫です。</p>
+    <PanelIntro>発想から、遊べる1場面までを6つの手順で。やると自動でチェックが付きます。順番どおりでなくても、飛ばしても大丈夫です。</PanelIntro>
     <div className="tutorial-progress"><div style={{ width: `${(done / steps.length) * 100}%` }} /></div>
     <p>{done === steps.length ? "🎉 全部できました！ あとは発想のままに、部品を足していきましょう。" : `${done} / ${steps.length}`}</p>
     <ol className="tutorial-steps">

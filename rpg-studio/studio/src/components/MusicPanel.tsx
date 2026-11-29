@@ -9,6 +9,7 @@ import { musicPlaces, setMusicAt } from "../lib/musicPlaces";
 import { assetUsage } from "@rpg/schema";
 import type { ProjectStore } from "../lib/useProject";
 import SongPanel from "./SongPanel";
+import PanelIntro from "./PanelIntro";
 
 type Way = "compose" | "ai" | "sites" | "import" | "score";
 const WAYS: Array<{ id: Way; label: string; hint: string }> = [
@@ -75,7 +76,7 @@ export default function MusicPanel({ store, content }: { store: ProjectStore; co
 
   return <div className="panel-page music-panel">
     <h2><Music size={18} /> 音楽（BGM・効果音）</h2>
-    <p className="muted">ゲームの曲は、作る・AIで作る・素材サイトで探す・自分のファイルを入れる、のどれでも大丈夫です。迷ったら「おまかせ作曲」で場面を選んでください。</p>
+    <PanelIntro>ゲームの曲は、作る・AIで作る・素材サイトで探す・自分のファイルを入れる、のどれでも大丈夫です。迷ったら「おまかせ作曲」で場面を選んでください。</PanelIntro>
 
     <section className="card wide">
       <header><h3>このゲームの曲</h3><span className="muted small">{music.length}曲</span></header>

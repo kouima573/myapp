@@ -8,6 +8,7 @@ import { blankProject } from "../lib/blank";
 import { blankExperience } from "../lib/blankExperience";
 import { sampleProjectTexts, type PreviewSource } from "../lib/source";
 import type { ProjectStore } from "../lib/useProject";
+import PanelIntro from "./PanelIntro";
 
 type PlatformId = "itch" | "plicy" | "pages" | "booth" | "freem" | "unityroom";
 type Platform = { id: PlatformId; name: string; status: string; tone: "ready" | "check" | "other"; url: string; source: string; summary: string; steps: string[] };
@@ -162,7 +163,7 @@ export default function BrowserPanel({ store, source }: { store: ProjectStore; s
   const current = source.project;
   return <div className="panel-page browser-panel">
     <h2><HardDrive size={18} /> 作品の一覧・取り込み・公開（ブラウザ版）</h2>
-    <p className="muted">作ったゲームは<b>このブラウザの中</b>に自動で保存されます（別のブラウザやPCには引き継がれません）。大事なものはときどき「ZIPに書き出す」で手元に残してください。ChatGPT などと作るときは「チャットで作る」画面を使います。</p>
+    <PanelIntro>作ったゲームは<b>このブラウザの中</b>に自動で保存されます（別のブラウザやPCには引き継がれません）。大事なものはときどき「ZIPに書き出す」で手元に残してください。ChatGPT などと作るときは「チャットで作る」画面を使います。</PanelIntro>
     <nav className="browser-toc small" aria-label="この画面の中">
       {([["bp-import", "作ったゲームを取り込む"], ["bp-current", "いま開いている作品"], ["bp-list", "保存している作品"], ["bp-new", "新しく始める"], ["bp-publish", "公開準備"]] as const).map(([id, label]) =>
         <button key={id} className="link-button" onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" })}>{label}</button>)}
