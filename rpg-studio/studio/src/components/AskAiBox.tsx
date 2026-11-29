@@ -68,7 +68,7 @@ export default function AskAiBox({ store, focus: initial, mapId, choose = false,
     <div className="ask-ai-step">
       <b className="small">2. AIの返事を貼る</b>
       <textarea className="chat-answer" rows={5} value={answer} placeholder="AIの返事をまるごと貼り付けてください（```rpg-change のブロックを工房が探します）" onChange={e => { setAnswer(e.target.value); setChecked(null); }} aria-label="AIの返事" />
-      <div className="row"><button disabled={!answer.trim()} onClick={check}>確かめる（検証と自動テスト）</button></div>
+      <div className="row"><button className="primary" disabled={!answer.trim()} onClick={check}>確かめる（検証と自動テスト）</button></div>
       {checked && <ProposalResult key={answer} store={store} checked={checked} onTake={take} copy={(k, t) => void copy(k, t)} copied={copied} />}
     </div>
   </section>;

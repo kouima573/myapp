@@ -827,3 +827,15 @@ textarea.board { font: 13px/1.25 ui-monospace, monospace; letter-spacing: .15em;
 .diag-list.friendly .diag-actions { display: flex; gap: 10px; white-space: nowrap; }
 @media (max-width: 700px) { .diag-list.friendly li { grid-template-columns: auto minmax(0, 1fr); } .diag-list.friendly .diag-actions { grid-column: 2; } }
 .project-dock-note.is-overdue { color: var(--warn-text); display: flex; gap: 4px; align-items: center; }
+
+/* ボタンの見た目を揃える: class のない button も工房のボタンと同じに。主な操作（primary）は色と太字で目立たせる。
+   :where() で詳細度を上げないので、個別の見た目（.chip・.tool・.link-button など）はそのまま */
+button:where(:not([class])), button:where(.primary:not(.button)) { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 11px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); font-size: 12px; line-height: 1.4; text-align: center; max-width: 100%; }
+button:where(:not([class])):hover:not(:disabled) { background: var(--surface-3); border-color: var(--muted); }
+button:where(.primary:not(.button)) { background: #5d4a25; border-color: #a1803f; color: #fbe7bf; }
+.button.primary, button:where(.primary) { font-weight: 700; }
+.button.primary:hover:not(:disabled), button:where(.primary:not(.button)):hover:not(:disabled) { background: #6e5829; border-color: #c49a4c; }
+:root[data-theme="light"] button:where(.primary:not(.button)) { background: #f3dfb4; border-color: #a1803f; color: #4a3510; }
+:root[data-theme="light"] .button.primary:hover:not(:disabled), :root[data-theme="light"] button:where(.primary:not(.button)):hover:not(:disabled) { background: #ecd29b; }
+:root[data-theme="contrast"] button:where(.primary:not(.button)) { background: #000; border: 2px solid #ffd23f; color: #ffd23f; }
+button:focus-visible { outline: 2px solid var(--amber-bright); outline-offset: 2px; }

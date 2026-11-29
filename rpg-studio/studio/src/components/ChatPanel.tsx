@@ -103,7 +103,7 @@ export default function ChatPanel({ store }: { store: ProjectStore }) {
         </div>
         {!availableReferenceFiles.length && <p className="muted small">追加できる資料ファイルはありません。</p>}
       </details>
-      <div className="row"><button disabled={!directRequest.trim()} onClick={() => void copy("direct", directPack(store.texts, directRequest, selectedReferenceFiles))}><ClipboardCopy size={13} /> {copied === "direct" ? "コピーしました" : "直接依頼文をコピー"}</button><span className="muted small">参考資料 {selectedReferenceFiles.length}件</span></div>
+      <div className="row"><button className="primary" disabled={!directRequest.trim()} onClick={() => void copy("direct", directPack(store.texts, directRequest, selectedReferenceFiles))}><ClipboardCopy size={13} /> {copied === "direct" ? "コピーしました" : "直接依頼文をコピー"}</button><span className="muted small">参考資料 {selectedReferenceFiles.length}件</span></div>
       <details>
         <summary>作業カードを使いたい場合（任意）</summary>
         {error && <p className="error-text">{error}</p>}
@@ -147,7 +147,7 @@ export default function ChatPanel({ store }: { store: ProjectStore }) {
     <section>
       <h3>AIの返事を取り込む場合</h3>
       <textarea className="chat-answer" rows={8} value={answer} placeholder="AIの返事をまるごと貼り付けてください（```rpg-change のブロックを工房が探します）" onChange={e => { setAnswer(e.target.value); setChecked(null); }} />
-      <div className="row"><button disabled={!answer.trim()} onClick={check}>確かめる（検証と自動テスト）</button></div>
+      <div className="row"><button className="primary" disabled={!answer.trim()} onClick={check}>確かめる（検証と自動テスト）</button></div>
       {checked && <ProposalResult key={answer} store={store} checked={checked} onTake={take} copy={(k, t) => void copy(k, t)} copied={copied} />}
     </section>
   </div>;
