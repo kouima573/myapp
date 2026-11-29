@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, Braces, Plus, Trash2 } from "lucide-react";
 import { z } from "zod";
-import { ConditionSchema, EffectSchema, type Condition, type Effect, type GameContent, type MapTint } from "@rpg/schema";
+import { ConditionSchema, EffectSchema, type Condition, type Effect, type GameContent, type MapLight, type MapTint, type MapWeather } from "@rpg/schema";
 import { MODULES } from "../../../packages/modules/src/index";
 import { JsonField } from "./Inspector";
 
@@ -289,6 +289,57 @@ function TintWhen({ value, onChange, content }: { value: MapTint["when"]; onChan
   const [open, setOpen] = useState(false);
   if (said && !open) return <div className="small">{said} <button className="link-button" onClick={() => setOpen(true)}>条件を直す</button></div>;
   return <ConditionEditor value={value} onChange={onChange} content={content} />;
+}
+
+/**
+ * 明かりと闇・天気（マップ設定）: 暗くして、主人公の明かり（ランタン）と光るタイル（ランプ・暖炉）で照らす。雨・雪・霧を重ねる。
+ * 置く場所ごとの明かり（sources）や条件はデータ画面か「AIで作る」で。
+ */
+export function LightWeatherEditor({ light, weather, content, onLight, onWeather }: {
+  light: MapLight | undefined; weather: MapWeather[] | undefined;
+  onLight: (v: MapLight | undefined) => void; onWeather: (v: MapWeather[] | undefined) => void;
+} & Ctx) {
+  const on = Boolean(light);
+  const base: MapLight = light ?? { darkness: 0.7, color: "#05070c", markers: true, player: { radius: 3.5, flicker: true } };
+  const set = (patch: Partial<MapLight>) => onLight({ ...base, ...patch });
+  const tiles = Object.entries(base.tiles ?? {});
+  const [pick, setPick] = useState(content.tileset.tiles[0]?.code ?? "");
+  const kinds: Array<[MapWeather["kind"], string]> = [["rain", "雨"], ["snow", "雪"], ["fog", "霧"]];
+  const list = weather ?? [];
+  const setWeather = (kind: MapWeather["kind"], patch: Partial<MapWeather> | null) => {
+    const rest = list.filter(w => w.kind !== kind);
+    const cur = list.find(w => w.kind === kind) ?? { kind, intensity: 0.6, wind: 0.15 };
+    const next = patch === null ? rest : [...rest, { ...cur, ...patch }];
+    onWeather(next.length ? next : undefined);
+  };
+  return <div className="light-editor">
+    <label className="check"><input type="checkbox" checked={on} onChange={e => onLight(e.target.checked ? base : undefined)} /> 暗くする（明かりのある所だけ見える）</label>
+    {on && <>
+      <div className="field-row">
+        <label className="small">闇の濃さ <input type="range" min={0.1} max={1} step={0.05} value={base.darkness} onChange={e => set({ darkness: Number(e.target.value) })} /> {Math.round(base.darkness * 100)}%</label>
+        <label className="small">闇の色 <input type="color" value={base.color} onChange={e => set({ color: e.target.value })} /></label>
+      </div>
+      <div className="field-row">
+        <label className="small">主人公の明かり <input type="range" min={0} max={8} step={0.5} value={base.player?.radius ?? 0} onChange={e => { const r = Number(e.target.value); set({ player: r ? { radius: r, flicker: base.player?.flicker ?? true, ...(base.player?.color ? { color: base.player.color } : {}) } : undefined }); }} /> {base.player?.radius ? `${base.player.radius}マス` : "なし"}</label>
+        {base.player && <label className="small"><input type="checkbox" checked={base.player.flicker} onChange={e => set({ player: { ...base.player!, flicker: e.target.checked } })} /> ゆらぐ</label>}
+        {base.player && <label className="small">光の色 <input type="color" value={base.player.color ?? "#ffb44a"} onChange={e => set({ player: { ...base.player!, color: e.target.value } })} /></label>}
+      </div>
+      <div className="field-row">
+        <span className="small">光るタイル</span>
+        <select value={pick} onChange={e => setPick(e.target.value)} aria-label="光らせるタイル">{content.tileset.tiles.map(t => <option key={t.code} value={t.code}>{t.code} {t.name}</option>)}</select>
+        <button className="button tiny" onClick={() => pick && set({ tiles: { ...(base.tiles ?? {}), [pick]: { radius: 2.5, color: "#ffb44a", flicker: true } } })}>光らせる</button>
+      </div>
+      {tiles.length > 0 && <div className="chips">{tiles.map(([code, def]) => <span key={code} className="chip">{code} {content.tileset.tiles.find(t => t.code === code)?.name ?? ""}（{def.radius}マス）<button className="link-button" aria-label={`${code} を光らせない`} onClick={() => { const next = { ...(base.tiles ?? {}) }; delete next[code]; set({ tiles: Object.keys(next).length ? next : undefined }); }}>×</button></span>)}</div>}
+      <label className="check small"><input type="checkbox" checked={base.markers} onChange={e => set({ markers: e.target.checked })} /> 調べる所（光る印）は暗くても見せる</label>
+    </>}
+    <div className="field-row weather-row">
+      <span className="small">天気</span>
+      {kinds.map(([kind, label]) => { const w = list.find(x => x.kind === kind); return <span key={kind} className="weather-kind">
+        <label className="small"><input type="checkbox" checked={Boolean(w)} onChange={e => setWeather(kind, e.target.checked ? {} : null)} /> {label}</label>
+        {w && <input type="range" min={0.1} max={1} step={0.05} value={w.intensity} aria-label={`${label}の強さ`} onChange={e => setWeather(kind, { intensity: Number(e.target.value) })} />}
+      </span>; })}
+    </div>
+  </div>;
 }
 
 export function TintEditor({ value, onChange, content }: { value: MapTint[] | undefined; onChange: (v: MapTint[] | undefined) => void } & Ctx) {

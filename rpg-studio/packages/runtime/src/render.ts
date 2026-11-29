@@ -2,7 +2,7 @@
  * Canvas 2D renderer shared by the studio editor, the studio play-test and the static game build.
  * All drawing goes through here so the three views always look the same.
  */
-import type { AssetEntry, Direction, GameContent, GameMap, GameState, Interactable, Npc, TileDef } from "../../schema/src/formats";
+import type { AssetEntry, Direction, GameContent, GameMap, GameState, Interactable, MapLight, MapWeather, Npc, TileDef } from "../../schema/src/formats";
 import { evaluate } from "../../engine/src/conditions";
 import type { Point } from "./movement";
 
@@ -195,6 +195,9 @@ export function drawMap(ctx: CanvasRenderingContext2D, o: DrawMapOptions): { ori
   ctx.restore();
   // 霧・雲: drifting over everything (screen space, follows the camera a little).
   if (map.fog && !o.editor) tiled(ctx, images[map.fog.image], width, height, view.camera.x * TILE * 0.5 - (o.time / 1000) * map.fog.speedX, view.camera.y * TILE * 0.5 - (o.time / 1000) * map.fog.speedY, map.fog.opacity);
+  // 天気: rain / snow / fog particles (screen space, drifting with the camera).
+  const active = (when: Parameters<typeof evaluate>[0] | undefined) => !when || Boolean(state && evaluate(when, state));
+  if (!o.editor) for (const w of map.weather ?? []) if (active(w.when)) drawWeather(ctx, w, width, height, o.time, view.camera);
   // Time-of-day / atmosphere tints: conditions can read declared project variables or flags.
   const activeTints = o.editor ? [] : (map.tints ?? []).filter(tint => !tint.when || Boolean(state && evaluate(tint.when, state)));
   if (activeTints.length) {
@@ -206,8 +209,137 @@ export function drawMap(ctx: CanvasRenderingContext2D, o: DrawMapOptions): { ori
     }
     ctx.restore();
   }
+  // 明かりと闇: darkness with holes around the lantern, lamps and lit tiles (last, so lights cut through tints too).
+  if (map.light && !o.editor && active(map.light.when)) drawLighting(ctx, map, map.light, o, offsetX, offsetY, width, height, active);
   return { originX: offsetX, originY: offsetY };
 }
+
+/* ------------------------------------------------------------------ 天気 */
+
+/** A cheap repeatable pseudo-random number for particle i (0..1). */
+const hash = (i: number, salt: number) => { const v = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453; return v - Math.floor(v); };
+
+function drawWeather(ctx: CanvasRenderingContext2D, w: MapWeather, width: number, height: number, time: number, camera: Point) {
+  const t = time / 1000;
+  const camX = camera.x * TILE, camY = camera.y * TILE;
+  ctx.save();
+  if (w.kind === "rain") {
+    const count = Math.round(40 + w.intensity * 260);
+    const fall = 620 + w.intensity * 380, slant = w.wind * 0.45;
+    ctx.strokeStyle = `rgba(185, 205, 235, ${0.22 + w.intensity * 0.25})`;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let i = 0; i < count; i++) {
+      const speed = fall * (0.75 + hash(i, 3) * 0.5);
+      const len = 9 + hash(i, 4) * 10 + w.intensity * 6;
+      const x = ((hash(i, 1) * (width + 80) + t * speed * slant - camX * 0.9) % (width + 80) + width + 80) % (width + 80) - 40;
+      const y = ((hash(i, 2) * (height + 60) + t * speed - camY * 0.9) % (height + 60) + height + 60) % (height + 60) - 30;
+      ctx.moveTo(x, y); ctx.lineTo(x - slant * len, y - len);
+    }
+    ctx.stroke();
+    // splashes on the ground
+    ctx.fillStyle = `rgba(200, 215, 240, ${0.18 + w.intensity * 0.2})`;
+    const splashes = Math.round(w.intensity * 40);
+    for (let i = 0; i < splashes; i++) {
+      const phase = (t * 3 + hash(i, 7)) % 1;
+      const x = hash(i + Math.floor(t * 3 + hash(i, 7)), 8) * width, y = hash(i + Math.floor(t * 3 + hash(i, 7)), 9) * height;
+      ctx.globalAlpha = 1 - phase;
+      ctx.fillRect(x - phase * 3, y, 1 + phase * 6, 1);
+    }
+  } else if (w.kind === "snow") {
+    const count = Math.round(30 + w.intensity * 170);
+    ctx.fillStyle = "rgba(245, 248, 255, 0.85)";
+    for (let i = 0; i < count; i++) {
+      const speed = 22 + hash(i, 3) * 38 + w.intensity * 20;
+      const x = ((hash(i, 1) * width + t * speed * w.wind * 2 + Math.sin(t * (0.6 + hash(i, 5)) + i) * 12 - camX * 0.8) % width + width) % width;
+      const y = ((hash(i, 2) * height + t * speed - camY * 0.8) % height + height) % height;
+      const r = 0.8 + hash(i, 4) * 1.6;
+      ctx.globalAlpha = 0.5 + hash(i, 6) * 0.5;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    }
+  } else {
+    // fog: a light haze and a few large soft banks drifting sideways
+    ctx.fillStyle = `rgba(190, 200, 210, ${0.05 + w.intensity * 0.1})`;
+    ctx.fillRect(0, 0, width, height);
+    const banks = 5 + Math.round(w.intensity * 5);
+    for (let i = 0; i < banks; i++) {
+      const r = (0.35 + hash(i, 4) * 0.4) * Math.max(width, height);
+      const x = ((hash(i, 1) * (width + 2 * r) + t * (10 + hash(i, 3) * 14) * (w.wind >= 0 ? 1 : -1) - camX * 0.6) % (width + 2 * r) + width + 2 * r) % (width + 2 * r) - r;
+      const y = hash(i, 2) * height + Math.sin(t * 0.1 + i) * 20 - (camY * 0.6) % height;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      const a = (0.05 + w.intensity * 0.12) * (0.6 + hash(i, 5) * 0.4);
+      g.addColorStop(0, `rgba(205, 212, 220, ${a})`); g.addColorStop(1, "rgba(205, 212, 220, 0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+  }
+  ctx.restore();
+}
+
+/* ------------------------------------------------------------------ 明かりと闇 */
+
+let lightCanvas: HTMLCanvasElement | null = null;
+const tileLightCache = new WeakMap<GameMap, Array<{ x: number; y: number; code: string }>>();
+
+function drawLighting(ctx: CanvasRenderingContext2D, map: GameMap, light: MapLight, o: DrawMapOptions, offsetX: number, offsetY: number, width: number, height: number, active: (when: Parameters<typeof evaluate>[0] | undefined) => boolean) {
+  if (typeof document === "undefined") return;
+  lightCanvas ??= document.createElement("canvas");
+  if (lightCanvas.width !== width || lightCanvas.height !== height) { lightCanvas.width = width; lightCanvas.height = height; }
+  const lc = lightCanvas.getContext("2d");
+  if (!lc) return;
+  const t = o.time;
+  lc.globalCompositeOperation = "source-over";
+  lc.clearRect(0, 0, width, height);
+  lc.globalAlpha = light.darkness;
+  lc.fillStyle = light.color;
+  lc.fillRect(0, 0, width, height);
+  lc.globalAlpha = 1;
+  type Glow = { cx: number; cy: number; r: number; color?: string };
+  const glows: Glow[] = [];
+  const hole = (tileX: number, tileY: number, radius: number, flicker: boolean, color: string | undefined, seed: number, strength = 1) => {
+    const cx = offsetX + tileX * TILE, cy = offsetY + tileY * TILE;
+    const wobble = flicker ? 1 + Math.sin(t / 97 + seed) * 0.035 + Math.sin(t / 41 + seed * 2.3) * 0.025 : 1;
+    const r = radius * TILE * wobble;
+    if (cx + r < 0 || cy + r < 0 || cx - r > width || cy - r > height) return;
+    const g = lc.createRadialGradient(cx, cy, 0, cx, cy, r);
+    g.addColorStop(0, `rgba(0,0,0,${strength})`);
+    g.addColorStop(0.45, `rgba(0,0,0,${strength * 0.85})`);
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    lc.fillStyle = g;
+    lc.fillRect(cx - r, cy - r, r * 2, r * 2);
+    if (color) glows.push({ cx, cy, r, color });
+  };
+  lc.globalCompositeOperation = "destination-out";
+  const player = o.actors.find(a => a.kind === "player");
+  if (player && light.player && light.player.radius > 0 && active(light.player.when)) hole(player.x + 0.5, player.y + 0.5, light.player.radius, light.player.flicker, light.player.color, 1);
+  (light.sources ?? []).forEach((src, i) => { if (active(src.when)) hole(src.x + 0.5, src.y + 0.5, src.radius, src.flicker, src.color, i + 3); });
+  if (light.tiles && Object.keys(light.tiles).length) {
+    let cells = tileLightCache.get(map);
+    if (!cells) {
+      cells = [];
+      const all = [map.rows, ...(map.layers ?? []).map(l => l.rows)];
+      for (const rows of all) rows.forEach((row, y) => Array.from(row).forEach((code, x) => { if (light.tiles![code]) cells!.push({ x, y, code }); }));
+      tileLightCache.set(map, cells);
+    }
+    for (const c of cells) { const def = light.tiles[c.code]!; hole(c.x + 0.5, c.y + 0.5, def.radius, def.flicker, def.color, c.x * 7 + c.y); }
+  }
+  if (light.markers) for (const item of o.interactables) hole(item.x + 0.5, item.y + 0.5, 0.9, true, undefined, item.x + item.y, 0.75);
+  ctx.drawImage(lightCanvas, 0, 0);
+  // warm (or cold) colour around coloured lights
+  if (glows.length) {
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    for (const g of glows) {
+      const grad = ctx.createRadialGradient(g.cx, g.cy, 0, g.cx, g.cy, g.r * 0.8);
+      grad.addColorStop(0, hexAlpha(g.color!, 0.22));
+      grad.addColorStop(1, hexAlpha(g.color!, 0));
+      ctx.fillStyle = grad;
+      ctx.fillRect(g.cx - g.r, g.cy - g.r, g.r * 2, g.r * 2);
+    }
+    ctx.restore();
+  }
+}
+const hexAlpha = (hex: string, a: number) => `rgba(${parseInt(hex.slice(1, 3), 16)}, ${parseInt(hex.slice(3, 5), 16)}, ${parseInt(hex.slice(5, 7), 16)}, ${a})`;
 
 /** Fills the view with a picture repeated in both directions, shifted by (sx, sy) pixels. */
 function tiled(ctx: CanvasRenderingContext2D, image: HTMLImageElement | undefined, width: number, height: number, sx: number, sy: number, alpha: number) {

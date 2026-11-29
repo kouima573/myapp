@@ -811,6 +811,158 @@
         "additionalProperties": false
       }
     },
+    "light": {
+      "type": "object",
+      "properties": {
+        "darkness": {
+          "default": 0.7,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "color": {
+          "default": "#05070c",
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "player": {
+          "type": "object",
+          "properties": {
+            "radius": {
+              "default": 3.5,
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "flicker": {
+              "default": true,
+              "type": "boolean"
+            },
+            "when": {
+              "$ref": "#/$defs/__schema0"
+            }
+          },
+          "additionalProperties": false
+        },
+        "sources": {
+          "maxItems": 64,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "radius": {
+                "default": 3,
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 20
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "flicker": {
+                "default": false,
+                "type": "boolean"
+              },
+              "when": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "tiles": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "radius": {
+                "default": 2.5,
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 20
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "flicker": {
+                "default": false,
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "markers": {
+          "default": true,
+          "type": "boolean"
+        },
+        "when": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "additionalProperties": false
+    },
+    "weather": {
+      "maxItems": 4,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "rain",
+              "snow",
+              "fog"
+            ]
+          },
+          "intensity": {
+            "default": 0.6,
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "wind": {
+            "default": 0.15,
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "when": {
+            "$ref": "#/$defs/__schema0"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "additionalProperties": false
+      }
+    },
     "minimap": {
       "default": true,
       "type": "boolean"

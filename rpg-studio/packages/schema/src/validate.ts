@@ -682,6 +682,17 @@ export function checkReferences(content: GameContent, mapFiles: Record<string, s
   database.companions.forEach(a => checkScript(DB, `companions[${a.id}]`, a.script));
   for (const [id, map] of Object.entries(maps)) {
     (map.tints ?? []).forEach((tint, i) => checkCondition(mapFiles[id] ?? id, `tints[${i}].when`, tint.when));
+    if (map.light) {
+      const file = mapFiles[id] ?? id;
+      checkCondition(file, "light.when", map.light.when);
+      checkCondition(file, "light.player.when", map.light.player?.when);
+      (map.light.sources ?? []).forEach((src, i) => {
+        checkCondition(file, `light.sources[${i}].when`, src.when);
+        if (src.x >= map.width || src.y >= map.height) err(file, `light.sources[${i}]`, `明かりの位置 (${src.x}, ${src.y}) がマップの外です（${map.width}×${map.height}）`);
+      });
+      for (const code of Object.keys(map.light.tiles ?? {})) if (!content.tileset.tiles.some(t => t.code === code)) warn(file, `light.tiles.${code}`, `光らせるタイル '${code}' はタイル一覧にありません`);
+    }
+    (map.weather ?? []).forEach((w, i) => checkCondition(mapFiles[id] ?? id, `weather[${i}].when`, w.when));
     checkScript(mapFiles[id] ?? id, "", map.script);
     map.entities.forEach(e => e.states.forEach((st, i) => checkScript(mapFiles[id] ?? id, `entities[${e.id}].states[${i}]`, st.script)));
     map.npcs.forEach(n => checkScript(mapFiles[id] ?? id, `npcs[${n.id}]`, n.script));

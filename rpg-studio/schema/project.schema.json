@@ -279,6 +279,65 @@
             "default": false,
             "type": "boolean"
           },
+          "hudStyle": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "clock"
+                  },
+                  "start": {
+                    "type": "string",
+                    "pattern": "^\\d{1,2}:\\d{2}$"
+                  },
+                  "countdown": {
+                    "default": true,
+                    "type": "boolean"
+                  },
+                  "untilLabel": {
+                    "type": "string",
+                    "maxLength": 20
+                  }
+                },
+                "required": [
+                  "kind",
+                  "start"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "pips"
+                  },
+                  "max": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 20
+                  },
+                  "on": {
+                    "default": "●",
+                    "type": "string",
+                    "maxLength": 2
+                  },
+                  "off": {
+                    "default": "○",
+                    "type": "string",
+                    "maxLength": 2
+                  }
+                },
+                "required": [
+                  "kind",
+                  "max"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
           "description": {
             "type": "string"
           },
@@ -1707,6 +1766,16 @@
             "percent"
           ],
           "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "hud": {
+      "type": "object",
+      "properties": {
+        "hp": {
+          "default": true,
+          "type": "boolean"
         }
       },
       "additionalProperties": false

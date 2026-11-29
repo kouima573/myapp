@@ -792,6 +792,20 @@ export function mountGame(host: HTMLElement, options: MountOptions): GameHandle 
     ].join("　");
   }
 
+  /** How a HUD variable reads: a clock ("0時07分（夜明けまで あと4時間45分）"), pips ("●●○○○") or the number. */
+  function hudValue(decl: (typeof content.project.variables)[string], value: number): string {
+    const style = decl.hudStyle;
+    if (!style) return String(value);
+    if (style.kind === "pips") return style.on.repeat(Math.max(0, Math.min(style.max, value))) + style.off.repeat(Math.max(0, style.max - Math.max(0, value)));
+    const [h, m] = style.start.split(":").map(Number) as [number, number];
+    const passed = style.countdown ? decl.initial - value : value;
+    const total = ((h * 60 + m + passed) % 1440 + 1440) % 1440;
+    const clock = `${Math.floor(total / 60)}時${String(total % 60).padStart(2, "0")}分`;
+    if (!style.untilLabel || !style.countdown) return clock;
+    const left = Math.max(0, value);
+    return `${clock}（${style.untilLabel}まで あと${left >= 60 ? `${Math.floor(left / 60)}時間` : ""}${left % 60 ? `${left % 60}分` : left >= 60 ? "" : "0分"}）`;
+  }
+
   function hpBar(current: number, max: number, className: string) {
     const bar = el("div", `rpg-bar ${className}`);
     const fill = el("div", "rpg-bar-fill");
@@ -892,10 +906,17 @@ export function mountGame(host: HTMLElement, options: MountOptions): GameHandle 
     const hudVars = Object.entries(content.project.variables).filter(([, decl]) => decl.hud);
     if (hudVars.length) {
       const vars = el("div", "rpg-hud-vars");
-      for (const [id, decl] of hudVars) vars.appendChild(el("span", undefined, `${decl.label ?? id} ${state.vars[id] ?? decl.initial}`));
+      for (const [id, decl] of hudVars) {
+        const shown = hudValue(decl, state.vars[id] ?? decl.initial);
+        const span = el("span", decl.hudStyle ? `rpg-hud-${decl.hudStyle.kind}` : undefined, `${decl.label ?? id} ${shown}`);
+        // pips filling up (lock-on, danger…): mark the last steps so a style can warn
+        if (decl.hudStyle?.kind === "pips" && (state.vars[id] ?? decl.initial) >= decl.hudStyle.max - 1) span.classList.add("is-high");
+        vars.appendChild(span);
+      }
       left.append(vars);
     }
     const hp = el("div", "rpg-hud-hp");
+    if (content.project.hud?.hp === false) hp.hidden = true;
     const lvInfo = engine.levelInfo(state);
     hp.append(el("span", "rpg-hud-label", `${heroName()}${lvInfo ? `  Lv${lvInfo.level}` : ""}  HP ${state.player.hp}/${eff.maxHp}${statusTags(state.player.statuses)}`), hpBar(state.player.hp, eff.maxHp, state.player.hp <= eff.maxHp / 4 ? "is-low" : ""));
     if ((eff.maxMp ?? 0) > 0) hp.append(el("span", "rpg-hud-label", `MP ${state.player.mp ?? 0}/${eff.maxMp}`), hpBar(state.player.mp ?? 0, eff.maxMp!, "is-mp"));
@@ -1103,7 +1124,7 @@ export function mountGame(host: HTMLElement, options: MountOptions): GameHandle 
         status.append(el("div", "rpg-battle-var", `${comp.name} HP ${member.hp}/${cs.maxHp}${resourceText}${member.hp <= 0 ? "（倒れている）" : battle.orders?.[comp.id] !== undefined ? `（${comp.actions[battle.orders[comp.id]!]?.name}）` : ""}`));
       }
     }
-    for (const [id, decl] of Object.entries(content.project.variables)) if (decl.hud) status.appendChild(el("div", "rpg-battle-var", `${decl.label ?? id} ${state.vars[id] ?? decl.initial}`));
+    for (const [id, decl] of Object.entries(content.project.variables)) if (decl.hud) status.appendChild(el("div", "rpg-battle-var", `${decl.label ?? id} ${hudValue(decl, state.vars[id] ?? decl.initial)}`));
     if (battle.wave) status.appendChild(el("div", "rpg-battle-var", `連戦 第${battle.wave}陣 / 全${battle.wave + (battle.waves?.length ?? 0)}陣`));
     // Turn order (project.battle.order "speed"): who acts next, fastest first.
     if (content.project.battle.order !== "fixed" && battle.outcome === "ongoing") status.appendChild(el("div", "rpg-battle-var rpg-turn-order", `行動順: ${engine.turnOrder(state).map(a => a.name).join(" → ")}`));
@@ -1496,14 +1517,14 @@ export function mountGame(host: HTMLElement, options: MountOptions): GameHandle 
     const stats = el("div", "rpg-menu-stats");
     const s = engine.stats(state);
     const lv = engine.levelInfo(state);
-    stats.textContent = `${heroName()}${lv ? `　Lv${lv.level}` : ""}　HP ${state.player.hp}/${s.maxHp}${(s.maxMp ?? 0) > 0 ? `　MP ${state.player.mp ?? 0}/${s.maxMp}` : ""}${(s.maxSp ?? 0) > 0 ? `　SP ${state.player.sp ?? 0}/${s.maxSp}` : ""}　攻撃 ${s.attack}　防御 ${s.defense}${lv ? `　経験値 ${lv.exp}${lv.next === null ? "（最大）" : `／次まで ${lv.next - lv.exp}`}` : ""}`;
+    stats.textContent = content.project.hud?.hp === false ? heroName() : `${heroName()}${lv ? `　Lv${lv.level}` : ""}　HP ${state.player.hp}/${s.maxHp}${(s.maxMp ?? 0) > 0 ? `　MP ${state.player.mp ?? 0}/${s.maxMp}` : ""}${(s.maxSp ?? 0) > 0 ? `　SP ${state.player.sp ?? 0}/${s.maxSp}` : ""}　攻撃 ${s.attack}　防御 ${s.defense}${lv ? `　経験値 ${lv.exp}${lv.next === null ? "（最大）" : `／次まで ${lv.next - lv.exp}`}` : ""}`;
     menu.appendChild(stats);
     // Sections can be reordered, renamed, hidden or shown on a condition (project.menu).
     const section = (title: string, key: string) => { const h = el("div", "rpg-menu-section", content.project.menu?.labels?.[key] ?? title); h.dataset.key = key; return menu.appendChild(h); };
     const labeled = Object.entries(content.project.variables).filter(([, decl]) => decl.label);
     if (labeled.length) {
       const vars = el("div", "rpg-menu-stats");
-      vars.textContent = labeled.map(([id, decl]) => `${decl.label} ${state.vars[id] ?? decl.initial}`).join("　");
+      vars.textContent = labeled.map(([id, decl]) => `${decl.label} ${hudValue(decl, state.vars[id] ?? decl.initial)}`).join("　");
       menu.appendChild(vars);
     }
     for (const [id, decl] of Object.entries(content.project.sets)) {

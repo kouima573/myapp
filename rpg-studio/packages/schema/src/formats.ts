@@ -491,6 +491,14 @@ export const VarDeclSchema = z.object({
   label: z.string().optional(),
   /** Show on the field HUD. */
   hud: z.boolean().default(false),
+  /**
+   * How the HUD shows the value: as a clock (minutes from `start`, e.g. "23:52"; `countdown` = the value counts down from
+   * `initial`, so the time moves forward as it drops; `untilLabel` adds "（夜明けまで あと2時間5分）") or as pips (●●●○○).
+   */
+  hudStyle: z.union([
+    z.object({ kind: z.literal("clock"), start: z.string().regex(/^\d{1,2}:\d{2}$/, "時刻は 23:52 のように書きます"), countdown: z.boolean().default(true), untilLabel: z.string().max(20).optional() }).strict(),
+    z.object({ kind: z.literal("pips"), max: z.number().int().min(1).max(20), on: z.string().max(2).default("●"), off: z.string().max(2).default("○") }).strict(),
+  ]).optional(),
   description: z.string().optional(),
   persist: PersistSchema,
 }).strict();
@@ -769,6 +777,8 @@ export const ProjectManifestSchema = z.object({
    * Look of the windows (ウィンドウのデザイン): colours (#hex / rgba), corner radius, font, and an optional frame picture
    * (a portrait/background asset drawn as a 9-slice border, `frameSlice` pixels from each edge).
    */
+  /** What the field HUD shows: `hp: false` hides HP (and the stats in the menu) for games without fights (mysteries, novels). */
+  hud: z.object({ hp: z.boolean().default(true) }).strict().optional(),
   ui: z.object({
     window: z.string().max(40).optional(), edge: z.string().max(40).optional(), text: z.string().max(40).optional(), accent: z.string().max(40).optional(),
     radius: z.number().int().min(0).max(30).optional(),
@@ -966,6 +976,40 @@ export const RegionSchema = z.object({
 }).strict();
 export type Region = z.infer<typeof RegionSchema>;
 
+/** A light: a lamp, a window, a fire (x, y in tiles; radius in tiles). */
+export const LightSourceSchema = z.object({
+  x: z.number().int().min(0), y: z.number().int().min(0),
+  radius: z.number().min(0.5).max(20).default(3),
+  /** Warm glow colour added around the light (e.g. "#ffb44a" for a gas lamp). Omit for plain light. */
+  color: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+  flicker: z.boolean().default(false),
+  when: ConditionSchema.optional(),
+}).strict();
+/**
+ * 明かりと闇: the map is dark (`darkness` 0 = none … 1 = pitch black) except around lights —
+ * the player's own light (a lantern), lights placed on cells, and every cell of a tile code listed in `tiles` (lamps, fires).
+ * `markers`: investigation sparkles still glimmer in the dark.
+ */
+export const MapLightSchema = z.object({
+  darkness: z.number().min(0).max(1).default(0.7),
+  color: z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#05070c"),
+  player: z.object({ radius: z.number().min(0).max(20).default(3.5), color: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(), flicker: z.boolean().default(true), when: ConditionSchema.optional() }).strict().optional(),
+  sources: z.array(LightSourceSchema).max(64).optional(),
+  tiles: z.record(z.string().length(1), z.object({ radius: z.number().min(0.5).max(20).default(2.5), color: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(), flicker: z.boolean().default(false) }).strict()).optional(),
+  markers: z.boolean().default(true),
+  when: ConditionSchema.optional(),
+}).strict();
+export type MapLight = z.infer<typeof MapLightSchema>;
+/** 天気: rain / snow / fog drawn over the map (no picture needed). Several can be combined (rain + fog). */
+export const MapWeatherSchema = z.object({
+  kind: z.enum(["rain", "snow", "fog"]),
+  intensity: z.number().min(0).max(1).default(0.6),
+  /** Sideways drift (-1 left … 1 right). */
+  wind: z.number().min(-1).max(1).default(0.15),
+  when: ConditionSchema.optional(),
+}).strict();
+export type MapWeather = z.infer<typeof MapWeatherSchema>;
+
 /** Conditional color overlay for a map (e.g. time-of-day lighting via a declared variable). */
 export const MapTintSchema = z.object({
   when: ConditionSchema.optional(),
@@ -1001,6 +1045,10 @@ export const GameMapSchema = z.object({
   fog: z.object({ image: IdSchema, opacity: z.number().min(0).max(1).default(0.35), speedX: z.number().min(-200).max(200).default(8), speedY: z.number().min(-200).max(200).default(0) }).strict().optional(),
   /** Conditional screen color overlays, drawn above the map and actors (e.g. dusk/night). */
   tints: z.array(MapTintSchema).max(8).optional(),
+  /** 明かりと闇 (lantern, lamps, darkness). */
+  light: MapLightSchema.optional(),
+  /** 天気 (rain, snow, fog). */
+  weather: z.array(MapWeatherSchema).max(4).optional(),
   /** Show this map on the minimap (project.minimap). false for mazes and secret places. */
   minimap: z.boolean().default(true),
   /**

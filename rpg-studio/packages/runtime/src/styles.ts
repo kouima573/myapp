@@ -50,6 +50,10 @@ export const RUNTIME_CSS = String.raw`
 .rpg-root .rpg-verb:hover, .rpg-root .rpg-verb:focus-visible { border-color:var(--rpg-accent); color:var(--rpg-accent); }
 .rpg-hud-left { display:flex; flex-direction:column; gap:.35em; align-items:flex-start; }
 .rpg-hud-vars { display:flex; gap:.8em; padding:.25em .7em; background:var(--rpg-win); border:2px solid var(--rpg-edge); border-radius:6px; font-size:.75em; color:var(--rpg-accent); }
+.rpg-hud-pips { letter-spacing:.06em; }
+.rpg-hud-pips.is-high { color:#ff6b5b; text-shadow:0 0 6px rgba(255,80,60,.65); animation:rpg-pulse 1.1s ease-in-out infinite; }
+@keyframes rpg-pulse { 0%,100% { opacity:1 } 50% { opacity:.55 } }
+[data-reduced-motion="true"] .rpg-hud-pips.is-high { animation:none; }
 .rpg-hud-objective { max-width:min(52vw,42em); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:.25em .7em; background:var(--rpg-win); border:2px solid var(--rpg-edge); border-left:3px solid var(--rpg-accent); border-radius:6px; font-size:.75em; color:var(--rpg-ink); }
 .rpg-battle-var { font-size:.75em; color:var(--rpg-accent); margin-top:.3em; }
 .rpg-hud-title { padding:.3em .8em; background:var(--rpg-win); border:2px solid var(--rpg-edge); border-radius:6px; font-size:.82em; letter-spacing:.06em; box-shadow:0 2px 0 rgba(0,0,0,.35); }

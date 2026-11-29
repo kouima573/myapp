@@ -881,3 +881,8 @@ button:focus-visible { outline: 2px solid var(--amber-bright); outline-offset: 2
 .save-failed-banner { position: fixed; z-index: 60; left: 50%; bottom: 56px; transform: translateX(-50%); width: min(760px, calc(100vw - 24px)); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 16px; background: var(--surface); border: 1px solid rgba(216,127,106,.7); border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,.45); font-size: 13px; }
 .save-failed-banner b { color: var(--error-text); }
 .save-failed-banner .button { margin-left: auto; }
+/* 明かりと闇・天気（マップ設定） */
+.light-editor { display: flex; flex-direction: column; gap: 6px; }
+.light-editor .field-row { flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.light-editor input[type="range"] { width: 110px; }
+.weather-kind { display: inline-flex; align-items: center; gap: 4px; }

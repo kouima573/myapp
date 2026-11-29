@@ -24,7 +24,7 @@
 "variables": { "gold": { "initial": 0, "min": 0, "label": "ゴールド", "hud": true }, "trust_rio": { "initial": 0, "min": -10, "max": 10 } }
 ```
 
-どちらも名前は自由ですが、宣言が必要です（打ち間違いを検出するため）。変数は整数で、`min`/`max` で自動的に範囲内に収まります。`label` を付けるとメニューに、`hud: true` で画面上部に表示されます。
+どちらも名前は自由ですが、宣言が必要です（打ち間違いを検出するため）。変数は整数で、`min`/`max` で自動的に範囲内に収まります。`label` を付けるとメニューに、`hud: true` で画面上部に表示されます。変数の `hudStyle` で見せ方を変えられます: `{ "kind": "clock", "start": "23:52", "countdown": true, "untilLabel": "夜明け" }`（残り分数を時刻で「0時07分（夜明けまで あと4時間45分）」）、`{ "kind": "pips", "max": 5 }`（●●○○○。上限の1つ手前から赤く点滅）。戦いのないゲームでは `"hud": { "hp": false }`（project.json）で HP と能力値の表示を消せます。
 
 ## 式（Expr）
 
@@ -290,6 +290,8 @@
 
 - マップの `parallax: { "image": "<背景>", "speed": 0.3 }`: 遠景。下の層を `" "`（空白）にしたマスから見える（歩けない）。`fog: { "image", "opacity", "speedX", "speedY" }`: 霧・雲が流れる
 - マップの `tints`: 条件に応じて画面全体へ色を重ねる（夕焼け・夜・洞窟など）。各項目は `color`（`#RRGGBB`）と `opacity`（0〜0.8）、任意の `when` 条件を持つ。宣言済み変数を使う例: `{ "when": { "var": "hour", "op": ">=", "value": 18 }, "color": "#263552", "opacity": 0.32 }`。時間変数の進行・更新はプロジェクト側で設定し、条件を満たした色が順に重なります（最大8件）
+- マップの `light`（明かりと闇）: マップを暗くし、明かりのある所だけ見せる。`darkness`（0〜1）・`color`（闇の色）・`player`（主人公の明かり。`radius` マス・`flicker` ゆらぎ・`color` 光の色・`when`）・`sources`（置いた明かり `{ x, y, radius, color?, flicker?, when? }`、最大64）・`tiles`（そのタイルが置かれた全マスを光らせる `{ "<記号>": { radius, color?, flicker? } }`）・`markers`（調べる所の光る印を暗くても見せる。既定 true）・`when`。例: `{ "darkness": 0.8, "player": { "radius": 3.5, "color": "#ffb44a", "flicker": true }, "tiles": { "L": { "radius": 2.5, "color": "#ffb44a" } } }`
+- マップの `weather`（天気）: `[{ "kind": "rain" | "snow" | "fog", "intensity": 0〜1, "wind": -1〜1, "when"? }]`。絵は要らず、工房が描きます。雨と霧のように重ねられます（最大4）
 - タイルの `stepEffect`（`dust`・`splash`・`footprints`・`leaves`）、`footstep`（効果音）、`encounterRate`（そのマスのエンカウント率。マップの `encounters` が必要）
 - `project.json › party: { "size": 3, "backRowTaken": 50, "backRowDealt": 50 }`: 戦う仲間の人数（超えたら控え）と後列の割合。効果 `{ "type": "setFormation", "who": "hero|<仲間>", "row": "front|back", "reserve": true }`
 - `project.json › ui: { "window", "edge", "text", "accent", "radius", "font": "dot|gothic|mincho|rounded", "frame": "<画像>", "frameSlice": 12 }`

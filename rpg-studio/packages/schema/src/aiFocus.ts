@@ -125,6 +125,7 @@ export const AI_FOCUS: AiFocus[] = [
       "rows はマップの地面で、1文字が1マスです（下のタイル一覧の記号）。行の数は height、各行の文字数は width と同じにしてください",
       "人物・調べる物・出入口の x・y はマスの位置です（左上が 0, 0）。通れないタイルの上には置かないでください",
       "マップ全体を put するときは、今の内容の人物・出入口なども全部書き写してください（書かなかったものは消えます）。人物1人だけ足すときは npc:<マップID>/<ID> を使うと安全です",
+      "暗さと明かりは light（darkness 0〜1、player: { radius, color, flicker }、sources: [{ x, y, radius, color }]、tiles: { \"<記号>\": { radius, color } }）、天気は weather（[{ kind: \"rain\"|\"snow\"|\"fog\", intensity: 0〜1 }]）で書けます。map を put して足してください",
     ],
     ideas: ["この部屋に宝箱を2つと見張りを1人置いて", "右の端に、隣のマップへの出入口を作って", "床を塗り替えて、真ん中に噴水のある広場に"],
   },

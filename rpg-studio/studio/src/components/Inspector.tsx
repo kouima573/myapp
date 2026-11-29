@@ -7,7 +7,7 @@ import type { Selection } from "./MapEditor";
 import EntityForm from "./EntityForm";
 import { ScriptField } from "./ScriptsPanel";
 import UsagePanel from "./UsagePanel";
-import { ConditionEditor, EffectListEditor, TintEditor } from "./forms";
+import { ConditionEditor, EffectListEditor, LightWeatherEditor, TintEditor } from "./forms";
 import AskAiBox from "./AskAiBox";
 
 interface Props {
@@ -80,6 +80,12 @@ export default function Inspector({ store, content, mapId, selection, onSelect, 
       <div className="field"><span className="field-label">時間帯・画面の色調</span>
         <TintEditor value={map.tints} content={content} onChange={v => edit(d => { if (v?.length) d.tints = v; else delete d.tints; })} />
         <span className="field-hint">マップ全体に色を重ねます（夕方・夜・洞窟の暗さ・回想のセピアなど）。「いつ」を決めると、その間だけ重なります</span>
+      </div>
+      <div className="field"><span className="field-label">明かりと闇・天気</span>
+        <LightWeatherEditor light={map.light} weather={map.weather} content={content}
+          onLight={v => edit(d => { if (v) d.light = v; else delete d.light; })}
+          onWeather={v => edit(d => { if (v) d.weather = v; else delete d.weather; })} />
+        <span className="field-hint">暗い夜道をランタンで歩く・ガス灯のまわりだけ明るい・雨や霧。編集中の地図には出ません（試遊で見えます）</span>
       </div>
       <Field label="ランダムエンカウント" hint="1歩ごとの確率。0で無効。対象タイルが空なら全通行可タイル">
         <div className="field-row">
