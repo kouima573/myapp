@@ -1,16 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import AssetPackSection from "./AssetPackSection";
+import GameAssetsSection from "./GameAssetsSection";
 import { AlertTriangle, ClipboardCopy, ExternalLink, Music2, Play, Square, Upload, Volume2 } from "lucide-react";
 import {
   artPrompt, ArtRequestBundleSchema, assetRights, isSourceEnabled, SFX_CUES, SOURCE_CATALOG_NOTE, sourcesFor,
-  type ArtRequest, type AssetEntry, type GameContent, type GameMap, type ProjectManifest,
+  type ArtRequest, type AssetEntry, type AssetNav, type GameContent, type GameMap, type ProjectManifest,
 } from "@rpg/schema";
 import { AudioManager } from "../../../packages/runtime/src/audio";
 import { encodeWav, presetParams, renderSfx, SFX_PRESETS, type SfxPreset } from "../../../packages/runtime/src/sfx";
 import type { ImageMap } from "../../../packages/runtime/src/render";
 import type { ProjectStore } from "../lib/useProject";
 
-interface Props { store: ProjectStore; content: GameContent; images: ImageMap }
+interface Props { store: ProjectStore; content: GameContent; images: ImageMap; onGo?: (nav: AssetNav) => void }
 
 const MB = 1024 * 1024;
 const KIND_LABEL: Record<AssetEntry["kind"], string> = { tileset: "タイル", character: "キャラ", enemy: "敵", animation: "アニメ", portrait: "立ち絵", background: "背景", bgm: "BGM", sfx: "効果音", song: "楽譜BGM", font: "フォント" };
@@ -35,7 +36,7 @@ function useAudio(content: GameContent, resolve: (asset: AssetEntry) => Promise<
   };
 }
 
-export default function AssetsPanel({ store, content, images }: Props) {
+export default function AssetsPanel({ store, content, images, onGo }: Props) {
   const project = content.project;
   const [playing, setPlaying] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
@@ -191,6 +192,15 @@ export default function AssetsPanel({ store, content, images }: Props) {
     store.log("ok", value === undefined ? `${a.id} の記録を取り消しました` : `${a.id} を「${value ? "売るゲームに使える" : "売るゲームには使えない"}」と記録しました（規約確認 ${today}）`);
   };
 
+  /** Record many at once (the terms are read per service / site, so one decision covers all its files). */
+  const recordCommercialMany = (list: AssetEntry[], where: string) => {
+    if (!list.length || !window.confirm(`${where} の利用規約を読み、ここにある ${list.length} 点を使ったゲームを売ってよいと確かめましたか？\n（無料プランでは商用不可、クレジット表記が必要、などの条件がないかも確かめてください）`)) return;
+    const today = new Date().toISOString().slice(0, 10);
+    const ids = new Set(list.map(a => a.id));
+    store.updateJson<{ assets: Array<Record<string, unknown>> }>(project.assetsPath, data => { for (const e of data.assets) if (ids.has(String(e.id))) { e.commercial = true; e.termsCheckedAt = today; } });
+    store.log("ok", `${where} の ${list.length} 点を「売るゲームに使える」と記録しました（規約確認 ${today}）`);
+  };
+
   const warnings = (a: AssetEntry): string[] => {
     const out: string[] = [];
     const external = a.origin === "site" || a.origin === "purchased" || a.origin === "commission";
@@ -203,15 +213,7 @@ export default function AssetsPanel({ store, content, images }: Props) {
   };
 
   return <div className="assets-panel">
-    <section className="card">
-      <header><h3>容量</h3><span className={`badge ${pct > 100 ? "error" : size.total > budget.warnTotalMB * MB ? "warn" : "ok"}`}>{(size.total / MB).toFixed(2)}MB / {budget.maxTotalMB}MB</span></header>
-      <div className="budget-bar"><div style={{ width: `${pct}%` }} /></div>
-      <p className="muted small">素材 {(size.assets / MB).toFixed(2)}MB・データ {(size.data / 1024).toFixed(0)}KB。目安 {budget.warnTotalMB}MB を超えるとWeb公開やスマホでの読み込みが重くなります。1ファイル上限 {budget.maxFileMB}MB。上限は project.json の assetPolicy.budget で変更できます（推奨・理由は docs/asset-guide.md）。</p>
-      <div className="field-row">
-        {(["warnTotalMB", "maxTotalMB", "maxFileMB"] as const).map(key => <label key={key} className="field"><span className="field-label">{key === "warnTotalMB" ? "目安(MB)" : key === "maxTotalMB" ? "上限(MB)" : "1ファイル上限(MB)"}</span>
-          <input type="number" min={1} value={budget[key]} onChange={e => { const v = Number(e.target.value); if (v > 0) editProject(p => { const pol = (p.assetPolicy ??= {} as never) as { budget?: Record<string, number> }; pol.budget = { ...budget, ...pol.budget, [key]: v }; }); }} /></label>)}
-      </div>
-    </section>
+    <GameAssetsSection store={store} content={content} images={images} rights={rights} warnings={warnings} recordCommercial={recordCommercial} recordCommercialMany={recordCommercialMany} preview={preview} playing={playing} onGo={onGo} />
 
     <section className="card wide">
       <header><h3>素材ファイルを取り込む</h3><span className="muted small">画像・音声・フォント</span></header>
@@ -268,39 +270,7 @@ export default function AssetsPanel({ store, content, images }: Props) {
             {importError && <span className="text-error small">{importError}</span>}
           </div>
         </>}
-      </> : <p className="muted small">Previewでは読み取り専用です。ローカル工房（<code>pnpm studio</code>）で素材を取り込めます。</p>}
-    </section>
-
-    <section className="card wide">
-      <header><h3>素材一覧</h3><span className="muted small">{content.assets.assets.length}件</span></header>
-      <div className="asset-table">
-        {content.assets.assets.map(a => {
-          const src = a.sourceId ? sources.find(s => s.id === a.sourceId) : undefined;
-          const warn = warnings(a);
-          const image = images[a.id];
-          return <div key={a.id} className="asset-row">
-            <div className="asset-thumb">
-              {image?.src ? <img src={image.src} alt="" /> : a.kind === "sfx" || a.kind === "bgm" || a.kind === "song"
-                ? <button className="icon-button" onClick={() => preview(a)} title="試聴">{playing === a.id ? <Square size={13} /> : a.kind === "sfx" ? <Volume2 size={13} /> : <Play size={13} />}</button>
-                : <Music2 size={14} />}
-            </div>
-            <div className="asset-main">
-              <div><b className="mono">{a.id}</b> <span className="tag">{KIND_LABEL[a.kind]}</span> <span className="tag">{ORIGIN_LABEL[a.origin]}</span>{(store.source as { isSampleAsset?: (x: AssetEntry) => boolean }).isSampleAsset?.(a) && <span className="badge warn" title="見本のゲームから借りている素材です。自分の作品では、自分で作った・選んだ素材に入れ替えるのがおすすめです">見本</span>} <span className="muted small">{(a.bytes / 1024).toFixed(1)}KB</span></div>
-              <div className="muted small">{src?.name ?? a.source}・{a.license}{a.author ? `・作者 ${a.author}` : ""}{a.termsCheckedAt ? `・規約確認 ${a.termsCheckedAt}` : ""}{a.credit ? `・表記「${a.credit}」` : ""}</div>
-              {a.notes && <div className="muted small">注: {a.notes}</div>}
-            </div>
-            <div className="asset-flags">{warn.map(w => <span key={w} className="badge error"><AlertTriangle size={11} /> {w}</span>)}{!a.redistributable && <span className="badge warn">再配布不可</span>}
-              {rights.get(a.id)?.sell === "check" && <span className="asset-rights" title={rights.get(a.id)?.sellReason}>
-                <span className="badge warn">売る前に要確認</span>
-                <button className="button tiny" onClick={() => recordCommercial(a, true)}>規約を読んだ: 売ってよい</button>
-                <button className="button tiny" onClick={() => recordCommercial(a, false)}>売れない</button>
-              </span>}
-              {a.commercial !== undefined && <span className="asset-rights"><span className={a.commercial ? "badge ok" : "badge error"}>{a.commercial ? "商用可と記録" : "商用不可と記録"}</span><button className="button tiny" onClick={() => recordCommercial(a, undefined)}>取り消す</button></span>}
-            </div>
-          </div>;
-        })}
-      </div>
-      <p className="muted small">CLI（<code>pnpm rpg asset add</code> / <code>gen-sfx</code>）やエージェントからも追加できます。</p>
+      </> : <p className="muted small">この環境では素材を取り込めません（手元の工房 <code>pnpm studio</code> で取り込めます）。</p>}
     </section>
 
     <section className="card">
@@ -392,5 +362,15 @@ export default function AssetsPanel({ store, content, images }: Props) {
       <div className="chips">{ASSET_PROMPTS.map(p => <button key={p.label} className="chip" onClick={() => void copy(p.label, `${p.text}\n\n作業ルール: AGENTS.md と docs/asset-guide.md に従う。規約を守れない素材は使わない。最後に pnpm rpg validate / test / build と pnpm rpg asset report を実行する。`)}>{copied === p.label ? "コピーしました" : p.label}</button>)}</div>
       <p className="muted small">チップを押すと依頼文がコピーされます。Codex／Claude Codeに貼り付け、末尾に具体的な内容を書き足してください。</p>
     </section>
+    <section className="card">
+      <header><h3>容量と上限</h3><span className={`badge ${pct > 100 ? "error" : size.total > budget.warnTotalMB * MB ? "warn" : "ok"}`}>{(size.total / MB).toFixed(2)}MB / {budget.maxTotalMB}MB</span></header>
+      <div className="budget-bar"><div style={{ width: `${pct}%` }} /></div>
+      <p className="muted small">素材 {(size.assets / MB).toFixed(2)}MB・データ {(size.data / 1024).toFixed(0)}KB。目安 {budget.warnTotalMB}MB を超えるとWeb公開やスマホでの読み込みが重くなります。1ファイル上限 {budget.maxFileMB}MB。上限は project.json の assetPolicy.budget で変更できます（推奨・理由は docs/asset-guide.md）。</p>
+      <div className="field-row">
+        {(["warnTotalMB", "maxTotalMB", "maxFileMB"] as const).map(key => <label key={key} className="field"><span className="field-label">{key === "warnTotalMB" ? "目安(MB)" : key === "maxTotalMB" ? "上限(MB)" : "1ファイル上限(MB)"}</span>
+          <input type="number" min={1} value={budget[key]} onChange={e => { const v = Number(e.target.value); if (v > 0) editProject(p => { const pol = (p.assetPolicy ??= {} as never) as { budget?: Record<string, number> }; pol.budget = { ...budget, ...pol.budget, [key]: v }; }); }} /></label>)}
+      </div>
+    </section>
+
   </div>;
 }

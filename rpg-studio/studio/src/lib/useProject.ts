@@ -77,7 +77,7 @@ export function useProject(source: ProjectSource) {
     }
   }, [source]);
 
-  useEffect(() => { void reload().then(s => s && log("info", `${s.projectDir} を読み込みました（${source.kind === "local" ? "ローカルファイル" : "Preview: 変更はメモリ内のみ"}）`)); }, [reload, log, source.kind]);
+  useEffect(() => { void reload().then(s => s && log("info", `${s.projectDir} を開きました${source.kind === "local" ? "（手元のファイル）" : ""}`)); }, [reload, log, source.kind]);
 
   /* ---------------------------------------------------------- systems */
   useEffect(() => {
@@ -256,7 +256,7 @@ export function useProject(source: ProjectSource) {
   if (loaded.content) lastGood.current = loaded.content;
 
   const requestBuild = useCallback(async () => {
-    if (!source.requestBuild) { log("info", "Previewでは試遊が常に最新データを使います（ビルド不要）"); return; }
+    if (!source.requestBuild) { log("info", "ブラウザ版では、試遊がいつも最新の内容を使います（ビルドは要りません）"); return; }
     setBuild(await source.requestBuild());
     log("info", "再ビルドを要求しました");
   }, [source, log]);

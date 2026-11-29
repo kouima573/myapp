@@ -64,7 +64,10 @@ export default function ChecksPanel({ store, diagnostics, onOpenFile, onPlayStat
   const externalAssets = content?.assets.assets.filter(a => a.origin === "site" || a.origin === "purchased") ?? [];
   const missingTerms = externalAssets.filter(a => !a.termsCheckedAt);
   const missingCredits = (content?.assets.assets ?? []).filter(a => a.creditRequired && !a.credit);
-  const publishNeedsReview = Boolean(errors.length || build?.state !== "ready" || missingTerms.length || missingCredits.length || !tests?.ok);
+  // ブラウザ版にはビルドもテスト実行もない（試遊がいつも最新）。できないことは「要対応」に数えない。
+  const browser = store.source.kind === "preview";
+  const testCount = Object.keys(store.texts).filter(f => f.startsWith("tests/") && f.endsWith(".scenario.json")).length;
+  const publishNeedsReview = Boolean(errors.length || (!browser && build?.state !== "ready") || missingTerms.length || missingCredits.length || (store.source.runTests && !tests?.ok));
   const projectDir = store.source.kind === "local" ? "<このプロジェクトのフォルダ>" : "projects/sample-rpg";
 
   /** Re-run a failed scenario here in the browser and open the play-test where it stopped (168). */
@@ -140,10 +143,12 @@ export default function ChecksPanel({ store, diagnostics, onOpenFile, onPlayStat
       <header><h3>公開前の確認</h3><span className="spacer" /><span className={`badge ${publishNeedsReview ? "warn" : "ok"}`}>{publishNeedsReview ? "確認が必要" : "主な項目はOK"}</span></header>
       <ul className="diag-list">
         <li className={errors.length ? "error" : "ok"}>{errors.length ? `検証エラー ${errors.length}件を解消` : "データ検証にエラーなし"}{warnings.length ? `（警告 ${warnings.length}件は内容を確認）` : ""}</li>
-        <li className={build?.state === "ready" ? "ok" : "warning"}>{build?.state === "ready" ? "配布用ビルドが作成済み" : "最新データの配布用ビルドを作成"}</li>
+        {browser ? <li className="ok">ビルドは不要（ブラウザ版の試遊はいつも最新。公開用のファイルは「プロジェクト・公開準備」で書き出す）</li>
+          : <li className={build?.state === "ready" ? "ok" : "warning"}>{build?.state === "ready" ? "配布用ビルドが作成済み" : "最新データの配布用ビルドを作成"}</li>}
         <li className={missingTerms.length ? "warning" : "ok"}>{missingTerms.length ? `利用条件の確認日がない外部素材 ${missingTerms.length}件` : "外部素材の利用条件を確認済み"}</li>
         <li className={missingCredits.length ? "warning" : "ok"}>{missingCredits.length ? `クレジット文が未設定の必須素材 ${missingCredits.length}件` : "必須クレジット文を設定済み"}</li>
-        <li className={!tests ? "warning" : tests.ok ? "ok" : "error"}>{!tests ? "自動プレイテストを実行して結果を確認" : tests.ok ? "自動プレイテスト成功" : `自動プレイテスト失敗（${tests.results.filter(r => !r.ok).length}件）`}</li>
+        {!store.source.runTests ? <li>自動プレイテスト{testCount ? `（${testCount}本）` : ""}は、手元の工房（<code>pnpm studio</code>）か <code>pnpm rpg test</code> で実行できます</li>
+          : <li className={!tests ? "warning" : tests.ok ? "ok" : "error"}>{!tests ? "自動プレイテストを実行して結果を確認" : tests.ok ? "自動プレイテスト成功" : `自動プレイテスト失敗（${tests.results.filter(r => !r.ok).length}件）`}</li>}
       </ul>
       <p className="muted small">公開先の規約・素材ごとの条件も別に確認してください。CLI: <code>pnpm rpg audit --project &lt;dir&gt;</code></p>
     </section>
@@ -154,7 +159,7 @@ export default function ChecksPanel({ store, diagnostics, onOpenFile, onPlayStat
       <div className="form-row"><select value={startEvent} onChange={e => setStartEvent(e.target.value)}><option value="">イベントを選ぶ</option>{Object.entries(content.events).map(([id, event]) => <option key={id} value={id}>{event.label}（{id}）</option>)}</select><button className="button" disabled={!startEvent} onClick={playFromEvent}>ここから試遊</button></div>
     </section>}
 
-    <section className="card">
+    {balanceEnemies.length > 0 && <section className="card">
       <header><h3>戦闘バランス試算</h3><span className="spacer" /><button className="button" onClick={() => void runBalance()} disabled={!balanceEnemyId || balanceRunning}>{balanceRunning ? <Loader2 size={14} className="spin" /> : <FlaskConical size={14} />} {balanceRunning ? "試算中" : "複数回試す"}</button></header>
       <p className="muted small">敵を選び、レベルと乱数シードを変えて自動戦闘します。開始時の選択肢は最初の項目を使います。簡易AIによる目安なので、技・装備・仲間・プレイヤーの判断で結果は変わります。</p>
       <div className="form-row balance-controls">
@@ -169,25 +174,25 @@ export default function ChecksPanel({ store, diagnostics, onOpenFile, onPlayStat
         <div><b>回復アイテム</b><strong>{balanceResult.averageHealingItemsUsed === null ? "—" : `${balanceResult.averageHealingItemsUsed.toFixed(1)}個`}</strong><span className="muted small">完了した戦闘あたり</span></div>
         {(balanceResult.timeouts > 0 || balanceResult.unsupported > 0) && <p className="muted small">時間切れ {balanceResult.timeouts}回・対象外 {balanceResult.unsupported}回。独自戦闘モードや開始時の選択によっては試算できません。</p>}
       </div>}
-    </section>
+    </section>}
 
     <section className="card">
       <header><h3>ビルド</h3>
-        {store.source.kind === "preview" ? <span className="badge">Preview</span>
+        {store.source.kind === "preview" ? <span className="badge">ブラウザ版</span>
           : build?.state === "building" ? <span className="badge"><Loader2 size={12} className="spin" /> ビルド中</span>
           : build?.state === "ready" ? <span className="badge ok">正常 {build.version}</span>
           : build?.state === "error" ? <span className="badge error">失敗{build.version ? `（試遊は ${build.version}）` : ""}</span>
           : <span className="badge">待機</span>}
         <span className="spacer" />
-        <button className="button" onClick={() => void store.requestBuild()} disabled={store.source.kind === "preview"}><Hammer size={14} /> 再ビルド</button>
+        {!browser && <button className="button" onClick={() => void store.requestBuild()}><Hammer size={14} /> 再ビルド</button>}
       </header>
-      <p className="muted small">型検査 → bundle → 静的ゲーム出力（dist/game/&lt;id&gt;/）。失敗しても直前の正常版は残り、試遊はそれを使い続けます。CLI: <code>pnpm rpg build</code></p>
+      {!browser && <p className="muted small">型検査 → bundle → 静的ゲーム出力（dist/game/&lt;id&gt;/）。失敗しても直前の正常版は残り、試遊はそれを使い続けます。CLI: <code>pnpm rpg build</code></p>}
       {build?.diagnostics.length ? <ul className="diag-list">{build.diagnostics.map((line, i) => <li key={i} className={line.startsWith("WARN") ? "warning" : "error"}>{line}</li>)}</ul> : null}
-      {store.source.kind === "preview" && <p className="muted small">Previewでは利用者PCのファイルやビルドにアクセスできません。PCで <code>pnpm studio</code> を起動すると、ファイル保存・監視・ビルド・テストが有効になります。</p>}
+      {store.source.kind === "preview" && <p className="muted small">ブラウザ版では、試遊がいつも最新の内容で遊べるので、ビルドは要りません。公開用のファイルは「プロジェクト・公開準備」で書き出せます。自動テストの実行と型検査は、手元の工房（<code>pnpm studio</code>）で使えます。</p>}
     </section>
 
     <section className="card">
-      <header><h3>自動プレイテスト</h3><span className="spacer" /><button className="button" onClick={() => void runTests()} disabled={!store.source.runTests || running}>{running ? <Loader2 size={14} className="spin" /> : <FlaskConical size={14} />} 実行</button></header>
+      <header><h3>自動プレイテスト</h3>{testCount > 0 && <span className="muted small">{testCount}本</span>}<span className="spacer" /><button className="button" onClick={() => void runTests()} disabled={!store.source.runTests || running} title={store.source.runTests ? "" : "手元の工房（pnpm studio）で実行できます"}>{running ? <Loader2 size={14} className="spin" /> : <FlaskConical size={14} />} 実行</button></header>
       <p className="muted small"><code>tests/*.scenario.json</code> の手順（歩く・話す・選ぶ・戦う）をエンジンで自動実行し、フラグや所持品を確かめます。CLI: <code>pnpm rpg test</code></p>
       {tests && <ul className="test-list">
         {tests.diagnostics.filter(d => d.startsWith("ERROR")).map((d, i) => <li key={`d${i}`} className="error"><XCircle size={13} /> {d}</li>)}

@@ -57,7 +57,8 @@ function UseEditor({ use, onChange, content, item }: { use: Use | undefined; onC
 
 /** Forms for database.json: enemies, items, abilities and companions. */
 export default function DatabasePanel({ store, content, onOpenFile }: Props) {
-  const [tab, setTab] = useState<Tab>("enemies");
+  // open the first kind that has something in it (an empty list is not a useful first view)
+  const [tab, setTab] = useState<Tab>(() => (TABS.find(([t]) => (content.database[t] as unknown[] | undefined)?.length)?.[0] ?? "enemies"));
   const [selected, setSelected] = useState<string | null>(null);
   const path = content.project.databasePath;
   const db = content.database;
@@ -81,7 +82,7 @@ export default function DatabasePanel({ store, content, onOpenFile }: Props) {
 
   return <div className="story-panel">
     <aside className="story-list card">
-      <div className="chips">{TABS.map(([t, label]) => <button key={t} className={`chip ${tab === t ? "is-on" : ""}`} onClick={() => { setTab(t); setSelected(null); }}>{label}</button>)}</div>
+      <div className="chips" role="tablist">{TABS.map(([t, label]) => <button key={t} role="tab" aria-selected={tab === t} className={`chip ${tab === t ? "is-on" : ""}`} onClick={() => { setTab(t); setSelected(null); }}>{label} <span className="muted">{(db[t] as unknown[] | undefined)?.length ?? 0}</span></button>)}</div>
       <button className="button" onClick={add}><Plus size={13} />{TABS.find(t => t[0] === tab)![1]}を足す</button>
       {list.map(x => { const Icon = TABS.find(t => t[0] === tab)![2]; return <button key={x.id} className={`map-item ${selected === x.id ? "is-active" : ""}`} onClick={() => setSelected(x.id)}><Icon size={12} /><span>{x.name}</span><code className="small">{x.id}</code></button>; })}
     </aside>

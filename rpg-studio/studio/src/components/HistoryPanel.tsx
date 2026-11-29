@@ -21,7 +21,7 @@ export default function HistoryPanel({ store, source }: { store: ProjectStore; s
   }, [source, file, store]);
   useEffect(() => { void refresh(); }, [refresh]);
 
-  if (!source.history) return <div className="panel-page"><h2><HistoryIcon size={18} /> 保存履歴</h2><p className="muted">保存履歴はローカル版（<code>pnpm studio</code>）で使えます。Preview版はファイルに保存しないため履歴もありません。</p></div>;
+  if (!source.history) return <div className="panel-page"><h2><HistoryIcon size={18} /> 保存履歴</h2><p className="muted">ブラウザ版は、このブラウザに最新の状態だけを自動で保存するので、保存履歴はありません（手元の工房 <code>pnpm studio</code> では、ファイルごとに前の状態へ戻せます）。</p><p className="muted">節目ごとに「プロジェクト・公開準備」の「ZIPに書き出す」で残しておくと、いつでもその時点に戻せます。</p></div>;
 
   const restore = async (entry: HistoryEntryView) => {
     if (!source.restoreHistory) return;

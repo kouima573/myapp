@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Image as ImageIcon, CheckCircle2, ChevronDown, ChevronUp, Database, FlaskConical, Gamepad2, Lightbulb, Loader2, Map as MapIcon, MessageSquare, Plus, ScrollText, Swords, Code2, Palette, Library, XCircle, AlertTriangle, Save, History as HistoryIcon, Globe2, Search, GraduationCap, Music, Hexagon, LifeBuoy, Undo2, Redo2, MessagesSquare, HardDrive, UserRound } from "lucide-react";
-import { GameMapSchema, TilesetSchema, type GameContent, type GameMap, type GameState } from "@rpg/schema";
+import { GameMapSchema, TilesetSchema, type AssetNav, type GameContent, type GameMap, type GameState } from "@rpg/schema";
 import { loadImages, type ImageMap } from "../../packages/runtime/src/render";
 import MapEditor, { type Selection } from "./components/MapEditor";
 import Inspector from "./components/Inspector";
@@ -135,7 +135,8 @@ export default function App({ source }: { source: ProjectSource }) {
       if (el.title || el.dataset.glossed) return;
       const tip = glossaryLookup(el.textContent ?? "");
       el.dataset.glossed = "1";
-      if (tip) { el.title = tip; el.classList.add("has-gloss"); }
+      // In the screen list the tooltip is enough; a dotted underline there looks like a link and adds noise.
+      if (tip) { el.title = tip; if (!el.closest(".section-tab")) el.classList.add("has-gloss"); }
     });
     apply();
     const observer = new MutationObserver(() => apply());
@@ -143,6 +144,13 @@ export default function App({ source }: { source: ProjectSource }) {
     return () => observer.disconnect();
   }, []);
   const [consoleOpen, setConsoleOpen] = useState(() => !window.matchMedia?.("(max-width: 900px)").matches);
+  const [noteHidden, setNoteHidden] = useState(() => { try { return localStorage.getItem("rpg-studio:hide-browser-note") === "1"; } catch { return false; } });
+  // On phones the screen list is one sideways-scrolling row: keep the open screen in view.
+  useEffect(() => {
+    if (!window.matchMedia?.("(max-width: 900px)").matches) return;
+    document.querySelector<HTMLElement>(".section-tab.is-active")?.scrollIntoView({ inline: "center", block: "nearest" });
+  }, [section]);
+  const hideNote = () => { setNoteHidden(true); try { localStorage.setItem("rpg-studio:hide-browser-note", "1"); } catch { /* private mode */ } };
 
   const playContent = store.content ?? store.lastGoodContent;
   const editContent = useMemo(() => editorContent(store.texts, store.content ?? store.lastGoodContent), [store.texts, store.content, store.lastGoodContent]);
@@ -180,6 +188,22 @@ export default function App({ source }: { source: ProjectSource }) {
   const historyFile = store.lastEditedFile;
   const globalHistory = historyFile ? store.historyState(historyFile) : { canUndo: false, canRedo: false };
   const openFile = (file: string) => { setDataFile(file); setSection("data"); };
+  /** 素材の「使っている所」: open that place (a map with the person / thing selected, a screen, or the data file). */
+  const goToUse = (nav: AssetNav) => {
+    if (nav.section === "data") { openFile(nav.file); return; }
+    if (nav.section === "map") {
+      const map = editContent?.maps[nav.mapId];
+      if (!map) return;
+      setMapId(nav.mapId);
+      const sel = nav.select;
+      const list = sel ? (sel.kind === "npc" ? map.npcs : sel.kind === "entity" ? map.entities : sel.kind === "interactable" ? map.interactables : sel.kind === "portal" ? map.portals : map.regions) as Array<{ id: string; x: number; y: number }> : [];
+      const hit = sel ? list.find(o => o.id === sel.id) : undefined;
+      setSelection(sel && hit ? { kind: sel.kind, id: sel.id, x: hit.x, y: hit.y } : null);
+      setSection("map");
+      return;
+    }
+    setSection(nav.section as Section);
+  };
 
   if (store.status === "loading") return <div className="splash"><Loader2 className="spin" /> プロジェクトを読み込んでいます…</div>;
   if (store.status === "error") return <div className="splash error"><XCircle /> 読み込めません: {store.loadError}</div>;
@@ -188,7 +212,7 @@ export default function App({ source }: { source: ProjectSource }) {
   return <main className={`studio section-${section} ${findingCode ? "is-finding-code" : ""}`}>
     <CodeFinder active={findingCode} onExit={() => setFindingCode(false)} repoRoot={store.projectInfo.repoRoot} projectDir={store.projectInfo.projectDir} />
     <header className="topbar">
-      <div className="brand"><img src="./favicon.svg" alt="" width={26} height={26} /><div><b>RPGシステム工房</b><span>AGENT WORKBENCH 1.0</span></div></div>
+      <div className="brand"><img src="./favicon.svg" alt="" width={26} height={26} /><div><b>RPGシステム工房</b><span>発想をゲームにする工房</span></div></div>
       <div className="project-pill" title={isExperience ? "experience.json" : store.texts["project.json"] ? "project.json" : ""}>
         <span>{playContent?.project.title ?? experienceInfo?.title ?? "（検証エラー）"}</span><code>{playContent?.project.id ?? experienceInfo?.id}</code>
       </div>
@@ -246,9 +270,9 @@ export default function App({ source }: { source: ProjectSource }) {
           store.log("info", `マップ ${id} を作りました。出入口（portals）でほかのマップとつなげます`);
         }} />}
       </div>}
-      {source.kind === "preview" && <div className="side-callout">
-        <b>ブラウザ版</b>
-        <p>作ったものは<b>このブラウザ</b>に自動で保存されます。<button className="link-button" onClick={() => setSection("projects")}>プロジェクト（新しく作る・書き出す）</button>。PCで <code>pnpm studio</code> を起動すると、Codex／Claude Codeと同じファイルを編集できます。</p>
+      {source.kind === "preview" && !noteHidden && <div className="side-callout">
+        <div className="row"><b>ブラウザ版</b><span className="spacer" /><button className="link-button" onClick={hideNote} aria-label="この説明を閉じる" title="閉じる（上の「ブラウザ版」の表示でいつでも分かります）">閉じる</button></div>
+        <p>作ったものは<b>このブラウザ</b>に自動で保存されます。ほかの機械で続けるときは<button className="link-button" onClick={() => setSection("projects")}>ZIPに書き出して</button>持っていきます。</p>
       </div>}
     </nav>
 
@@ -268,7 +292,7 @@ export default function App({ source }: { source: ProjectSource }) {
       </div>}
       {section === "play" && playContent && <PlayPanel store={store} content={playContent} stale={!store.content} systems={store.systems} systemsVersion={store.systemsVersion} source={source} startAt={startAt} startState={playState} />}
       {section === "data" && <DataPanel store={store} diagnostics={isExperience ? [] : store.diagnostics} file={dataFile} onFile={setDataFile} />}
-      {section === "assets" && playContent && <AssetsPanel store={store} content={playContent} images={images} />}
+      {section === "assets" && playContent && <AssetsPanel store={store} content={playContent} images={images} onGo={goToUse} />}
       {section === "world" && playContent && <WorldPanel content={playContent} onOpenMap={id => { setMapId(id); setSelection(null); setSection("map"); }} />}
       {section === "chat" && <ChatPanel store={store} />}
       {section === "character" && playContent && <AssetMakerPanel store={store} content={playContent} />}
@@ -286,7 +310,7 @@ export default function App({ source }: { source: ProjectSource }) {
     <footer className={`console ${consoleOpen ? "is-open" : ""}`}>
       <button className="console-toggle" onClick={() => setConsoleOpen(o => !o)}>
         {consoleOpen ? <ChevronDown size={14} /> : <ChevronUp size={14} />} ログ
-        <span className="muted small">{store.logs[0]?.text}</span>
+        <span className="muted small">{consoleOpen ? `${store.logs.length}件` : store.logs[0]?.text}</span>
       </button>
       {consoleOpen && <ol className="log-list">{store.logs.slice(0, 40).map(entry => <li key={entry.id} className={entry.level}><time>{entry.at.toLocaleTimeString("ja-JP")}</time>{entry.text}</li>)}</ol>}
     </footer>

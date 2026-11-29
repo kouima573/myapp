@@ -18,12 +18,25 @@ function uniqueId(base: string, taken: Iterable<string>) {
 }
 
 /** Structured editors for dialogues and events: lines and choices as forms, conditions / effects as validated JSON. */
+/** A line of a dialogue as plain text (lines can be objects with a face or a condition). */
+const lineText = (l: Dialogue["lines"][number] | undefined) => (l === undefined ? "" : typeof l === "string" ? l : l.text);
+/** What an event does, in a few words: its first message, or the kinds of effects. */
+function eventGist(e: GameEvent): string {
+  const m = e.effects.find(x => x.type === "message") as { text?: string } | undefined;
+  if (m?.text) return m.text;
+  return e.effects.slice(0, 3).map(x => x.type).join("・") || "（何も起きない）";
+}
+
 export default function StoryPanel({ store, content, onOpenFile }: Props) {
   const [kind, setKind] = useState<"dialogue" | "event">("dialogue");
   const [selected, setSelected] = useState<string | null>(null);
+  const [filter, setFilter] = useState("");
   const dPath = content.project.dialoguesPath, ePath = content.project.eventsPath;
   const dialogues = Object.values(content.dialogues);
   const events = Object.values(content.events);
+  const q = filter.trim();
+  const shownD = q ? dialogues.filter(d => [d.speaker, d.id, ...d.lines.map(lineText)].some(t => t.includes(q))) : dialogues;
+  const shownE = q ? events.filter(e => [e.label, e.id, eventGist(e)].some(t => t.includes(q))) : events;
   const editD = (id: string, recipe: (d: Dialogue) => void) => store.updateJson<DialogueFile>(dPath, f => { const d = f.dialogues.find(x => x.id === id); if (d) recipe(d); });
   const editE = (id: string, recipe: (e: GameEvent) => void) => store.updateJson<EventFile>(ePath, f => { const e = f.events.find(x => x.id === id); if (e) recipe(e); });
 
@@ -47,10 +60,11 @@ export default function StoryPanel({ store, content, onOpenFile }: Props) {
         <button className="button" onClick={addDialogue}><Plus size={13} />会話</button>
         <button className="button" onClick={addEvent}><Plus size={13} />イベント</button>
       </div>
-      <div className="side-heading">会話（{dialogues.length}）</div>
-      {dialogues.map(x => <button key={x.id} className={`map-item ${kind === "dialogue" && selected === x.id ? "is-active" : ""}`} onClick={() => { setKind("dialogue"); setSelected(x.id); }}><MessageSquare size={12} /><span>{x.speaker}</span><code className="small">{x.id}</code></button>)}
-      <div className="side-heading">イベント（{events.length}）</div>
-      {events.map(x => <button key={x.id} className={`map-item ${kind === "event" && selected === x.id ? "is-active" : ""}`} onClick={() => { setKind("event"); setSelected(x.id); }}><Zap size={12} /><span>{x.label}</span><code className="small">{x.id}</code></button>)}
+      {(dialogues.length + events.length > 8) && <input className="story-filter" value={filter} onChange={e => setFilter(e.target.value)} placeholder="さがす（話し手・セリフ・名前）" aria-label="会話・イベントをさがす" />}
+      <div className="side-heading">会話（{shownD.length}{filter ? ` / ${dialogues.length}` : ""}）</div>
+      {shownD.map(x => <button key={x.id} title={x.id} className={`map-item story-item ${kind === "dialogue" && selected === x.id ? "is-active" : ""}`} onClick={() => { setKind("dialogue"); setSelected(x.id); }}><MessageSquare size={12} /><span className="story-item-text"><b>{x.speaker}</b><small>{lineText(x.lines[0])}</small></span></button>)}
+      <div className="side-heading">イベント（{shownE.length}{filter ? ` / ${events.length}` : ""}）</div>
+      {shownE.map(x => <button key={x.id} title={x.id} className={`map-item story-item ${kind === "event" && selected === x.id ? "is-active" : ""}`} onClick={() => { setKind("event"); setSelected(x.id); }}><Zap size={12} /><span className="story-item-text"><b>{x.label}</b><small>{eventGist(x)}</small></span></button>)}
     </aside>
 
     <section className="story-editor">

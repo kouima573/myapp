@@ -11,6 +11,7 @@ import {
 import { encodeWav, presetParams, renderSfx, SFX_PRESETS, type SfxPreset } from "../../runtime/src/sfx";
 import { creditLines } from "../../runtime/src/credits";
 import { artPrompt } from "../../schema/src/art";
+import { assetUsage } from "../../schema/src/assetUsage";
 import { loadProjectFromDisk, resolveInside } from "./load";
 
 type Flags = Record<string, string | boolean>;
@@ -151,7 +152,8 @@ export async function addAsset(root: string, flags: Flags, extra: Partial<AssetE
   await fs.mkdir(path.dirname(target), { recursive: true });
   const raw: Record<string, unknown> = {
     id, path: relative, kind, mimeType: kindOfFile.mime, bytes: bytes.length,
-    source: source?.name ?? (origin === "generated" ? "生成" : "自作"),
+    // AI services: record the service really used (--generator), not the catalog's broad category
+    source: (sourceId?.startsWith("ai") && str(flags, "generator")) || (source?.name ?? (origin === "generated" ? "生成" : "自作")),
     license: str(flags, "license") ?? "プロジェクト内素材",
     origin, ...(sourceId ? { sourceId } : {}),
     ...(str(flags, "url") ? { url: str(flags, "url") } : {}),
@@ -247,12 +249,21 @@ async function report(root: string): Promise<number> {
   console.log(`# 容量: ${(size.total / MB).toFixed(2)}MB / 上限 ${budget.maxTotalMB}MB（${pct.toFixed(1)}%）、警告 ${budget.warnTotalMB}MB、1ファイル上限 ${budget.maxFileMB}MB`);
   for (const [kind, bytes] of Object.entries(size.byKind).sort((a, b) => b[1] - a[1])) console.log(`  ${kind.padEnd(10)} ${(bytes / 1024).toFixed(1)}KB`);
   console.log("  大きいファイル: " + size.largest.map(f => `${f.path} ${(f.bytes / 1024).toFixed(0)}KB`).join(" ／ "));
-  console.log("\n# 素材の出どころ");
+  console.log("\n# 素材の出どころと、使っている所");
   const sources = sourcesFor(project);
+  const { readProjectTexts } = await import("./load");
+  const { texts } = await readProjectTexts(root);
+  const usage = assetUsage(texts as Record<string, string>, assets.assets);
   for (const a of assets.assets) {
     const source = a.sourceId ? sources.find(s => s.id === a.sourceId) : undefined;
     const flagsText = [a.creditRequired ? "クレジット必須" : "", a.redistributable ? "" : "再配布不可", a.termsCheckedAt ? `規約確認 ${a.termsCheckedAt}` : a.origin === "site" || a.origin === "purchased" || a.origin === "commission" ? "規約未確認!" : ""].filter(Boolean).join("・");
+    const uses = usage.uses.get(a.id) ?? [];
     console.log(`  ${a.id.padEnd(22)} ${a.kind.padEnd(9)} ${a.origin.padEnd(10)} ${source?.name ?? a.source}${flagsText ? `（${flagsText}）` : ""}`);
+    console.log(`      ${uses.length ? uses.slice(0, 3).map(u => u.label).join(" ／ ") + (uses.length > 3 ? ` ／ ほか${uses.length - 3}か所` : "") : "（使っていない）"}`);
+  }
+  if (usage.unused.length) {
+    const bytes = assets.assets.filter(a => usage.unused.includes(a.id)).reduce((sum, a) => sum + a.bytes, 0);
+    console.log(`\n# 使っていない素材 ${usage.unused.length}点（${(bytes / 1024).toFixed(0)}KB）: ${usage.unused.join(", ")}\n  assets.json から外すと、書き出すゲームが軽くなります（工房の「素材」画面の「一覧から外す」でも）`);
   }
   console.log("\n# クレジット\n" + creditLines(loaded.content).map(l => `  ${l}`).join("\n"));
   return 0;

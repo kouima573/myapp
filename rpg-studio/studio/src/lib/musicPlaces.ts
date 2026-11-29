@@ -14,14 +14,6 @@ export function musicPlaces(content: GameContent): MusicPlace[] {
   ];
 }
 
-/** Where an asset is used as music (maps, battle, victory, enemies' own battle music). */
-export function musicUsage(content: GameContent, assetId: string): string[] {
-  return [
-    ...musicPlaces(content).filter(p => p.current === assetId).map(p => p.label),
-    ...content.database.enemies.filter(e => e.bgm === assetId).map(e => `敵「${e.name}」の戦闘`),
-  ];
-}
-
 /** Sets `assetId` as the music of a place (null clears it). */
 export function setMusicAt(store: ProjectStore, content: GameContent, key: string, assetId: string | null) {
   if (key.startsWith("map:")) {

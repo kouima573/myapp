@@ -14,3 +14,4 @@ export * from "./packPreview";
 export * from "./songCompose";
 export * from "./demo";
 export * from "./gimmicks";
+export * from "./assetUsage";

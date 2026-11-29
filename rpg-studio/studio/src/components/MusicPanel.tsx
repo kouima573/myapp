@@ -5,7 +5,8 @@ import type { Song } from "../../../packages/schema/src/song";
 import { previewSong } from "../../../packages/runtime/src/audio";
 import { songToWav } from "../../../packages/runtime/src/songRender";
 import { download } from "../lib/browserExport";
-import { musicPlaces, musicUsage, setMusicAt } from "../lib/musicPlaces";
+import { musicPlaces, setMusicAt } from "../lib/musicPlaces";
+import { assetUsage } from "@rpg/schema";
 import type { ProjectStore } from "../lib/useProject";
 import SongPanel from "./SongPanel";
 
@@ -53,6 +54,8 @@ function useSampleCheck(store: ProjectStore) {
  */
 export default function MusicPanel({ store, content }: { store: ProjectStore; content: GameContent }) {
   const music = content.assets.assets.filter(a => a.kind === "song" || a.kind === "bgm");
+  // where each song plays: maps, battle, enemies, and effects in events / conversations (playBgm)
+  const usage = useMemo(() => assetUsage(store.texts, content.assets.assets), [store.texts, content.assets.assets]);
   const [way, setWay] = useState<Way>("compose");
   const isSample = useSampleCheck(store);
   const playing = useRef<{ stop(): void } | null>(null);
@@ -78,7 +81,7 @@ export default function MusicPanel({ store, content }: { store: ProjectStore; co
       <header><h3>このゲームの曲</h3><span className="muted small">{music.length}曲</span></header>
       {music.length === 0 ? <p className="muted small">まだ曲がありません。下のやり方から1つ選んで入れてください。</p>
         : <ul className="music-list">{music.map(a => {
-          const used = musicUsage(content, a.id);
+          const used = (usage.uses.get(a.id) ?? []).map(u => u.label);
           return <li key={a.id}>
             <button className="button" onClick={() => void listen(a)}>{playingId === a.id ? <><StopIcon size={12} /> 止める</> : <><Play size={12} /> 試聴</>}</button>
             <b>{a.id}</b>

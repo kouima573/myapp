@@ -158,7 +158,7 @@ export default function DataPanel({ store, diagnostics, file, onFile }: Props) {
             : editing.current ? <span className="text-amber">編集中 — フォーカスを外すか Ctrl/⌘+S で保存</span>
             : store.dirty.has(current) ? <span className="text-amber">保存待ち…</span>
             : <span className="text-green">保存済み</span>}
-          {readOnly && <span className="muted">Previewではシステムコードは読み取り専用です</span>}
+          {readOnly && <span className="muted">ブラウザ版では、システムのコードは見るだけです（手元の工房で編集できます）</span>}
         </div>
         {fileDiagnostics.length > 0 && <ul className="diag-list compact">{fileDiagnostics.map((d, i) => <li key={i} className={d.severity}>{formatDiagnostic(d)}</li>)}</ul>}
       </>}
