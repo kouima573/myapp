@@ -692,7 +692,10 @@ export function checkReferences(content: GameContent, mapFiles: Record<string, s
       });
       for (const code of Object.keys(map.light.tiles ?? {})) if (!content.tileset.tiles.some(t => t.code === code)) warn(file, `light.tiles.${code}`, `光らせるタイル '${code}' はタイル一覧にありません`);
     }
-    (map.weather ?? []).forEach((w, i) => checkCondition(mapFiles[id] ?? id, `weather[${i}].when`, w.when));
+    (map.weather ?? []).forEach((w, i) => {
+      checkCondition(mapFiles[id] ?? id, `weather[${i}].when`, w.when);
+      if (w.region && !map.regions.some(r => r.id === w.region)) err(mapFiles[id] ?? id, `weather[${i}].region`, `領域 '${w.region}' がこのマップにありません`);
+    });
     checkScript(mapFiles[id] ?? id, "", map.script);
     map.entities.forEach(e => e.states.forEach((st, i) => checkScript(mapFiles[id] ?? id, `entities[${e.id}].states[${i}]`, st.script)));
     map.npcs.forEach(n => checkScript(mapFiles[id] ?? id, `npcs[${n.id}]`, n.script));

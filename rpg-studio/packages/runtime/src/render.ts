@@ -197,7 +197,14 @@ export function drawMap(ctx: CanvasRenderingContext2D, o: DrawMapOptions): { ori
   if (map.fog && !o.editor) tiled(ctx, images[map.fog.image], width, height, view.camera.x * TILE * 0.5 - (o.time / 1000) * map.fog.speedX, view.camera.y * TILE * 0.5 - (o.time / 1000) * map.fog.speedY, map.fog.opacity);
   // 天気: rain / snow / fog particles (screen space, drifting with the camera).
   const active = (when: Parameters<typeof evaluate>[0] | undefined) => !when || Boolean(state && evaluate(when, state));
-  if (!o.editor) for (const w of map.weather ?? []) if (active(w.when)) drawWeather(ctx, w, width, height, o.time, view.camera);
+  if (!o.editor) for (const w of map.weather ?? []) {
+    if (!active(w.when)) continue;
+    const region = w.region ? map.regions.find(r => r.id === w.region) : undefined;
+    if (w.region && !region) continue;
+    if (region) { ctx.save(); ctx.beginPath(); ctx.rect(offsetX + region.x * TILE, offsetY + region.y * TILE, region.w * TILE, region.h * TILE); ctx.clip(); }
+    drawWeather(ctx, w, width, height, o.time, view.camera);
+    if (region) ctx.restore();
+  }
   // Time-of-day / atmosphere tints: conditions can read declared project variables or flags.
   const activeTints = o.editor ? [] : (map.tints ?? []).filter(tint => !tint.when || Boolean(state && evaluate(tint.when, state)));
   if (activeTints.length) {

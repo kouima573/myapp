@@ -1006,6 +1006,8 @@ export const MapWeatherSchema = z.object({
   intensity: z.number().min(0).max(1).default(0.6),
   /** Sideways drift (-1 left … 1 right). */
   wind: z.number().min(-1).max(1).default(0.15),
+  /** Only inside this region of the map (outdoors on a map that is half indoors). */
+  region: IdSchema.optional(),
   when: ConditionSchema.optional(),
 }).strict();
 export type MapWeather = z.infer<typeof MapWeatherSchema>;

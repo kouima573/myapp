@@ -1,0 +1,92 @@
+{
+ "columns": 8,
+ "rows": 3,
+ "tiles": [
+  {
+   "name": "線路",
+   "passable": true,
+   "index": 0
+  },
+  {
+   "name": "砂利",
+   "passable": true,
+   "index": 1
+  },
+  {
+   "name": "ホームの縁",
+   "passable": true,
+   "index": 2
+  },
+  {
+   "name": "濡れた石畳",
+   "passable": true,
+   "index": 3
+  },
+  {
+   "name": "水たまり",
+   "passable": true,
+   "index": 4,
+   "stepEffect": "splash"
+  },
+  {
+   "name": "ガス灯",
+   "passable": false,
+   "index": 5
+  },
+  {
+   "name": "ポスターの壁",
+   "passable": false,
+   "index": 6
+  },
+  {
+   "name": "時刻表の壁",
+   "passable": false,
+   "index": 7
+  },
+  {
+   "name": "鉄の柱",
+   "passable": false,
+   "index": 8
+  },
+  {
+   "name": "客車の屋根",
+   "passable": false,
+   "index": 9
+  },
+  {
+   "name": "客車の窓",
+   "passable": false,
+   "index": 10
+  },
+  {
+   "name": "下水の水路",
+   "passable": false,
+   "index": 11
+  },
+  {
+   "name": "排水溝の格子",
+   "passable": true,
+   "index": 12
+  },
+  {
+   "name": "電信機の机",
+   "passable": false,
+   "index": 13
+  },
+  {
+   "name": "新聞の束",
+   "passable": false,
+   "index": 14
+  },
+  {
+   "name": "濡れたレンガ道",
+   "passable": true,
+   "index": 15
+  },
+  {
+   "name": "割れた窓",
+   "passable": false,
+   "index": 16
+  }
+ ]
+}

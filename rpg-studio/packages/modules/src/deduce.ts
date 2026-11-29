@@ -15,6 +15,11 @@ export const DeduceArgsSchema = z.object({
   evidence: z.array(z.object({ id: IdSchema, label: z.string().min(1), text: z.string().default(""), when: ConditionSchema.optional() }).strict()).min(1),
   statements: z.array(z.object({
     speaker: z.string().default(""),
+    /** Face shown beside the speaker's lines (a portrait asset: one row of expressions) and which expression. */
+    portrait: IdSchema.optional(),
+    face: z.number().int().min(0).default(0),
+    /** Expression after the statement is broken (e.g. surprise). */
+    brokenFace: z.number().int().min(0).optional(),
     text: z.string().min(1),
     /** The evidence that breaks this statement (statements without it are true). */
     contradiction: IdSchema.optional(),
@@ -31,7 +36,7 @@ export const DeduceArgsSchema = z.object({
 }).strict();
 export type DeduceArgs = z.infer<typeof DeduceArgsSchema>;
 
-export interface DeduceData { args: DeduceArgs; phase: "statements" | "question"; cursor: number; evidence: number; broken: number[]; lives: number; message: string; speaker: string }
+export interface DeduceData { args: DeduceArgs; phase: "statements" | "question"; cursor: number; evidence: number; broken: number[]; lives: number; message: string; speaker: string; hit?: "broken" | "miss" | null; face?: { portrait: string; index: number } | null }
 
 export function checkDeduce(args: DeduceArgs): string[] {
   const ids = new Set(args.evidence.map(e => e.id));
@@ -50,19 +55,20 @@ export function deduceAct(ctx: SystemContext, d: DeduceData, act: { present?: st
   const text = (s: string) => interpolate(s, ctx.state, { content: ctx.content });
   if (d.phase === "question" && act.answer) {
     if (act.answer === d.args.question!.answer) return { ...d, message: "solved" };
-    return { ...d, lives: d.lives - 1, message: "……違う。もう一度考えよう。", speaker: "" };
+    return { ...d, lives: d.lives - 1, message: "……違う。もう一度考えよう。", speaker: "", hit: "miss", face: null };
   }
   const st = d.args.statements[d.cursor];
   if (!st) return d;
-  if (act.press) return { ...d, message: text(st.press || "……それ以上は答えてくれない。"), speaker: st.speaker };
+  const face = (index: number) => (st.portrait ? { portrait: st.portrait, index } : null);
+  if (act.press) return { ...d, message: text(st.press || "……それ以上は答えてくれない。"), speaker: st.speaker, hit: null, face: face(st.face) };
   if (act.present) {
     if (!shown(ctx, d).some(e => e.id === act.present)) return d;
     if (st.contradiction === act.present && !d.broken.includes(d.cursor)) {
-      const next = { ...d, broken: [...d.broken, d.cursor], message: text(st.broken), speaker: st.speaker };
+      const next: DeduceData = { ...d, broken: [...d.broken, d.cursor], message: text(st.broken), speaker: st.speaker, hit: "broken", face: face(st.brokenFace ?? st.face) };
       if (remaining(next).length) return next;
       return d.args.question ? { ...next, phase: "question", cursor: 0 } : { ...next, message: "solved" };
     }
-    return { ...d, lives: d.lives - 1, message: "その証拠では崩せない……", speaker: "" };
+    return { ...d, lives: d.lives - 1, message: "その証拠では崩せない……", speaker: "", hit: "miss", face: null };
   }
   return d;
 }
@@ -84,10 +90,10 @@ export default defineSystem({
         if (input.type === "cancel" || value.quit) return finish(ctx, d.args, "quit", "推理を中断した。");
         const ev = shown(ctx, d);
         const count = d.phase === "question" ? d.args.question!.options.length : d.args.statements.length;
-        if (input.type === "up" || input.type === "down") return { data: { ...d, cursor: (d.cursor + (input.type === "up" ? -1 : 1) + count) % count } };
+        if (input.type === "up" || input.type === "down") return { data: { ...d, hit: null, cursor: (d.cursor + (input.type === "up" ? -1 : 1) + count) % count } };
         if (input.type === "left" || input.type === "right") return { data: { ...d, evidence: (d.evidence + (input.type === "left" ? -1 : 1) + Math.max(1, ev.length)) % Math.max(1, ev.length) } };
         let next = d;
-        if (typeof value.cursor === "number") next = { ...d, cursor: value.cursor };
+        if (typeof value.cursor === "number") next = { ...d, cursor: value.cursor, hit: null };
         if (typeof value.evidence === "number") return { data: { ...next, evidence: value.evidence } };
         if (d.phase === "question" && (input.type === "confirm" || typeof value.answer === "string")) next = deduceAct(ctx, next, { answer: typeof value.answer === "string" ? value.answer : d.args.question!.options[next.cursor]!.id });
         else if (value.press) next = deduceAct(ctx, next, { press: true });
@@ -115,12 +121,34 @@ export default defineSystem({
           d.args.question!.options.forEach((o, i) => { const b = button(o.label, () => view.send({ type: "custom", value: { answer: o.id } }), i === d.cursor); b.classList.add("wrap"); main.appendChild(b); });
         }
         const bottom = h("div", "display:grid;grid-template-columns:1fr 1fr;gap:2%");
-        const msg = h("div", "padding:.6em .9em;min-height:5em;white-space:pre-wrap;line-height:1.6", undefined, "rpg-window");
-        if (d.speaker) msg.appendChild(h("div", "color:var(--rpg-accent);font-size:.85em", d.speaker));
-        msg.appendChild(h("div", "", d.message));
+        const msg = h("div", "padding:.6em .9em;min-height:5em;white-space:pre-wrap;line-height:1.6;display:flex;gap:.8em;align-items:flex-start", undefined, "rpg-window");
+        // the speaker's face: the statement being looked at (or the one that just answered)
+        const st = d.phase === "statements" ? d.args.statements[d.cursor] : undefined;
+        const faceOf = d.face ?? (st?.portrait ? { portrait: st.portrait, index: st.face } : null);
+        const asset = faceOf ? view.content.assets.assets.find(a => a.id === faceOf.portrait) : undefined;
+        const url = faceOf ? view.assetUrl(faceOf.portrait) : undefined;
+        if (asset && url) {
+          const cols = asset.columns ?? 1, rows = asset.rows ?? 1, i = Math.min(faceOf!.index, cols * rows - 1);
+          const img = h("div", `flex:0 0 auto;width:4.6em;height:4.6em;border-radius:6px;border:2px solid var(--rpg-edge);background:#0b0d0c url("${url}") no-repeat;background-size:${cols * 100}% ${rows * 100}%;background-position:${cols > 1 ? ((i % cols) / (cols - 1)) * 100 : 0}% ${rows > 1 ? (Math.floor(i / cols) / (rows - 1)) * 100 : 0}%;image-rendering:pixelated`);
+          msg.appendChild(img);
+        }
+        const words = h("div", "flex:1;min-width:0");
+        if (d.speaker) words.appendChild(h("div", "color:var(--rpg-accent);font-size:.85em", d.speaker));
+        words.appendChild(h("div", "", d.message));
+        msg.appendChild(words);
+        // the moment a statement breaks (or a wrong guess costs a life)
+        if (d.hit) {
+          const banner = h("div", `position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);padding:.25em .9em;font-size:2.1em;font-weight:700;letter-spacing:.12em;border-radius:8px;pointer-events:none;animation:rpg-deduce-hit .9s ease-out both;${d.hit === "broken" ? "color:#ffd27a;background:rgba(20,16,8,.85);border:2px solid #ffd27a;text-shadow:0 0 12px rgba(255,190,90,.8)" : "color:#ff8a7a;background:rgba(24,8,8,.85);border:2px solid #ff8a7a"}`, d.hit === "broken" ? "崩れた！" : "崩せない……");
+          const style = h("style", "", "@keyframes rpg-deduce-hit{0%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}25%{opacity:1;transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0}}[data-reduced-motion=true] div{animation:none!important}");
+          root.append(style, banner);
+        }
         const ev = h("div", "padding:.5em .7em;display:flex;flex-direction:column;gap:.2em;font-size:.82em;overflow:auto;max-height:12em", undefined, "rpg-window");
         ev.appendChild(h("div", "color:var(--rpg-dim)", "証拠（←→で選ぶ）"));
-        shown(ctx, d).forEach((e, i) => { const b = button(e.label, () => view.send({ type: "custom", value: { evidence: i } }), i === d.evidence); if (e.text) b.title = e.text; ev.appendChild(b); });
+        const list = shown(ctx, d);
+        list.forEach((e, i) => { const b = button(e.label, () => view.send({ type: "custom", value: { evidence: i } }), i === d.evidence); if (e.text) b.title = e.text; ev.appendChild(b); });
+        // what the chosen evidence says, so the player can reason without opening the notebook
+        const chosen = list[d.evidence];
+        if (chosen?.text) ev.appendChild(h("div", "margin-top:.3em;padding:.35em .5em;border-left:3px solid var(--rpg-accent);color:var(--rpg-text);white-space:normal;line-height:1.5", `${chosen.label}：${interpolate(chosen.text, view.state, { content: view.content })}`));
         if (d.phase === "statements") {
           const tools = h("div", "display:flex;gap:.4em;margin-top:.3em");
           tools.append(button("つきつける（決定）", () => view.send({ type: "custom", value: { present: true } })), button("問いただす", () => view.send({ type: "custom", value: { press: true } })));

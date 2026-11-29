@@ -953,6 +953,12 @@
             "minimum": -1,
             "maximum": 1
           },
+          "region": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96,
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
           "when": {
             "$ref": "#/$defs/__schema0"
           }
