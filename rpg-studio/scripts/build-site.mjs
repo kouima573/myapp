@@ -19,49 +19,129 @@ await copy("dist/game/genre-gallery", "gallery");
 await copy("dist/runtime", "runtime");
 await fs.copyFile(path.join(root, "studio", "public", "favicon.svg"), path.join(out, "favicon.svg")).catch(() => {});
 
+// 共有したとき（note・X など）に出る絵と説明。og:image は絶対URLが要るので、公開先のURLを SITE_URL で渡す（既定は Cloudflare Pages の名前）。
+const siteUrl = (process.env.SITE_URL || "https://rpg-studio.pages.dev").replace(/\/+$/, "");
+const SITE_DESC = "思いついたゲームを、ブラウザだけで形にする工房。インストール不要・無料。発想を書くと使える部品が見つかり、ChatGPT・Claude などに頼む文も作れます。作ったものはこのブラウザに保存され、遊べる形で書き出せます。";
+const ogTags = (title, pagePath) => `<meta name="description" content="${SITE_DESC}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="RPGシステム工房"><meta property="og:title" content="${title}">
+<meta property="og:description" content="${SITE_DESC}"><meta property="og:url" content="${siteUrl}${pagePath}"><meta property="og:image" content="${siteUrl}/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${SITE_DESC}"><meta name="twitter:image" content="${siteUrl}/og.jpg">`;
+for (const f of await fs.readdir(path.join(root, "site")).catch(() => [])) await fs.copyFile(path.join(root, "site", f), path.join(out, f));
+// the studio and the sample games get the same share card
+for (const [dir, title] of [["studio", "RPGシステム工房（ブラウザ版）"], ["play", "森境の小さな冒険 — RPGシステム工房の見本"], ["gallery", "ジャンルの回廊 — RPGシステム工房の見本"]]) {
+  const file = path.join(out, dir, "index.html");
+  const html = await fs.readFile(file, "utf8").catch(() => null);
+  if (html && !html.includes("og:title")) await fs.writeFile(file, html.replace("</head>", `${ogTags(title, `/${dir}/`)}\n</head>`));
+}
+
+const pageStyle = `:root{color-scheme:dark;--bg:#111511;--card:#192019;--line:#2c362c;--text:#e8eee6;--muted:#a9b5a6;--accent:#f0b450}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 system-ui,"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif}
+main{max-width:920px;margin:0 auto;padding:40px 16px 56px}h1{font-size:32px;line-height:1.3;margin:0 0 6px}h2{font-size:21px;margin:44px 0 10px}h3{font-size:17px;margin:0 0 4px;color:var(--accent)}
+p,li{color:var(--muted)}a{color:var(--accent)}.lead{font-size:20px;color:var(--text);margin:6px 0 10px}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:44px;height:44px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 26px}.cta a{display:inline-block;padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:700;border:1px solid var(--accent)}
+.cta .go{background:var(--accent);color:#1b1608}.cta .sub{color:var(--accent)}
+.shot{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}@media(max-width:420px){.grid.two{grid-template-columns:1fr}}
+.card{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.card p{margin:4px 0 0;font-size:15px}
+a.card{display:block;text-decoration:none;color:var(--text)}a.card:hover{border-color:var(--accent)}
+ol.steps{padding-left:1.4em}ol.steps li{margin:6px 0}
+.note{border-left:3px solid var(--accent);padding:4px 14px;margin:14px 0;background:var(--card);border-radius:0 8px 8px 0}
+figure{margin:16px 0}figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}footer a{margin-right:14px}`;
+
 await fs.writeFile(path.join(out, "index.html"), `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RPGシステム工房</title><link rel="icon" href="favicon.svg">
-<meta name="description" content="発想がそのままRPGになる、AIエージェントと一緒に使うRPG制作ツール。">
-<style>
-:root{color-scheme:dark;--bg:#111511;--card:#192019;--line:#2c362c;--text:#e8eee6;--muted:#9aa898;--accent:#f0b450}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,"Hiragino Sans","Yu Gothic UI",sans-serif}
-main{max-width:860px;margin:0 auto;padding:48px 16px}h1{font-size:30px;margin:0 0 4px}p{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:28px 0}
-a.card{display:block;padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);text-decoration:none}
-a.card:hover{border-color:var(--accent)}a.card b{display:block;font-size:18px;margin-bottom:4px;color:var(--accent)}
-code{background:#0c100c;padding:2px 6px;border-radius:4px}small{color:var(--muted)}
-h2{font-size:20px;margin:36px 0 4px}.steps{color:var(--muted);padding-left:1.3em}.steps li{margin:4px 0}
-.prompt{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px 14px;margin:12px 0}
-.prompt pre{white-space:pre-wrap;margin:0 0 10px;font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--text)}
-.prompt button{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
-</style></head><body><main>
-<h1>RPGシステム工房</h1>
-<p>発想がそのままRPGになる制作ツール。Codex や Claude Code などのAIエージェントと会話しながら、マップ・会話・戦闘・独自の仕組み・素材まで作れます。</p>
-<div class="grid">
-<a class="card" href="./play/"><b>見本ゲームを遊ぶ</b>森境の小さな冒険（種族・動詞・ジャンルモジュール・スクリプトの見本）</a>
-<a class="card" href="./gallery/"><b>ジャンルの回廊</b>26種のジャンルモジュールと内蔵素材ライブラリの見本</a>
-<a class="card" href="./studio/"><b>工房を開く（ブラウザ版）</b>インストール不要。作ったゲームはこのブラウザに保存され、遊べる形のZIPで書き出せます</a>
-</div>
-<h2>AIと作ってみる</h2>
-<p>このツールは、Codex や Claude Code などのAIに「こんなゲームにして」と話しかけて作るのがいちばん楽です。工房の画面はほとんど開かなくても大丈夫。</p>
-<ol class="steps">
-<li>工房一式を手元に用意し、フォルダで <code>pnpm install</code>（Node.js 22 以上・pnpm）。</li>
-<li>そのフォルダを Claude Code や Codex で開く（AGENTS.md に作業ルールが書いてあり、AIが自動で読みます）。</li>
-<li>下の依頼文をコピーし、末尾に発想・今回の依頼・作り方の希望を必要な分だけ書いて送る。</li>
-</ol>
-<div class="prompt"><pre id="ask">docs/idea-to-game.md と、今回の依頼に関係する既存資料を必要な範囲で確認して。作り手が指定した制作段階・ゲーム内の開始地点・作り方・今回の到達点に合わせて進めて。依頼されていない資料の要約や準備工程は挟まず、方法を一つに決めつけないで。
-既存プロジェクトがあれば、頼まれた範囲で続きを作る。新規プロジェクトが必要な場合だけ pnpm rpg new my-game で技術的な土台を作る。IDEA.md は現在の意図を記録した資料なので、今回の明示的な依頼が古い記述と違う場合は今回の依頼を優先する。頼まれていない作業カード・仕様書・試作品・プロローグ・チュートリアル・最小の遊べる形を追加しない。作り方は、組み合わせる・途中で変える・例にない方法を使うことも含めて私の希望に従う。
-素材が必要なら、私が用意した素材や指定した制作方法を優先して。候補探しを頼んだ場合は、候補を番号つきで見せて。依頼された段階に合う方法で確かめ、実施内容は希望した形式で報告して。ゲームを作った場合だけ、遊び方を3行で教えて。
+<title>RPGシステム工房 — 思いついたゲームを、ブラウザだけで形にする</title><link rel="icon" href="favicon.svg">
+${ogTags("RPGシステム工房 — 思いついたゲームを、ブラウザだけで形にする", "/")}
+<style>${pageStyle}</style></head><body><main>
+<div class="brand"><img src="favicon.svg" alt=""><h1>RPGシステム工房</h1></div>
+<p class="lead">思いついたゲームを、ブラウザだけで形にする工房。</p>
+<p>インストール不要・無料。マップを塗って人を置き、会話や戦闘、育成のしかけまで作れます。ChatGPT・Claude などのAIに頼む文も工房が作り、返事は工房が確かめてから取り込みます。作ったものはこのブラウザの中に保存され、遊べる形で書き出せます。</p>
+<div class="cta"><a class="go" href="./studio/">工房を開く</a><a class="sub" href="./play/">見本のゲームを遊ぶ</a></div>
+<figure><img class="shot" src="shot-map.jpg" alt="工房のマップの画面。村のマップに人物や出入口が置かれている" width="1440" height="900"><figcaption>マップを塗って、人や宝箱を置く。置いた場所からすぐ遊べます。</figcaption></figure>
 
-発想・今回の依頼・作り方の希望：（例）眠ると夢の中の町に行ける。夢で見つけた物は、起きると少しだけ形を変えて手元に残る。まず会話しながら世界の仕組みを探りたい。</pre>
-<button type="button" id="copy">依頼文をコピー</button></div>
-<p><small><b>ChatGPT などのチャットで作る場合</b>（インストール不要）: <a href="./studio/">ブラウザ版の工房</a>で、作り方に応じて作業カードを使う方法と、カードなしで直接依頼する方法を選べます。返事は貼り戻して検証し、できたら「遊べる形で書き出す」でZIPにできます（itch.io なら HTML のゲームとしてそのままアップロード）。独自コードやエンジンの変更は Codex（おすすめ）や Claude Code で。台本・仕様書などの資料は、必要なものだけ使ってください。</small></p>
-<p><small>工房（Preview）の「発想」画面でも、発想シートからAI向けの依頼文を作れます。段階別の見本は <code>pnpm rpg new &lt;名前&gt; --stage 1</code>（会話）・<code>2</code>（+戦闘と宝箱）・<code>3</code>（+鍵と門・エンディング）。</small></p>
-<script>document.getElementById("copy").addEventListener("click",function(){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById("ask").textContent);this.textContent="コピーしました";});</script>
-<p><small>ブラウザ版の作品は、そのブラウザの中だけに保存されます。ときどき「プロジェクトをZIPで書き出す」で手元に残してください。独自のコード（TypeScript）を書く・大きなゲームを作るときは、手元で <code>pnpm studio</code> を起動します。<br>
-見本の素材はすべて内蔵ジェネレーター・AI生成・内蔵効果音／楽譜BGMによるもので、第三者のサイト素材は含みません。</small></p>
-<p id="site-version"><small>版: ${siteVersion || "（不明）"}　ビルド: ${builtAt}（日本時間）</small></p>
+<h2>できること</h2>
+<div class="grid two">
+<div class="card"><h3>発想から始める</h3><p>「夜だけ開く郵便局」のように書くと、使える部品（お使い・時間・推理…）が見つかり、マップに置いてすぐ試せます。</p></div>
+<div class="card"><h3>AIと作る</h3><p>ルールやスキルボード、敵や会話まで、ChatGPT・Claude などに頼む文を工房が作ります。返事を貼ると、形の確認と自動テストをしてから取り込みます。</p></div>
+<div class="card"><h3>絵と音</h3><p>キャラクター・敵・タイル・戦闘背景・曲を、部品や場面を選んで作れます。どの素材をどこで使っているか、売ってよいかも一覧で分かります。</p></div>
+<div class="card"><h3>遊べる形で公開</h3><p>できたゲームは、ブラウザで遊べるZIPに書き出せます。itch.io などに載せる手順も工房が案内します。</p></div>
+</div>
+<figure><img class="shot" src="shot-ai.jpg" alt="スキルボードの画面で、AIの返事を確かめた結果が出ている" width="1440" height="900" loading="lazy"><figcaption>AIの返事を貼ると、工房が確かめてから取り込みます。1回の「元に戻す」で、取り込む前に戻れます。</figcaption></figure>
+<div class="note"><p>工房の中でAIは動きません。依頼文を自分で ChatGPT・Claude などに貼って使います。工房から外のサービスには何も送りません。</p></div>
+
+<h2>はじめ方</h2>
+<ol class="steps">
+<li>「<a href="./studio/">工房を開く</a>」を押す（パソコンのブラウザがおすすめです）</li>
+<li>作りたいゲームをひとことで書いて「この発想で作りはじめる」を押す</li>
+<li>「はじめての5分」の手順どおりに進めると、話しかけられる人がいる1場面が遊べます</li>
+</ol>
+<figure><img class="shot" src="shot-idea.jpg" alt="発想ノートの画面。書いた発想に使える部品が右に並んでいる" width="1440" height="900" loading="lazy"><figcaption>発想ノートに書いた言葉から、使える部品やジャンルの作り方が見つかります。</figcaption></figure>
+
+<h2>見本</h2>
+<div class="grid">
+<a class="card" href="./play/"><h3>森境の小さな冒険</h3><p>工房で作った見本のRPG。種族選び・会話・戦闘・調べる／押すなどの動作・スクリプトが入っています。</p></a>
+<a class="card" href="./gallery/"><h3>ジャンルの回廊</h3><p>ノベル・パズル・リズム・推理など、26種類の遊び方を1つの回廊で試せる見本です。</p></a>
+</div>
+
+<h2>安心して使うために</h2>
+<ul>
+<li>作ったものは、使っている端末のブラウザの中に保存されます。工房の運営側には送られません。</li>
+<li>ブラウザのデータを消すと作品も消えます。ときどき「ZIPに書き出す」で手元に残してください。</li>
+<li>詳しくは「<a href="./about.html">使い方の約束</a>」（データの扱い・AI・作ったものの権利・推奨環境）をご覧ください。</li>
+</ul>
+<footer><a href="./about.html">使い方の約束</a><a href="./studio/">工房を開く</a><span id="site-version">版: ${siteVersion || "（不明）"}　ビルド: ${builtAt}（日本時間）</span></footer>
+</main></body></html>
+`);
+
+await fs.writeFile(path.join(out, "about.html"), `<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>使い方の約束 — RPGシステム工房</title><link rel="icon" href="favicon.svg">
+${ogTags("使い方の約束 — RPGシステム工房", "/about.html")}
+<style>${pageStyle}</style></head><body><main>
+<p><a href="./">← RPGシステム工房</a></p>
+<h1>使い方の約束</h1>
+<p>RPGシステム工房を安心して使っていただくための説明です。</p>
+
+<h2>データの扱い</h2>
+<ul>
+<li>作ったゲームのデータ（文章・絵・音）は、使っているブラウザの保存領域（IndexedDB）に保存されます。工房の運営側のサーバーへ送る仕組みはありません。</li>
+<li>工房のページは、外部のサービスに接続しません。素材サイトや音楽AIなどのリンクを自分で開いたときだけ、そのサイトに移ります。</li>
+<li>工房のページにアクセス解析の仕組みは入れていません。配信元（Cloudflare Pages）には、一般的なアクセスの記録が残ります。</li>
+<li>保存はこの端末・このブラウザだけです。ほかのブラウザやパソコンで続けるときは「ZIPに書き出す」で持っていき、「作ったゲームを取り込む」で開きます。ブラウザのデータを消すと作品も消えるので、大事な作品はZIPで手元に残してください。</li>
+</ul>
+
+<h2>AIについて</h2>
+<ul>
+<li>工房の中でAIは動きません。「AIで作る」「チャットで作る」は、AIに貼る依頼文を作り、返ってきた答えを確かめて取り込む道具です。</li>
+<li>依頼文には、作品の内容（発想ノートや今のデータ）が入ります。どのAIサービスに貼るかはご自身で選び、そのサービスの規約に従ってください。</li>
+<li>取り込む前に、工房が形の確認と自動テストをします。取り込んだあとも「元に戻す」で取り込む前に戻せます。</li>
+</ul>
+
+<h2>作ったものの権利</h2>
+<ul>
+<li>作ったゲームの権利は、作った人のものです。</li>
+<li>工房の部品で作った絵や曲（キャラクター作り・敵作り・タイル作り・おまかせ作曲など）は、ゲームに使うのも、売るのも自由です。</li>
+<li>AIで作った絵や、素材サイト・購入した素材は、それぞれの規約に従います。工房は「売ってよいか」を確かめて記録する手助けをしますが、最終的な判断はご自身でお願いします。</li>
+<li>書き出したゲームのクレジットには、工房のライセンス表示（MITライセンス）が入ります。</li>
+<li>ほかの人の作品やキャラクター・名前をまねたゲームは作らないでください。権利を侵害するおそれがあります。</li>
+</ul>
+
+<h2>推奨環境</h2>
+<ul>
+<li>パソコンの Chrome・Edge（最新版）で動作を確かめています。Safari・Firefox でも動く作りですが、うまく動かないときはお知らせください。</li>
+<li>スマホ・タブレットでも開けます。画面が小さいので、見る・試遊する・軽く直す、に向いています。</li>
+</ul>
+
+<h2>そのほか</h2>
+<ul>
+<li>工房は無料で、現状のまま提供します（MITライセンス・無保証）。</li>
+<li>感想や不具合は、紹介記事（note）のコメントでお知らせください。</li>
+</ul>
+<footer><a href="./">トップへ</a><a href="./studio/">工房を開く</a><span>版: ${siteVersion || "（不明）"}　ビルド: ${builtAt}（日本時間）</span></footer>
 </main></body></html>
 `);
 await fs.writeFile(path.join(out, "_headers"), `/*

@@ -112,7 +112,7 @@ pnpm rpg asset gen-sfx --project projects/<id> --preset confirm --seed 3 --id sf
 ```
 
 - 音符: `音名(＋#/b)オクターブ/長さ`。長さは 1・2・4・8・16・32 で、`.` を付けると付点。`R` は休符、`x` は打楽器（ノイズ）。`|` は小節の区切りで、読みやすさのためだけにあります。
-- 音色: `square` `pulse25` `pulse12`（ファミコン風）、`triangle`（ベース向き）、`sawtooth`、`sine`、`noise`（打楽器）。トラックは最大8つ。
+- 音色: `square` `pulse25` `pulse12`（8ビット風）、`triangle`（ベース向き）、`sawtooth`、`sine`、`noise`（打楽器）。トラックは最大8つ。
 - 各トラックの長さ（拍数）をそろえると、きれいにループします。`rpg validate` が書き間違いの位置を教えます。
 - 割り当て先: マップの `bgm`、敵の `bgm`、`project.json` › `audio.battle`、または効果 `playBgm`。
 - 既存曲の旋律を写さないでください。

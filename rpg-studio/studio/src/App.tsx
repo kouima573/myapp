@@ -36,6 +36,8 @@ import CodeFinder from "./components/CodeFinder";
 import ConflictDialog from "./components/ConflictDialog";
 import { useProject } from "./lib/useProject";
 import { autoId } from "./lib/autoId";
+import { exportProjectZip } from "./lib/backup";
+import ErrorBoundary from "./components/ErrorBoundary";
 import type { PreviewSource, ProjectSource } from "./lib/source";
 
 type Section = "idea" | "experience" | "map" | "story" | "rules" | "database" | "scripts" | "pixel" | "library" | "play" | "data" | "assets" | "checks" | "history" | "world" | "search" | "tutorial" | "song" | "skills" | "help" | "chat" | "projects" | "character";
@@ -89,10 +91,21 @@ function editorContent(texts: Record<string, string>, base: GameContent | null):
 
 export default function App({ source }: { source: ProjectSource }) {
   const store = useProject(source);
+  const [saveFailed, setSaveFailed] = useState<string | null>(null);
   useEffect(() => {
     if (source.kind !== "preview") return;
-    (source as PreviewSource).onSaved = (state, message) => { if (state === "error") store.log("error", `このブラウザに保存できません: ${message ?? ""}（「プロジェクト」画面からZIPで書き出して残してください）`); };
+    (source as PreviewSource).onSaved = (state, message) => {
+      if (state === "error") { setSaveFailed(message ?? "原因不明"); store.log("error", `このブラウザに保存できません: ${message ?? ""}（左下の「ZIPに書き出す」で残してください）`); }
+      else if (state === "saved") setSaveFailed(null);
+    };
   }, [source, store]);
+  // problems outside the screens (a failed load, an async error) also reach the log
+  useEffect(() => {
+    const onError = (e: ErrorEvent) => store.log("error", `問題が起きました: ${e.message}`);
+    const onRejection = (e: PromiseRejectionEvent) => store.log("error", `問題が起きました: ${e.reason instanceof Error ? e.reason.message : String(e.reason)}`);
+    window.addEventListener("error", onError); window.addEventListener("unhandledrejection", onRejection);
+    return () => { window.removeEventListener("error", onError); window.removeEventListener("unhandledrejection", onRejection); };
+  }, [store]);
   const [section, setSection] = useState<Section>(() => {
     const wanted = source.kind === "preview" ? takeOpenSection() : null;
     return SECTIONS.some(s => s.id === wanted) ? wanted as Section : "idea";
@@ -255,6 +268,11 @@ export default function App({ source }: { source: ProjectSource }) {
         <span className={`pill ${store.dirty.size ? "warn" : ""}`} title={[...store.dirty].join("\n")}><Save size={12} />{store.dirty.size ? `保存待ち ${store.dirty.size}` : "保存済み"}</span>
       </div>
     </header>
+    {saveFailed && <div className="save-failed-banner" role="alert">
+      <b>このブラウザに保存できていません</b>
+      <span>空き容量が足りない・プライベートブラウズ・ブラウザの設定などが原因です（{saveFailed}）。今の作品を、ZIPに書き出して手元に残してください。</span>
+      <button className="button primary" onClick={() => void exportProjectZip(store).then(r => store.log("ok", `${r.name} を書き出しました`), e => store.log("error", String(e)))}>ZIPに書き出す</button>
+    </div>}
     {sampleMode && <div className="sample-banner" role="status">
       <b>{sampleMode === "sample" ? "見本（お手本・テスト用）を開いています" : "見本のコピーを編集しています（テスト用）"}</b>
       <span>{sampleMode === "sample" ? "あなたの作品ではありません。書き換えると「見本のコピー」として別に保存されます。" : "見本から作ったコピーです。自分の作品は、空の状態から作るのがおすすめです。"}</span>
@@ -305,6 +323,17 @@ export default function App({ source }: { source: ProjectSource }) {
         {ART_TABS.filter(t => visibleSections.some(s => s.id === t.id)).map(t => <button key={t.id} role="tab" aria-selected={section === t.id} className={`sub-tab ${section === t.id ? "is-active" : ""}`} onClick={() => setSection(t.id)}>{t.label}</button>)}
       </div>}
       <ScreenGuide key={section} section={section} onGo={s => setSection(s as Section)} />
+      <ErrorBoundary key={`panel-${section}`} onError={error => store.log("error", `この画面で問題が起きました: ${error.message}`)} fallback={(error, reset) => <div className="panel-crash" role="alert">
+        <h3>この画面を表示できませんでした</h3>
+        <p className="muted">作ったものはこのブラウザに保存されたままです。ほかの画面は使えます。念のため、今の作品をZIPに書き出しておくと安心です。</p>
+        <code className="small">{error.message}</code>
+        <div className="row">
+          <button className="primary" onClick={reset}>もう一度表示する</button>
+          <button onClick={() => setSection("idea")}>発想の画面へ</button>
+          {source.kind === "preview" && <button onClick={() => void exportProjectZip(store).then(r => store.log("ok", `${r.name} を書き出しました`), e => store.log("error", String(e)))}>作品をZIPに書き出す</button>}
+          <button onClick={() => location.reload()}>読み込み直す</button>
+        </div>
+      </div>}>
       {section === "idea" && <IdeaPanel store={store} content={playContent} onGo={s => setSection(s as Section)} />}
       {section === "experience" && isExperience && <ExperiencePanel store={store} source={source} />}
       {section === "story" && playContent && <StoryPanel store={store} content={playContent} onOpenFile={openFile} />}
@@ -332,6 +361,7 @@ export default function App({ source }: { source: ProjectSource }) {
       {section === "history" && <HistoryPanel store={store} source={source} />}
       {section === "checks" && <ChecksPanel store={store} diagnostics={store.diagnostics} onOpenFile={openFile} onGo={goToUse} onPlayState={st => { setPlayState({ state: st, nonce: Date.now() }); setSection("play"); }} />}
       {!editContent && !isExperience && section !== "data" && section !== "checks" && section !== "chat" && section !== "projects" && <div className="empty">プロジェクトが一度も検証を通っていません。「検証」と「データ」で問題を直してください。</div>}
+      </ErrorBoundary>
     </section>
 
     <footer className={`console ${consoleOpen ? "is-open" : ""}`}>
