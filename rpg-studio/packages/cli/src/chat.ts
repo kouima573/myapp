@@ -4,6 +4,7 @@
  *   card add --id … --title … [--goal … --links a,b --test <名前> --check "…"]   カードを足す
  *   card set <id> --status todo|doing|done
  *   plan [--max 10]               発想・台本・仕様からカードを作ってもらう依頼文
+ *   focus <画面> "<頼みたいこと>" [--map <ID>]   画面ごとの依頼文（スキルボード・ルール・敵・アイテム・会話・マップ・全体設定…）
  *   pack <カードID>               そのカードの依頼パック（AIに貼る文章）
  *   apply <返事のファイル|-> [--write]   AIの返事（```rpg-change）を当てはめて検証・自動テスト。--write で保存
  * 中身は packages/schema/src/chat.ts（工房と共用）。
@@ -11,7 +12,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import {
-  applyChangeSet, cardPack, fixPack, loadProjectContent, parseChangeSet, planPack, proposalChecks, readTodo, statusLabel, TODO_FILE, TodoCardSchema, writeTodo,
+  AI_FOCUS, applyChangeSet, cardPack, fixPack, focusPack, loadProjectContent, parseChangeSet, planPack, proposalChecks, readTodo, statusLabel, TODO_FILE, TodoCardSchema, writeTodo,
   type ChangeSet, type GameContent, type Texts,
 } from "../../schema/src/index";
 import { ScenarioSchema, runScenario } from "../../engine/src/scenario";
@@ -110,6 +111,13 @@ export async function cmdChat(sub: string | undefined, args: string[], flags: Fl
 
   if (sub === "plan") { console.log(planPack(texts, { max: Number(flags.max) || 10 })); return 0; }
 
+  if (sub === "focus") {
+    const focus = AI_FOCUS.find(f => f.id === args[0]);
+    if (!focus) { console.log(`ERROR 画面を指定してください: ${AI_FOCUS.map(f => `${f.id}（${f.label}）`).join("、")}`); return 2; }
+    console.log(focusPack(texts, focus.id, args.slice(1).join(" "), { mapId: str(flags, "map") }));
+    return 0;
+  }
+
   if (sub === "pack") {
     const id = args[0];
     if (!id || !bundle.cards.some(c => c.id === id)) { console.log(`ERROR 作業カードのIDを指定してください（pnpm rpg chat cards で一覧）`); return 2; }
@@ -147,11 +155,12 @@ export async function cmdChat(sub: string | undefined, args: string[], flags: Fl
     return 0;
   }
 
-  console.log(`rpg chat <cards|card|plan|pack|apply> --project <dir>   チャットのAI（ChatGPTなど）と作る
+  console.log(`rpg chat <cards|card|plan|focus|pack|apply> --project <dir>   チャットのAI（ChatGPTなど）と作る
   cards                                         作業カードの一覧
   card add --id <id> --title "…" [--goal "…" --links dialogue:elder,npc:village/elder --test <名前> --check "…"]
   card set <id> --status todo|doing|done
   plan [--max 10]                               IDEA.md・SCRIPT.md・SPEC.md からカードを作ってもらう依頼文
+  focus <画面> "<頼みたいこと>" [--map <マップID>]  画面ごとの依頼文（${AI_FOCUS.map(f => f.id).join("・")}）
   pack <カードID>                               そのカードの依頼文（AIに貼る）
   apply <返事のファイル|-> [--write]             AIの返事を当てはめて検証・自動テスト（--write で保存）`);
   return sub ? 2 : 0;

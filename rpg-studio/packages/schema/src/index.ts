@@ -15,3 +15,5 @@ export * from "./songCompose";
 export * from "./demo";
 export * from "./gimmicks";
 export * from "./assetUsage";
+export * from "./aiFocus";
+export * from "./describe";

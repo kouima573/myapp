@@ -1,15 +1,13 @@
 import { useMemo, useState } from "react";
-import { ClipboardCopy, MessagesSquare, Plus, Trash2, CheckCircle2, XCircle, FileText } from "lucide-react";
+import { ClipboardCopy, MessagesSquare, Plus, Trash2, CheckCircle2, FileText } from "lucide-react";
 import {
-  applyChangeSet, cardPack, directPack, fixPack, LINK_KINDS, loadProjectContent, parseChangeSet, planPack, proposalChecks, readTodo, SCRIPT_TEMPLATE, SPEC_TEMPLATE,
-  statusLabel, TODO_FILE, TodoCardSchema, writeTodo, type ChangeSet, type TodoCard,
+  cardPack, directPack, LINK_KINDS, planPack, readTodo, SCRIPT_TEMPLATE, SPEC_TEMPLATE,
+  statusLabel, TODO_FILE, TodoCardSchema, writeTodo, type TodoCard,
 } from "@rpg/schema";
-import { runScenario, ScenarioSchema } from "../../../packages/engine/src/scenario";
-import { withModules } from "../../../packages/modules/src/index";
-import { summarizeChange } from "../../../packages/local-server/src/summary";
+import { checkProposal, takeProposal, type CheckedProposal } from "../lib/proposal";
 import type { ProjectStore } from "../lib/useProject";
-
-interface Checked { set?: ChangeSet; next: Record<string, string>; changed: string[]; notes: string[]; summary: string[]; problems: string[] }
+import AskAiBox from "./AskAiBox";
+import ProposalResult from "./ProposalResult";
 
 /**
  * チャットで作る: ChatGPT などファイルを触れないAIと作るための画面。
@@ -21,12 +19,7 @@ export default function ChatPanel({ store }: { store: ProjectStore }) {
   const [answer, setAnswer] = useState("");
   const [directRequest, setDirectRequest] = useState("");
   const [referenceFiles, setReferenceFiles] = useState<string[]>(() => store.texts["IDEA.md"] ? ["IDEA.md"] : []);
-  const [checked, setChecked] = useState<Checked | null>(null);
-  const [reviewed, setReviewed] = useState(false);
-  const needsExplicitReview = Boolean(checked?.set && (
-    checked.set.assumptions === undefined || checked.set.unresolved === undefined ||
-    checked.set.assumptions.length > 0 || checked.set.unresolved.length > 0
-  ));
+  const [checked, setChecked] = useState<CheckedProposal | null>(null);
   const [draft, setDraft] = useState({ id: "", title: "", goal: "", links: "", test: "", check: "" });
 
   const copy = async (key: string, text: string) => {
@@ -47,34 +40,10 @@ export default function ChatPanel({ store }: { store: ProjectStore }) {
     setDraft({ id: "", title: "", goal: "", links: "", test: "", check: "" });
   };
 
-  const check = () => {
-    setReviewed(false);
-    const parsed = parseChangeSet(answer);
-    if (!parsed.set) { setChecked({ next: store.texts, changed: [], notes: [], summary: [], problems: [parsed.error!] }); return; }
-    const applied = applyChangeSet(store.texts, parsed.set);
-    const problems = [...applied.errors, ...proposalChecks(applied.texts, parsed.set)];
-    const loaded = loadProjectContent(applied.texts);
-    for (const d of loaded.diagnostics) if (d.severity === "error") problems.push(`${d.file}${d.at ? ` › ${d.at}` : ""}: ${d.message}`);
-    if (loaded.content && !problems.length) {
-      const systems = withModules(loaded.content, store.systems);
-      for (const file of Object.keys(applied.texts).filter(f => f.startsWith("tests/") && f.endsWith(".scenario.json")).sort()) {
-        try {
-          const scenario = ScenarioSchema.parse(JSON.parse(applied.texts[file]!));
-          const r = runScenario(loaded.content, systems, scenario);
-          if (!r.ok) problems.push(`自動テスト ${file} が失敗: steps[${r.failedStep ?? "?"}] ${r.message ?? ""}`);
-        } catch (e) { problems.push(`自動テスト ${file} を読めません: ${e instanceof Error ? e.message : String(e)}`); }
-      }
-    }
-    const summary = applied.changed.flatMap(file => summarizeChange(file, store.texts[file], applied.texts[file]).map(line => `${file}: ${line}`));
-    setChecked({ set: parsed.set, next: applied.texts, changed: applied.changed, notes: [...(parsed.extracted ? ["返事から変更データだけを取り出しました"] : []), ...applied.notes], summary, problems });
-  };
-
+  const check = () => setChecked(checkProposal(store, answer));
   const take = () => {
-    if (!checked || checked.problems.length || (needsExplicitReview && !reviewed)) return;
-    store.beginGroup();
-    for (const file of checked.changed) if (checked.next[file] !== undefined) store.setFileText(file, checked.next[file]!);
-    store.endGroup();
-    store.log("ok", `チャットの変更案を取り込みました（${checked.changed.join(", ")}）。元に戻すときは Ctrl+Z か「保存履歴」`);
+    if (!checked) return;
+    takeProposal(store, checked, "チャットの変更案");
     setChecked(null); setAnswer("");
   };
 
@@ -92,6 +61,12 @@ export default function ChatPanel({ store }: { store: ProjectStore }) {
     <p className="muted">ファイルを触れないチャットのAIと作るための画面です。工房がAIの代わりに「必要なデータを集めて渡す」「返事を検証・自動テストする」「直してほしい点を文章にする」を行います。
       <br />制作の現在地も進め方も自由です。作業の順序・粒度・AIとのやり取り方の希望に合わせ、方法を混ぜたり途中で変えたりできます。依頼文コピーはカードあり・なしを選べます。変更案をこの画面へ取り込む場合は <code>rpg-change</code> 形式が必要ですが、カードIDはなくても構いません。
       <br />目安: <b>短編（〜30分）はチャットで作れます</b>。<b>長編や独自の遊び方・コードが必要な作品は、CodexやClaude Code</b> のようにファイルを直接扱えるAIを使ってください。この画面は定型データの変更用です。表せない発想を既存のRPG要素に置き換えず、プロジェクトZIPをローカルで開いて拡張してください。台本・仕様書などを使うか、どの形式で作るかは自由です。</p>
+
+    <section>
+      <h3>画面ごとに頼む（スキルボード・ルール・敵・アイテム・会話・マップ・全体設定）</h3>
+      <p className="muted small">その画面のデータの形と今の内容が入った依頼文を作ります。各画面の上にある「AIで作る」と同じものです。成長・図鑑・実績・ゲームオーバー画面などの「ゲーム全体の設定」もここから頼めます。</p>
+      <AskAiBox store={store} focus="settings" choose defaultOpen />
+    </section>
 
     <section>
       <h3>参考資料の状態（任意）</h3>
@@ -171,39 +146,9 @@ export default function ChatPanel({ store }: { store: ProjectStore }) {
 
     <section>
       <h3>AIの返事を取り込む場合</h3>
-      <textarea className="chat-answer" rows={8} value={answer} placeholder="AIの返事をまるごと貼り付けてください（```rpg-change のブロックを工房が探します）" onChange={e => { setAnswer(e.target.value); setChecked(null); setReviewed(false); }} />
+      <textarea className="chat-answer" rows={8} value={answer} placeholder="AIの返事をまるごと貼り付けてください（```rpg-change のブロックを工房が探します）" onChange={e => { setAnswer(e.target.value); setChecked(null); }} />
       <div className="row"><button disabled={!answer.trim()} onClick={check}>確かめる（検証と自動テスト）</button></div>
-      {checked && <div className="chat-result">
-        {checked.notes.length > 0 && <ul>{checked.notes.map((n, i) => <li key={i}>{n}</li>)}</ul>}
-        {checked.summary.length > 0 && <details><summary>変わる所（{checked.summary.length}）</summary><ul className="small">{checked.summary.map((n, i) => <li key={i}>{n}</li>)}</ul></details>}
-        {checked.set && <div className="chat-assumption-review">
-          <b>AIが補った前提</b>
-          {checked.set.assumptions === undefined
-            ? <p className="text-amber small">返答に前提欄がありません。前提なしとは限らないため、差分を読んでから確認してください。</p>
-            : checked.set.assumptions.length
-              ? <ul>{checked.set.assumptions.map((item, index) => <li key={index}>{item}</li>)}</ul>
-              : <p className="muted small">AIは追加前提なしと申告しています。</p>}
-          <b>未決のこと</b>
-          {checked.set.unresolved === undefined
-            ? <p className="text-amber small">返答に未決事項欄がありません。発想や仕様にない判断が残っていないか確認してください。</p>
-            : checked.set.unresolved.length
-              ? <ul>{checked.set.unresolved.map((item, index) => <li key={index}>{item}</li>)}</ul>
-              : <p className="muted small">AIは未決事項なしと申告しています。</p>}
-          {needsExplicitReview && <label className="chat-review-check">
-            <input type="checkbox" checked={reviewed} onChange={event => setReviewed(event.target.checked)} />
-            <span>AIの補完・未決事項・変更差分を確認しました</span>
-          </label>}
-        </div>}
-        {checked.problems.length
-          ? <>
-            <p className="error-text"><XCircle size={14} /> 取り込めません（{checked.problems.length}件）。下のボタンでコピーしてAIに貼り戻してください。</p>
-            <ul className="small">{checked.problems.map((p, i) => <li key={i}>{p}</li>)}</ul>
-            <button onClick={() => void copy("fix", fixPack(store.texts, checked.set, checked.problems))}><ClipboardCopy size={13} /> {copied === "fix" ? "コピーしました" : "直してほしい点をコピー"}</button>
-          </>
-          : checked.changed.length
-            ? <><p className="ok-text"><CheckCircle2 size={14} /> 検証と自動テストを通りました（{checked.changed.length}ファイル）。</p><button disabled={needsExplicitReview && !reviewed} onClick={take}>{needsExplicitReview ? "前提を確認して取り込む" : "取り込む"}</button></>
-            : <p className="muted">変わる所はありませんでした。</p>}
-      </div>}
+      {checked && <ProposalResult key={answer} store={store} checked={checked} onTake={take} copy={(k, t) => void copy(k, t)} copied={copied} />}
     </section>
   </div>;
 }

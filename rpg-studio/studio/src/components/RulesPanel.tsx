@@ -5,6 +5,7 @@ import { Field, JsonField, TextInput } from "./Inspector";
 import { ConditionEditor, EffectListEditor } from "./forms";
 import { ScriptField } from "./ScriptsPanel";
 import type { ProjectStore } from "../lib/useProject";
+import AskAiBox from "./AskAiBox";
 
 interface Props { store: ProjectStore; content: GameContent }
 type RuleFile = { formatVersion: number; rules: Rule[] };
@@ -59,6 +60,7 @@ export default function RulesPanel({ store, content }: Props) {
       {tab === "rules" && <p className="muted small">世界全体のルール（rules.json）。能力・特性・アイテム・敵が持つルールは、それぞれの編集画面で。</p>}
     </aside>
     <section className="story-editor">
+      <AskAiBox store={store} focus="rules" />
       {tab === "rules" && <div className="card">
         <header><ScrollText size={15} /><h3>全体のルール</h3><span className="spacer" />
           {rulesPath && <button className="button" onClick={() => editRules(f => { f.rules.push({ id: uniqueId("new-rule", f.rules.map(r => r.id)), on: "auto", repeat: false, priority: 0, effects: [{ type: "message", text: "……" }] }); })}><Plus size={13} />ルール</button>}

@@ -804,3 +804,17 @@ textarea.board { font: 13px/1.25 ui-monospace, monospace; letter-spacing: .15em;
   .project-dock-import { width: auto; flex: 1 1 auto; }
   .project-dock-row { flex: 1 1 auto; }
 }
+
+/* AIで作る（各画面の上）: 依頼文をコピー → 返事を貼る → 確かめて取り込む */
+.ask-ai-bar { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 12px; border: 1px dashed rgba(215,166,93,.45); border-radius: 8px; background: rgba(215,166,93,.05); color: var(--text); text-align: left; font-size: 12px; flex: 0 0 auto; }
+.ask-ai-bar b { color: var(--amber-bright); }
+.ask-ai-bar .muted { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ask-ai-bar:hover { border-style: solid; }
+.ask-ai { display: flex; flex-direction: column; gap: 8px; border-color: rgba(215,166,93,.45); flex: 0 0 auto; }
+.ask-ai > header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ask-ai-title { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; color: var(--amber-bright); font-size: 14px; }
+.ask-ai-step { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px solid var(--line-soft); }
+.ask-ai-step textarea { width: 100%; }
+.ask-ai .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.ask-ai .chips .chip { white-space: normal; text-align: left; font-size: 11px; }
+.inspector .ask-ai-bar, .inspector .ask-ai { margin-bottom: 10px; }

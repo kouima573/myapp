@@ -4,6 +4,7 @@ import type { GameContent, SkillBoard, SkillNode } from "@rpg/schema";
 import { Field, TextInput } from "./Inspector";
 import { ConditionEditor, EffectListEditor } from "./forms";
 import type { ProjectStore } from "../lib/useProject";
+import AskAiBox from "./AskAiBox";
 
 /**
  * スキルボードの編集 (v2.3): boards on a hex grid. Click a dashed slot next to a panel to add one there;
@@ -56,6 +57,7 @@ export default function SkillBoardPanel({ store, content }: { store: ProjectStor
   return <div className="panel-page skill-editor">
     <h2><Hexagon size={18} /> スキルボード</h2>
     <p className="muted">六角形のパネルを、覚えたパネルの隣から開いていく育成。点線の六角形をクリックするとそこにパネルを足せます。ポイントはレベルアップごとに <code>project.json › leveling.skillPoints</code> だけ入ります（今は {content.project.leveling?.skillPoints ?? 0}）。</p>
+    <AskAiBox store={store} focus="skillboards" />
     <div className="row">
       {boards.map(b => <button key={b.id} className={`chip ${b.id === board?.id ? "is-on" : ""}`} onClick={() => { setBoardId(b.id); setNodeId(null); }}>{b.name}（{b.owner === "hero" ? "主人公" : content.database.companions.find(c => c.id === b.owner)?.name ?? b.owner}）</button>)}
       <button className="button" onClick={addBoard}><Plus size={13} /> ボード</button>

@@ -6,6 +6,7 @@ import { ConditionEditor, EffectListEditor } from "./forms";
 import FlowView from "./FlowView";
 import UsagePanel from "./UsagePanel";
 import type { ProjectStore } from "../lib/useProject";
+import AskAiBox from "./AskAiBox";
 
 interface Props { store: ProjectStore; content: GameContent; onOpenFile: (file: string) => void }
 type DialogueFile = { formatVersion: number; dialogues: Dialogue[] };
@@ -68,6 +69,7 @@ export default function StoryPanel({ store, content, onOpenFile }: Props) {
     </aside>
 
     <section className="story-editor">
+      <AskAiBox store={store} focus="story" />
       {!d && !e && <div className="empty">左から会話かイベントを選ぶか、新しく作ってください。マップ上のNPC・仕掛けとのつなぎは「マップ」の右側（インスペクター）で設定します。</div>}
       {d && <div className="card">
         <header><MessageSquare size={15} /><h3>会話 <code>{d.id}</code></h3><span className="spacer" />

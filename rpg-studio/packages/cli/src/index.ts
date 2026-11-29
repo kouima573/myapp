@@ -56,7 +56,7 @@ const USAGE = `RPG Studio CLI
   rpg release-check --project <dir>                                             販売前チェック（検証・テスト・エンディング・書きかけ・文章・素材の権利・クレジット・前の版のセーブ）
   rpg song compose --project <dir> --mood <場面> [--seed 3] [--bars 16] [--id <id>] [--map <id> | --battle | --victory]   おまかせ作曲（場面を選ぶだけで楽譜BGM。--list で場面）
   rpg release snapshot --project <dir> [--version 1.0.0]                        公開する版のセーブ見本を releases/<版>/saves/ に残す（更新したとき古いセーブで動くか確かめるため）
-  rpg chat     <cards|card|plan|pack|apply> --project <dir>                        チャットのAI（ChatGPTなど）と作る: 作業カード・依頼文・返事の取り込み
+  rpg chat     <cards|card|plan|focus|pack|apply> --project <dir>                  チャットのAI（ChatGPTなど）と作る: 作業カード・依頼文・画面ごとの依頼文（focus <画面> "<頼みたいこと>"）・返事の取り込み
   rpg asset    catalog <check|verify> --project <dir>                              取得元カタログの見直し（サイトには接続しない・確認日は人が読んだときだけ）
   rpg art      tidy --file <AIの画像.png> --kind walk|attack|portrait [--out 整えた.png] [--project <dir> --id <素材ID>]   ChatGPT などで作った絵を工房の形に整える
   rpg art      portrait --project <dir> --id <id> [--character chr-xxx | --from <見本ID>]   顔グラフィック（表情5つ）を作る
@@ -84,7 +84,7 @@ function parseArgs(argv: string[]) {
     if (arg === "--") continue;
     if (!arg.startsWith("--")) {
       if (!takesSub) throw new Error(`不明な引数: ${arg}（プロジェクトは --project <dir> で指定してください）`);
-      if ((positional.length && command !== "library") || !sub) throw new Error(`不明な引数: ${arg}`);
+      if ((positional.length && command !== "library" && !(command === "chat" && sub === "focus")) || !sub) throw new Error(`不明な引数: ${arg}`);
       positional.push(arg);
       continue;
     }

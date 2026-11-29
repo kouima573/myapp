@@ -9,7 +9,9 @@
  * すべて純粋な関数（ファイル名→中身の対応表を受け取り、新しい対応表を返す）。工房とCLIで共用する。
  */
 import { z } from "zod";
-import { ConditionSchema, EffectSchema, IdSchema } from "./formats";
+import { ConditionSchema, EffectSchema, IdSchema, ProjectManifestSchema } from "./formats";
+import { aiFocus, AI_FOCUS, schemaOfKind, schemaOfSetting } from "./aiFocus";
+import { conditionLines, describeSchema, effectForms, exprLines } from "./describe";
 
 export const TODO_FILE = "todo.json";
 export const PLAN_FILES = ["IDEA.md", "SCRIPT.md", "SPEC.md"] as const;
@@ -51,12 +53,16 @@ export const writeTodo = (bundle: TodoBundle) => fmt(bundle);
 /* ------------------------------------------------------------------ locating data by "kind:id" */
 
 export const LINK_KINDS: Record<string, string> = {
-  map: "マップ", npc: "人物（マップ/ID）", interactable: "仕掛け（マップ/ID）", portal: "出入口（マップ/ID）", entity: "動く物（マップ/ID）",
-  dialogue: "会話", event: "イベント", item: "アイテム", enemy: "敵", ability: "能力・技", trait: "特性", companion: "仲間", status: "状態異常",
-  flag: "フラグ", variable: "変数", rule: "ルール", test: "自動テスト",
+  map: "マップ", npc: "人物（マップ/ID）", interactable: "仕掛け（マップ/ID）", portal: "出入口（マップ/ID）", entity: "動く物（マップ/ID）", region: "領域（マップ/ID）",
+  dialogue: "会話", event: "イベント", item: "アイテム", enemy: "敵", ability: "能力・技", trait: "特性", companion: "仲間", status: "状態異常", skillboard: "スキルボード",
+  flag: "フラグ", variable: "変数", rule: "ルール", setting: "ゲーム全体の設定（project.json の項目名）", test: "自動テスト",
 };
-const DB_LIST: Record<string, string> = { item: "items", enemy: "enemies", ability: "abilities", trait: "traits", companion: "companions", status: "statuses" };
-const MAP_LIST: Record<string, string> = { npc: "npcs", interactable: "interactables", portal: "portals", entity: "entities" };
+const DB_LIST: Record<string, string> = { item: "items", enemy: "enemies", ability: "abilities", trait: "traits", companion: "companions", status: "statuses", skillboard: "skillBoards" };
+const MAP_LIST: Record<string, string> = { npc: "npcs", interactable: "interactables", portal: "portals", entity: "entities", region: "regions" };
+/** project.json items that are file paths, code or the game's identity: not changed from a chat. */
+const SETTING_BLOCKED = new Set(["formatVersion", "id", "engineCompatibility", "maps", "tilesetPath", "dialoguesPath", "eventsPath", "databasePath", "rulesPath", "assetsPath", "systems", "assetPolicy", "flags", "variables"]);
+/** project.json items a proposal may set with "setting:<名前>" (leveling, battle, elements, menu, titleScreen…). */
+export const SETTING_KEYS: string[] = Object.keys((ProjectManifestSchema as unknown as { shape: Record<string, unknown> }).shape).filter(k => !SETTING_BLOCKED.has(k));
 
 interface Manifest { maps?: Array<{ id: string; path: string; title?: string }>; dialoguesPath?: string; eventsPath?: string; databasePath?: string; rulesPath?: string; flags?: Record<string, unknown>; variables?: Record<string, unknown> }
 const manifestOf = (texts: Texts) => parse<Manifest>(texts, "project.json") ?? {};
@@ -79,6 +85,7 @@ export function lookup(texts: Texts, link: string): { file: string; value: unkno
   if (kind === "rule") { const rules = parse<{ rules?: Array<{ id: string }> } | Array<{ id: string }>>(texts, p.rules); const list = Array.isArray(rules) ? rules : rules?.rules; const v = list?.find(r => r.id === id); return v ? { file: p.rules, value: v } : undefined; }
   if (DB_LIST[kind]) return inList(p.database, DB_LIST[kind]!);
   if (kind === "flag" || kind === "variable") { const v = (m[kind === "flag" ? "flags" : "variables"] ?? {})[id]; return v === undefined ? undefined : { file: "project.json", value: v }; }
+  if (kind === "setting") { const v = SETTING_KEYS.includes(id) ? (m as Record<string, unknown>)[id] : undefined; return v === undefined ? undefined : { file: "project.json", value: v }; }
   if (kind === "test") { const file = `tests/${id}.scenario.json`; const v = parse(texts, file); return v === undefined ? undefined : { file, value: v }; }
   if (kind === "map") { const ref = m.maps?.find(x => x.id === id); const v = ref && parse(texts, ref.path); return ref && v ? { file: ref.path, value: v } : undefined; }
   if (MAP_LIST[kind]) { const ref = m.maps?.find(x => x.id === map); if (!ref) return undefined; return inList(ref.path, MAP_LIST[kind]!); }
@@ -221,11 +228,11 @@ export function applyChangeSet(texts: Texts, set: ChangeSet, cardId = set.card):
     }
     const { kind, id, map } = splitLink(op.target);
     const value = op.op === "put" ? op.value : undefined;
-    if (op.op === "put" && (kind !== "flag" && kind !== "variable") && (typeof value !== "object" || value === null || Array.isArray(value))) { errors.push(`${op.target}: value はオブジェクト（{ … }）で書いてください`); continue; }
+    if (op.op === "put" && (kind !== "flag" && kind !== "variable" && kind !== "setting") && (typeof value !== "object" || value === null || Array.isArray(value))) { errors.push(`${op.target}: value はオブジェクト（{ … }）で書いてください`); continue; }
     if (!LINK_KINDS[kind]) { errors.push(`${op.target}: 種類 '${kind}' は変更できません（${Object.keys(LINK_KINDS).join("・")}）`); continue; }
     if (!IdSchema.safeParse(id).success) { errors.push(`${op.target}: ID は英小文字・数字・ハイフンで書いてください`); continue; }
     const m = manifestOf(out), p = paths(m);
-    const label = `${LINK_KINDS[kind]} ${map ? `${map}/` : ""}${id}`;
+    const label = kind === "setting" ? `全体設定「${id}」` : `${LINK_KINDS[kind]} ${map ? `${map}/` : ""}${id}`;
     const listOp = (file: string, list: string, create?: () => unknown) => edit(file, (data: Record<string, Array<{ id: string }>>) => {
       data[list] ??= [];
       notes.push(`${label} を${upsert(data[list]!, id, value as Record<string, unknown> | undefined)}`);
@@ -233,6 +240,14 @@ export function applyChangeSet(texts: Texts, set: ChangeSet, cardId = set.card):
     if (kind === "dialogue") listOp(p.dialogues, "dialogues", () => ({ formatVersion: 1, dialogues: [] }));
     else if (kind === "event") listOp(p.events, "events", () => ({ formatVersion: 1, events: [] }));
     else if (DB_LIST[kind]) listOp(p.database, DB_LIST[kind]!);
+    else if (kind === "setting") {
+      if (!SETTING_KEYS.includes(id)) { errors.push(`${op.target}: '${id}' は変更できる設定ではありません（${SETTING_KEYS.join("・")}）`); continue; }
+      edit("project.json", (data: Record<string, unknown>) => {
+        if (value === undefined) { if (id in data) { delete data[id]; notes.push(`${label} を削除`); } return; }
+        notes.push(`${label} を${data[id] === undefined ? "追加" : "更新"}`);
+        data[id] = value;
+      });
+    }
     else if (kind === "rule") edit(p.rules, (data: { rules?: Array<{ id: string }> }) => { data.rules ??= []; notes.push(`${label} を${upsert(data.rules, id, value as Record<string, unknown> | undefined)}`); });
     else if (kind === "flag" || kind === "variable") edit("project.json", (data: Record<string, Record<string, unknown>>) => {
       const key = kind === "flag" ? "flags" : "variables";
@@ -323,6 +338,7 @@ function exampleOf(texts: Texts, kind: string): unknown {
   if (DB_LIST[kind]) return parse(texts, p.database)?.[DB_LIST[kind]!]?.[0];
   if (MAP_LIST[kind]) for (const ref of m.maps ?? []) { const v = parse(texts, ref.path)?.[MAP_LIST[kind]!]?.[0]; if (v) return v; }
   if (kind === "test") { const file = Object.keys(texts).find(f => f.startsWith("tests/") && f.endsWith(".scenario.json")); return file ? parse(texts, file) : undefined; }
+  if (kind === "rule") { const rules = parse<{ rules?: unknown[] }>(texts, p.rules); return rules?.rules?.[0]; }
   return undefined;
 }
 
@@ -513,3 +529,79 @@ export const SPEC_TEMPLATE = `# 仕様書（SPEC.md）
 - 入れたくないもの:
 - 未決のこと:
 `;
+
+/* ------------------------------------------------------------------ focused packs (「AIで作る」 on each screen) */
+
+/** Entries of one kind, in full while they fit the budget; the ones the request mentions come first. */
+function currentEntries(texts: Texts, kind: string, request: string, budget: number): string {
+  const m = manifestOf(texts), p = paths(m);
+  const list: Array<{ id: string; name?: string; label?: string; speaker?: string }> =
+    kind === "dialogue" ? parse(texts, p.dialogues)?.dialogues ?? [] :
+    kind === "event" ? parse(texts, p.events)?.events ?? [] :
+    kind === "rule" ? parse(texts, p.rules)?.rules ?? [] :
+    DB_LIST[kind] ? parse(texts, p.database)?.[DB_LIST[kind]!] ?? [] : [];
+  if (!list.length) return `### ${LINK_KINDS[kind]}（${kind}）\n（まだありません）`;
+  const mentioned = (x: { id: string; name?: string; label?: string; speaker?: string }) => [x.id, x.name, x.label, x.speaker].some(w => typeof w === "string" && w.length >= 2 && request.includes(w));
+  const ordered = [...list.filter(mentioned), ...list.filter(x => !mentioned(x))];
+  const shown: string[] = [], rest: string[] = [];
+  let used = 0;
+  for (const x of ordered) {
+    const text = JSON.stringify(x, null, 1);
+    if (used + text.length <= budget || shown.length === 0) { shown.push(text); used += text.length; } else rest.push(`${x.id}${x.name ?? x.label ?? x.speaker ? `(${x.name ?? x.label ?? x.speaker})` : ""}`);
+  }
+  return `### ${LINK_KINDS[kind]}（${kind}）${list.length}件${rest.length ? `のうち${shown.length}件` : ""}\n${block("json", `[\n${shown.join(",\n")}\n]`)}${rest.length ? `\nほかに ${rest.length}件（中身は省略。変える必要があれば、作り手にIDを伝えて中身を聞いてください）: ${rest.join(", ")}` : ""}`;
+}
+
+/** The map being edited, with the tile legend (what each letter in rows means). */
+function mapSection(texts: Texts, mapId: string | undefined): string {
+  const m = manifestOf(texts);
+  const ref = m.maps?.find(x => x.id === mapId) ?? m.maps?.[0];
+  if (!ref) return "（マップがありません）";
+  const map = parse<{ rows?: string[] }>(texts, ref.path);
+  const tiles = parse<{ tiles?: Array<{ code: string; name?: string; passable?: boolean }> }>(texts, (m as { tilesetPath?: string }).tilesetPath ?? "tiles.json");
+  const used = new Set((map?.rows ?? []).join(""));
+  const legend = (tiles?.tiles ?? []).map(t => `${JSON.stringify(t.code)} ${t.name ?? ""}${t.passable === false ? "（通れない）" : ""}${used.has(t.code) ? "" : "・未使用"}`);
+  return `### map:${ref.id}（${ref.title ?? ""}・${ref.path}）\n${block("json", JSON.stringify(map, null, 1))}\n### タイルの記号（rows に使える文字）\n${legend.join(" / ") || "（tiles.json がありません）"}`;
+}
+
+/**
+ * The text to paste into a chat AI from one screen of the studio (スキルボード・ルール・敵・アイテム・会話・マップ・全体設定…):
+ * the request, the idea note, the current data of that screen, the exact shape the studio validates (from the same schemas),
+ * what the fields mean, the ids in the game and the answer format. The reply is a ```rpg-change block (checked with parseChangeSet).
+ */
+export function focusPack(texts: Texts, focusId: string, request: string, opts: { mapId?: string; idea?: boolean; budget?: number } = {}): string {
+  const focus = aiFocus(focusId) ?? AI_FOCUS[0]!;
+  const project = manifestOf(texts) as Manifest & Record<string, unknown> & { title?: string };
+  const budget = opts.budget ?? 16000;
+  const parts: string[] = [];
+  parts.push(`# RPGシステム工房：${focus.label}をAIで作る・直す
+ゲーム「${project.title ?? ""}」の${focus.label}を手伝ってください。あなたはファイルを直接触れません。下の約束どおりの「変更案」（\`\`\`rpg-change のブロック）を返してください。作り手がそれを工房に貼り、工房が形の検証と自動テストをしてから取り込みます。
+作り手の発想と今回の依頼を優先し、頼まれていない物語・人物・戦闘・成長などを足さないでください。相談・案出しだけを頼まれた場合は、変更ブロックを作らずに答えてください。`);
+  parts.push(`## 今回の依頼\n${request.trim() || "（ここに頼みたいことを書いてください）"}`);
+  if (opts.idea !== false && texts["IDEA.md"]) parts.push(`## ゲームの発想（IDEA.md の抜粋）\n${ideaExcerpt(texts["IDEA.md"], 1500)}`);
+
+  const current: string[] = [];
+  if (focus.id === "map") current.push(mapSection(texts, opts.mapId));
+  for (const kind of focus.show) current.push(currentEntries(texts, kind, request, Math.floor(budget / Math.max(1, focus.show.length))));
+  const settingKeys = focus.settings.filter(k => SETTING_KEYS.includes(k));
+  const settingNow = settingKeys.map(k => project[k] === undefined ? `- setting:${k}: （まだありません）` : `### setting:${k}\n${block("json", JSON.stringify(project[k], null, 1))}`);
+  if (settingNow.length) current.push(settingNow.join("\n"));
+  if (current.length) parts.push(`## 今の内容\n${current.join("\n\n")}`);
+
+  const forms: string[] = [];
+  for (const kind of focus.kinds) {
+    if (kind === "setting" || kind === "test") continue;
+    const schema = schemaOfKind(kind);
+    if (schema) forms.push(`### ${kind}（${LINK_KINDS[kind]}）\n${block("ts", describeSchema(schema, kind === "map" ? 1 : 4))}`);
+  }
+  for (const key of settingKeys) forms.push(`### setting:${key}\n${block("ts", describeSchema(schemaOfSetting(key), 4))}`);
+  if (forms.length) parts.push(`## データの形（工房の検証と同じ定義。? は省いてよい項目、= は省いたときの値、ID は英小文字・数字・ハイフン）\n${forms.join("\n\n")}`);
+  if (focus.notes.length) parts.push(`## 意味と決まりごと\n${focus.notes.map(n => `- ${n}`).join("\n")}`);
+  parts.push(`## 効果（Effect）の書き方（1行が1種類）\n${block("ts", effectForms().join("\n"))}\n## 条件（Condition）の書き方\n${block("ts", conditionLines().join("\n"))}\n## 数の式（Expr）\n${block("ts", exprLines().join(" | "))}`);
+  parts.push(`## このゲームにあるID（参照してよいもの）\n${idIndex(texts).join("\n")}`);
+  const targets = focus.kinds.map(kind => kind === "setting" ? settingKeys.map(k => `setting:${k}`).join("、") : MAP_LIST[kind] ? `${kind}:<マップID>/<ID>` : `${kind}:<ID>`).join("、");
+  parts.push(`${ANSWER_RULES()}
+- この画面（${focus.label}）で使う target: ${targets}。ほかの種類を変える必要があるときは、その理由を assumptions に書いてください`);
+  parts.push(`## 返事の例（形だけの例です。中身は今回の依頼に合わせてください）\n${block("rpg-change", JSON.stringify({ assumptions: [], unresolved: [], changes: [{ op: "put", target: focus.kinds[0] === "setting" ? `setting:${settingKeys[0] ?? "leveling"}` : MAP_LIST[focus.kinds[0]!] ? `${focus.kinds[0]}:<マップID>/<ID>` : `${focus.kinds[0]}:<ID>`, value: focus.example ?? { "…": "…" } }] }, null, 1))}`);
+  return parts.join("\n\n");
+}

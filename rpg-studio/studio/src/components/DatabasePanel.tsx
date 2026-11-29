@@ -9,6 +9,7 @@ import { ConditionEditor, EffectListEditor } from "./forms";
 import { RuleEditor } from "./RulesPanel";
 import UsagePanel from "./UsagePanel";
 import type { ProjectStore } from "../lib/useProject";
+import AskAiBox from "./AskAiBox";
 
 interface Props { store: ProjectStore; content: GameContent; onOpenFile: (file: string) => void }
 type Tab = "enemies" | "items" | "abilities" | "companions";
@@ -87,6 +88,7 @@ export default function DatabasePanel({ store, content, onOpenFile }: Props) {
       {list.map(x => { const Icon = TABS.find(t => t[0] === tab)![2]; return <button key={x.id} className={`map-item ${selected === x.id ? "is-active" : ""}`} onClick={() => setSelected(x.id)}><Icon size={12} /><span>{x.name}</span><code className="small">{x.id}</code></button>; })}
     </aside>
     <section className="story-editor">
+      <AskAiBox key={tab} store={store} focus={tab} />
       {!current && <div className="empty">左から選ぶか、新しく足してください。ここでの変更は database.json に保存され、検証されます。</div>}
       {current && <div className="card">
         <header><h3>{current.name} <code>{current.id}</code></h3><span className="spacer" /><button className="button danger" onClick={() => remove(current.id)}><Trash2 size={13} />削除</button></header>

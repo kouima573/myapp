@@ -47,6 +47,18 @@
 - AIが質問してきたら、決めたことを台本・仕様書に書き足すと、次のカードにも伝わります
 - 同じチャットで文脈を続ける方法も、作業ごとに新しいチャットを使う方法もあります。内容が混ざりそうなときは、作業単位で分けると整理しやすくなります
 
+## 画面ごとに頼む（「AIで作る」）
+
+スキルボード・ルール・特性・状態異常・敵・アイテム・技・仲間・会話・イベント・マップ・ゲーム全体の設定（成長・戦闘・属性・装備枠・メニュー・図鑑・実績・クエスト・結末・タイトル画面・ゲームオーバー・ウィンドウの見た目など）は、それぞれの画面の上にある「AIで作る」から頼めます。「チャットで作る」画面の「画面ごとに頼む」では、頼む対象を選べます。
+
+1. 頼みたいことを書く（例の文を押すと入ります）→「依頼文をコピー」→ ChatGPT・Claude などに貼る
+2. 返事をまるごと貼る →「確かめる」→ 問題がなければ「取り込む」（Ctrl+Z で元に戻せます）
+3. 問題があれば「直してほしい点をコピー」してAIに貼り戻す
+
+依頼文には、その画面の今のデータ、データの形（工房の検証と同じ定義から自動で作る。`?` は省いてよい項目、`=` は省いたときの値）、項目の意味（六角形の座標の取り方など）、効果・条件・数の式の書き方、ゲームにあるIDが入ります。データが多いときは、依頼の文に出てくるものを優先して丸ごと載せ、残りはIDだけ載せます。工房からAIには何も送りません。
+
+コマンドでは `pnpm rpg chat focus <画面> "<頼みたいこと>" --project …`（画面: `skillboards` `rules` `items` `enemies` `companions` `abilities` `story` `map`（`--map <ID>`）`settings`）。Codex／Claude Code に渡す依頼文としても使えます。
+
 ## 作業カード（`todo.json`）
 
 以下の村の猫は書式を示すための例です。自分の作品に村・猫・会話を追加する指示ではありません。カードの題材と順番はIDEA.mdと作り手の希望に合わせます。
@@ -60,7 +72,7 @@
 ```
 
 - `status`: `todo`（これから）・`doing`（作業中）・`done`（できた）
-- `links`: そのカードで作る・変えるデータ。`種類:ID`。マップの上の物は `npc:マップID/ID`。種類は `map` `npc` `interactable` `portal` `entity` `dialogue` `event` `item` `enemy` `ability` `trait` `companion` `status` `flag` `variable` `rule` `test`
+- `links`: そのカードで作る・変えるデータ。`種類:ID`。マップの上の物は `npc:マップID/ID`。種類は `map` `npc` `interactable` `portal` `entity` `region` `dialogue` `event` `item` `enemy` `ability` `trait` `companion` `status` `skillboard` `flag` `variable` `rule` `setting` `test`（`setting:leveling` のように、`setting` は project.json の項目。マップ・ファイルの場所・ゲームのIDは変えられません）
 - Codex／Claude Code で作るときも、このカードを作業の単位として使えます（終わったら `status` を `done` に）
 
 ## 返事の形式（`rpg-change`）
@@ -85,6 +97,7 @@ pnpm rpg chat cards --project projects/<id>             # カードの一覧
 pnpm rpg chat card add --project … --id talk-cat --title "村の猫と話す" --links npc:village/cat,dialogue:cat-talk --test cat
 pnpm rpg chat plan --project …                          # カードを作ってもらう依頼文
 pnpm rpg chat pack talk-cat --project …                 # カードの依頼文
+pnpm rpg chat focus skillboards "剣士のボード" --project …   # 画面ごとの依頼文（スキルボード・ルール・敵・全体設定…）
 pnpm rpg chat apply answer.md --project …               # 返事を確かめる（保存しない）
 pnpm rpg chat apply answer.md --project … --write       # 確かめて保存
 ```

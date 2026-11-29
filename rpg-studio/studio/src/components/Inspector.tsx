@@ -8,6 +8,7 @@ import EntityForm from "./EntityForm";
 import { ScriptField } from "./ScriptsPanel";
 import UsagePanel from "./UsagePanel";
 import { ConditionEditor, EffectListEditor, TintEditor } from "./forms";
+import AskAiBox from "./AskAiBox";
 
 interface Props {
   store: ProjectStore;
@@ -65,6 +66,7 @@ export default function Inspector({ store, content, mapId, selection, onSelect, 
 
   if (!selection) {
     return <div className="inspector">
+      <AskAiBox key={mapId} store={store} focus="map" mapId={mapId} />
       <h3>マップ設定</h3>
       <Field label="タイトル"><TextInput value={map.title} onCommit={v => { edit(d => { d.title = v || d.title; }); store.updateJson<{ maps: Array<{ id: string; title: string }> }>("project.json", d => { const ref = d.maps.find(m => m.id === mapId); if (ref) ref.title = v || ref.title; }); }} /></Field>
       <div className="field-row">
